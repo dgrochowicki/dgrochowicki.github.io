@@ -17,6 +17,9 @@
   --text: 680px;
   --pad: clamp(20px, 5vw, 48px);
   --radius: 14px;
+  /* Odstępy: między blokami treści (sekcje case study, eseju, wiersze O mnie) i między grupami w bloku */
+  --space-block: clamp(40px, 6vw, 72px);
+  --space-group: 48px;
   --font: 'Geist Sans', system-ui, sans-serif;
   --mono: 'Geist Mono', ui-monospace, monospace;
   color-scheme: light dark;

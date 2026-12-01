@@ -137,7 +137,7 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
   .cover :global(img) { display: block; border-radius: 8px 8px 0 0; box-shadow: 0 8px 32px rgba(40, 30, 90, .18); }
   @media (prefers-color-scheme: dark) { .cover { background: linear-gradient(180deg, #3b365e 0%, #1c1d1f 100%); } }
 
-  .block { padding-top: clamp(40px, 6vw, 72px); }
+  .block { padding-top: var(--space-block); }
   .block .row { border-top: 1px solid var(--line); }
   .block h2.label { font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--fg); }
   .content { max-width: var(--text); }
@@ -182,7 +182,7 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
   .essay-link .muted { font-size: 13px; font-weight: 400; margin-bottom: 6px; }
   .essay-link .arrow { display: inline-block; transition: transform .25s ease; }
   .essay-link:hover .arrow { transform: translateX(6px); }
-  .next { padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(56px, 8vw, 96px); }
+  .next { padding-top: var(--space-block); padding-bottom: clamp(56px, 8vw, 96px); }
   .next a { display: flex; flex-direction: column; gap: 8px; text-decoration: none; border: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); border-radius: var(--radius); padding: clamp(24px, 3vw, 40px); transition: .2s; }
   .next a:hover { border-color: color-mix(in srgb, var(--fg) 45%, transparent); }
   .next strong { font-size: clamp(24px, 3vw, 36px); font-weight: 400; letter-spacing: -0.015em; }

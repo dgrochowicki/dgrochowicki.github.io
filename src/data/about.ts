@@ -21,7 +21,25 @@ export const intro: L10n<{ hero: string; lead: string; bio: string[] }> = {
   },
 };
 
-/** short: krótsza wartość na telefon (opcjonalna) */
+/** Obszary na stronie głównej (pod hero): nazwa + krótki opis */
+export const focusAreas: L10n<{ name: string; text: string }[]> = {
+  pl: [
+    { name: 'Agenci AI', text: 'Zaufanie i kontrola' },
+    { name: 'SaaS', text: 'Złożona konfiguracja' },
+    { name: 'Obsługa klienta', text: 'Wiele kanałów' },
+    { name: 'Fintech', text: 'Dane i decyzje' },
+    { name: 'Design systems', text: 'Spójność przy skalowaniu' },
+  ],
+  en: [
+    { name: 'AI agents', text: 'Trust and human control' },
+    { name: 'SaaS', text: 'Complex configuration' },
+    { name: 'Customer service', text: 'Multiple channels' },
+    { name: 'Fintech', text: 'Data and decisions' },
+    { name: 'Design systems', text: 'Consistency at scale' },
+  ],
+};
+
+/** Statystyki (używa ich strona Portfolio). short: krótsza wartość na telefon (opcjonalna) */
 export const stats: L10n<{ value: string; short?: string; label: string }[]> = {
   pl: [
     { value: '20+ lat', label: 'w projektowaniu interfejsów i grafiki' },

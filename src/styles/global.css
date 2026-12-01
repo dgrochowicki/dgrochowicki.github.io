@@ -79,7 +79,9 @@ ul, ol { margin: 0; padding: 0; }
 }
 .btn.primary { background: var(--fg); color: var(--bg); }
 .btn:hover { transform: translateY(-1px); }
-.btn:not(.primary):hover { background: var(--fg); color: var(--bg); }
+/* Hover: secondary dostaje delikatne tło, primary lekko jaśnieje. Żaden nie zmienia się w drugi */
+.btn.primary:hover { background: color-mix(in srgb, var(--fg) 85%, var(--bg)); }
+.btn:not(.primary):hover { background: var(--bg-soft); }
 .btns { display: flex; gap: 12px; flex-wrap: wrap; }
 
 .tag { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--bg-soft); font-size: 14px; }

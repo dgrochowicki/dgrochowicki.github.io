@@ -175,7 +175,7 @@ export const experience: L10n<Job[]> = {
   ],
 };
 
-export const skills: L10n<{ title: string; items: string[] }[]> = {
+export const skills: L10n<{ title: string; items: string[]; pills?: boolean }[]> = {
   pl: [
     {
       title: 'Projektowanie produktu',
@@ -186,12 +186,9 @@ export const skills: L10n<{ title: string; items: string[] }[]> = {
       items: ['testy użyteczności', 'analiza rozmów użytkowników', 'analityka produktowa', 'analiza potrzeb użytkowników'],
     },
     {
-      title: 'Narzędzia',
-      items: ['Figma', 'Claude (prototypowanie, design systems)', 'Amplitude', 'HTML, CSS'],
-    },
-    {
-      title: 'Dodatkowo',
-      items: ['branding i identyfikacja wizualna', 'projektowanie stron internetowych', 'Photoshop', 'Illustrator', 'InDesign', 'DTP'],
+      title: 'Narzędzia i nie tylko',
+      pills: true,
+      items: ['Figma', 'Claude', 'Amplitude', 'HTML/CSS', 'Photoshop', 'Illustrator', 'InDesign', 'Branding', 'Strony www', 'DTP'],
     },
   ],
   en: [
@@ -204,12 +201,9 @@ export const skills: L10n<{ title: string; items: string[] }[]> = {
       items: ['usability testing', 'user conversation analysis', 'product analytics', 'user needs analysis'],
     },
     {
-      title: 'Tools',
-      items: ['Figma', 'Claude (prototyping, design systems)', 'Amplitude', 'HTML, CSS'],
-    },
-    {
-      title: 'Also',
-      items: ['branding and visual identity', 'web design', 'Photoshop', 'Illustrator', 'InDesign', 'DTP'],
+      title: 'Tools and more',
+      pills: true,
+      items: ['Figma', 'Claude', 'Amplitude', 'HTML/CSS', 'Photoshop', 'Illustrator', 'InDesign', 'Branding', 'Web design', 'DTP'],
     },
   ],
 };

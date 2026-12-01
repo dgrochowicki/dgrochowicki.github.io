@@ -58,7 +58,14 @@ const L = {
     <div class="row">
       <div class="label">{L.skills}</div>
       <div class="skills">
-        {skills[lang].map((g) => <div><h3>{g.title}</h3><ul class="bullets plain">{g.items.map((s) => <li>{s}</li>)}</ul></div>)}
+        {skills[lang].map((g) => (
+          <div class:list={{ wide: g.pills }}>
+            <h3>{g.title}</h3>
+            {g.pills
+              ? <ul class="pills">{g.items.map((s) => <li>{s}</li>)}</ul>
+              : <ul class="bullets plain">{g.items.map((s) => <li>{s}</li>)}</ul>}
+          </div>
+        ))}
       </div>
     </div>
 
@@ -119,6 +126,10 @@ const L = {
   .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 40px; }
   @media (max-width: 600px) { .skills { grid-template-columns: 1fr; gap: 28px; } }
   .skills h3 { font-size: 16px; margin-bottom: 12px; }
+  /* Narzędzia: spokojne pigułki z cienką ramką, nieklikalne (inne niż filtry w Portfolio) */
+  .skills .wide { grid-column: 1 / -1; }
+  .pills { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; }
+  .pills li { padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; line-height: 1.4; }
   .entries { list-style: none; display: flex; flex-direction: column; gap: 28px; max-width: 920px; }
   .entries p { margin: 4px 0 0; }
 </style>

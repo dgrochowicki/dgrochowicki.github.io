@@ -18,6 +18,8 @@ export type Section = {
 };
 export type CaseContent = {
   label: string;
+  /** Linia kategorii na karcie (Geist Mono), np. „AI agent · Model konfiguracji” */
+  cardLine: string;
   title: string;
   summary: string;
   /** Rola (kolumna „Rola” w rzędzie meta) */
@@ -85,6 +87,7 @@ export const cases: CaseStudy[] = [
     content: {
       pl: {
         label: 'Tidio · Lyro AI Agent',
+        cardLine: 'AI agent · Model konfiguracji',
         title: 'Audiences: różne odpowiedzi dla różnych klientów',
         summary: 'Jak jeden prosty mechanizm grup odwiedzających zastąpił osobne bazy wiedzy i stał się wspólnym językiem całego agenta.',
         role: 'Product Designer',
@@ -148,6 +151,7 @@ export const cases: CaseStudy[] = [
       },
       en: {
         label: 'Tidio · Lyro AI Agent',
+        cardLine: 'AI agent · Configuration model',
         title: 'Audiences: different answers for different customers',
         summary: 'How one simple visitor-group mechanism replaced separate knowledge bases and became a shared language across the whole agent.',
         role: 'Product Designer',
@@ -219,6 +223,7 @@ export const cases: CaseStudy[] = [
     content: {
       pl: {
         label: 'Tidio · Lyro AI Agent',
+        cardLine: 'Onboarding · Aktywacja',
         title: 'Onboarding: agent gotowy w kilka minut',
         summary: 'Zamiast kolejnych punktów na liście „to do”: osobny ekran Setup, na którym agent przedstawia się jak nowy członek zespołu.',
         role: 'Product Designer',
@@ -295,6 +300,7 @@ export const cases: CaseStudy[] = [
       },
       en: {
         label: 'Tidio · Lyro AI Agent',
+        cardLine: 'Onboarding · Activation',
         title: 'Onboarding: an agent ready in minutes',
         summary: 'Instead of more items on a to-do list: a dedicated Setup screen where the agent introduces itself like a new teammate.',
         role: 'Product Designer',
@@ -379,6 +385,7 @@ export const cases: CaseStudy[] = [
     content: {
       pl: {
         label: 'Tidio · Lyro AI Agent',
+        cardLine: 'Nawigacja · Model mentalny',
         title: 'Profil agenta zamiast zakładek ustawień',
         summary: 'Przebudowa modelu mentalnego Lyro i nawigacji: ustawienia ułożone wokół tego, kim jest agent i jak pracuje z zespołem.',
         role: 'Product Designer',
@@ -448,6 +455,7 @@ export const cases: CaseStudy[] = [
       },
       en: {
         label: 'Tidio · Lyro AI Agent',
+        cardLine: 'Navigation · Mental model',
         title: 'An agent profile instead of settings tabs',
         summary: "Rebuilding Lyro's mental model and navigation: settings organised around who the agent is and how it works with the team.",
         role: 'Product Designer',
@@ -525,6 +533,7 @@ export const cases: CaseStudy[] = [
     content: {
       pl: {
         label: 'Tidio · Lyro AI Agent',
+        cardLine: 'Model danych · Knowledge',
         title: 'Knowledge: uproszczony model źródeł wiedzy',
         summary: 'Pięć „typów źródeł”, które w praktyce były tym samym. Moja inicjatywa: każda pozycja to Q&A, a plik czy strona to tylko miejsce pochodzenia.',
         role: 'Product Designer, inicjatywa własna',
@@ -605,6 +614,7 @@ export const cases: CaseStudy[] = [
       },
       en: {
         label: 'Tidio · Lyro AI Agent',
+        cardLine: 'Data model · Knowledge',
         title: 'Knowledge: a simpler model of knowledge sources',
         summary: 'Five “source types” that were really the same thing. My own initiative: every item is a Q&A, and a file or page is just where it came from.',
         role: 'Product Designer, own initiative',

@@ -7,7 +7,7 @@ import Contact from '../components/Contact.astro';
 import { intro, stats, principles } from '../data/about';
 import { cases } from '../data/cases';
 import { projects } from '../data/projects';
-import { href, asset, ui, type Lang } from '../lib/i18n';
+import { href, ui, type Lang } from '../lib/i18n';
 import { site } from '../data/site';
 
 interface Props { lang: Lang }
@@ -20,12 +20,11 @@ const featured = ['coresender', 'child-reward', 'trading'].map((s) => projects.f
   <section class="hero">
     <div class="wrap">
       <p class="eyebrow">Product Designer · UX/UI · Szczecin</p>
-      <h1>{i.hero.split('\n').map((line, n) => <>{n > 0 && <> <br class="br-desk" /></>}{line}</>)}</h1>
+      <h1>{i.hero}</h1>
       <p class="lead">{i.lead}</p>
       <div class="btns">
-        <a class="btn primary" href={href('portfolio', lang)}>{t.seeCases}</a>
-        <a class="btn" href={href(lang === 'pl' ? 'o-mnie' : 'about', lang)}>{t.navAbout}</a>
-        <a class="btn" href={asset(site.cv[lang])} target="_blank" rel="noopener">{t.downloadCv}</a>
+        <a class="btn primary" href="#prace">{t.seeWork} ↓</a>
+        <a class="btn" href={`mailto:${site.email}`}>{t.write} ↗</a>
       </div>
       <ul class="stats">
         {stats[lang].map((s) => <li><strong>{s.short ? <><span class="v-full">{s.value}</span><span class="v-short">{s.short}</span></> : s.value}</strong><span>{s.label}</span></li>)}
@@ -33,7 +32,7 @@ const featured = ['coresender', 'child-reward', 'trading'].map((s) => projects.f
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="prace">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -77,11 +76,11 @@ const featured = ['coresender', 'child-reward', 'trading'].map((s) => projects.f
 </Base>
 
 <style>
-  .hero { padding: clamp(64px, 12vw, 140px) 0 clamp(56px, 8vw, 96px); }
-  .hero h1 { font-size: clamp(30px, 4.4vw, 52px); max-width: 17em; margin: 16px 0 24px; letter-spacing: -0.035em; }
-  .lead { font-size: clamp(16px, 1.6vw, 18px); max-width: 40em; color: var(--muted); margin-bottom: 32px; }
-  /* Ręczne łamanie nagłówka tylko na szerszych ekranach */
-  @media (max-width: 760px) { .hero h1 :global(.br-desk) { display: none; } }
+  .hero { padding: clamp(72px, 12vw, 140px) 0 clamp(48px, 7vw, 72px); }
+  /* Na desktopie 2 linie; twarda spacja przed ostatnim słowem (bez sierot) */
+  .hero h1 { font-size: clamp(40px, 6.2vw, 80px); line-height: 1.02; letter-spacing: -0.035em; max-width: 14em; margin: 22px 0 0; }
+  .lead { font-size: clamp(17px, 1.7vw, 20px); line-height: 1.55; max-width: 31em; color: var(--muted); margin: 26px 0 34px; }
+  .hero .btn { padding: 13px 22px; }
   .stats { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: clamp(48px, 7vw, 80px); }
   .stats li { border-top: 1px solid var(--fg); padding-top: 14px; display: flex; flex-direction: column; gap: 4px; }
   @media (prefers-color-scheme: dark) { .stats li { border-top-color: #4b5058; } }

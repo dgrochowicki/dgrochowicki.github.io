@@ -2,21 +2,21 @@ import type { L10n } from '../lib/i18n';
 
 export const intro: L10n<{ hero: string; lead: string; bio: string[] }> = {
   pl: {
-    hero: 'Cześć, jestem Dominik.\nProjektuję złożone produkty tak,\nby były proste w\u00A0użyciu.',
-    lead: 'Ponad 5 lat pracowałem jako Product Designer w Tidio, w czterech zespołach: od chatbotów (Flows), przez analitykę i inbox, po Lyro, agenta AI do obsługi klienta, którego projektowałem od pierwszej wersji. Wcześniej projektowałem produkty SaaS, platformy fintech i grafikę do gier mobilnych, a od 2017 roku prowadzę własne studio Deque (UI/UX i branding). Z wykształcenia jestem informatykiem.',
+    hero: 'Projektuję złożone produkty, by były proste w\u00A0użyciu.',
+    lead: 'Łączę potrzeby użytkowników z tym, co da się realnie zbudować, od pierwszego researchu po gotowy interfejs.',
     bio: [
-      'Jestem Product Designerem z wieloletnim doświadczeniem w projektowaniu interfejsów i komunikacji wizualnej. Zaczynałem od tworzenia grafiki i animacji do gier na palmtopy i telefony komórkowe, a potem zająłem się brandingiem oraz projektowaniem stron i aplikacji.',
-      'Przez ostatnie pięć lat w Tidio projektowałem produkty cyfrowe, w tym rozwiązania AI, łącząc projektowanie UX/UI z badaniami i analizą danych. Koordynowałem też prace nad design systemem.',
+      'Ponad 5 lat pracowałem jako Product Designer w Tidio, w czterech zespołach: od chatbotów (Flows), przez analitykę i inbox, po Lyro, agenta AI do obsługi klienta, którego projektowałem od pierwszej wersji. Łączyłem projektowanie UX/UI z badaniami i analizą danych, a do tego koordynowałem prace nad design systemem.',
+      'Zaczynałem od grafiki i animacji do gier na palmtopy i telefony komórkowe, potem zająłem się brandingiem oraz projektowaniem stron i aplikacji. Projektowałem produkty SaaS i platformy fintech, a od 2017 roku prowadzę własne studio Deque (UI/UX i branding).',
       'Z wykształcenia jestem informatykiem, więc projektuję w realnych ograniczeniach technicznych i dobrze współpracuję z developerami.',
     ],
   },
   en: {
-    hero: "Hi, I'm Dominik.\nI design complex products\nso they're simple to\u00A0use.",
-    lead: "I spent over 5 years as a Product Designer at Tidio, across four teams: from chatbots (Flows), through analytics and the inbox, to Lyro, an AI customer service agent I designed from its very first version. Before that, I designed SaaS products, fintech platforms and graphics for mobile games, and since 2017 I've run my own studio, Deque (UI/UX and branding). I have a degree in computer science.",
+    hero: "I design complex products so they're simple to\u00A0use.",
+    lead: 'I connect what users need with what can realistically be built, from early research to the shipped interface.',
     bio: [
-      'I am a Product Designer with many years of experience in interface design and visual communication. I started out creating graphics and animation for games on PDAs and mobile phones, then moved into branding and web and app design.',
-      'For the past five years at Tidio, I designed digital products, including AI solutions, combining UX/UI design with research and data analysis. I also coordinated work on the design system.',
-      "I have a degree in computer science, so I design within real technical constraints and work well with developers.",
+      'I spent over 5 years as a Product Designer at Tidio, across four teams: from chatbots (Flows), through analytics and the inbox, to Lyro, an AI customer service agent I designed from its very first version. I combined UX/UI design with research and data analysis, and also coordinated work on the design system.',
+      "I started out creating graphics and animation for games on PDAs and mobile phones, then moved into branding and web and app design. I've designed SaaS products and fintech platforms, and since 2017 I've run my own studio, Deque (UI/UX and branding).",
+      'I have a degree in computer science, so I design within real technical constraints and work well with developers.',
     ],
   },
 };

@@ -122,11 +122,11 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
 <style>
   .head { padding-top: clamp(40px, 7vw, 80px); padding-bottom: 40px; }
   .back { display: inline-block; margin-bottom: 40px; font-size: 15px; }
-  .head h1 { font-size: clamp(32px, 5vw, 56px); max-width: 16em; margin: 14px 0 20px; letter-spacing: -0.025em; }
+  .head h1 { font-size: clamp(32px, 5vw, 56px); max-width: 16em; margin: 14px 0 20px; letter-spacing: -0.035em; }
   .lead { font-size: clamp(18px, 2vw, 21px); color: var(--muted); max-width: 38em; }
   /* Rząd meta: Rola | Zakres | Zespół | Rok. Nagłówek kolumny z linią pod spodem */
   .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin: 24px 0 clamp(40px, 6vw, 64px); }
-  .meta dt { font-size: 15px; font-weight: 600; padding-bottom: 12px; border-bottom: 1px solid var(--fg); margin-bottom: 14px; }
+  .meta dt { font-family: var(--mono); font-size: 12.5px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; padding-bottom: 12px; border-bottom: 1px solid var(--fg); margin-bottom: 14px; }
   .meta dd { margin: 0; font-size: 15px; }
   .nowrap { white-space: nowrap; }
   .meta ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 4px; }
@@ -145,7 +145,7 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
   .content .bullets { margin-top: 4px; }
   .steps { list-style: none; display: flex; flex-direction: column; gap: 24px; }
   .steps li { display: grid; grid-template-columns: 32px 1fr; gap: 14px; }
-  .steps .num { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--accent-fg); display: grid; place-items: center; font-weight: 600; font-size: 14px; }
+  .steps .num { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--accent-fg); display: grid; place-items: center; font-family: var(--mono); font-weight: 500; font-size: 13px; }
   .steps h3 { font-size: 17px; margin: 2px 0 6px; }
   .steps p { margin: 0; }
   .rejected { color: var(--muted); font-size: 15px; margin-top: 6px !important; text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent); }
@@ -177,7 +177,7 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
   /* Wniosek: bez tła, duży nagłówek, link do eseju w kolorze linku ze strzałką */
   .lesson { margin-top: clamp(56px, 8vw, 96px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--line); }
   .lesson-label { font-size: 15px; font-weight: 600; margin: 0 0 12px; }
-  .lesson-text { font-size: clamp(26px, 3.4vw, 40px); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; max-width: 24em; margin: 0; }
+  .lesson-text { font-size: clamp(26px, 3.4vw, 40px); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; max-width: 24em; margin: 0; }
   .essay-link { display: inline-flex; flex-direction: column; gap: 2px; margin-top: 24px; text-decoration: none; font-size: clamp(16px, 1.6vw, 18px); color: var(--link); font-weight: 500; }
   .essay-link .muted { font-size: 13px; font-weight: 400; margin-bottom: 6px; }
   .essay-link .arrow { display: inline-block; transition: transform .25s ease; }

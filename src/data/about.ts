@@ -55,34 +55,22 @@ export const stats: L10n<{ value: string; short?: string; label: string }[]> = {
   ],
 };
 
-export const principles: L10n<{ title: string; text: string }[]> = {
+export const principles: L10n<{ label: string; title: string; text: string }[]> = {
   pl: [
-    {
-      title: 'Całość, nie pojedyncze ekrany',
-      text: 'Projektuję user flows, modele konfiguracji i design system tak, żeby produkt dało się rozwijać bez chaosu.',
-    },
-    {
-      title: 'Prototyp jako narzędzie decyzji',
-      text: 'Buduję klikalne prototypy (kiedyś w Figmie, dziś także w Claude Design jako HTML), żeby szybko testować pomysły i uzgadniać je z zespołem przed developmentem.',
-    },
-    {
-      title: 'Rozumiem, jak to działa pod spodem',
-      text: 'Zaplecze inżynierskie pozwala mi projektować w realnych ograniczeniach i rozmawiać z developerami o architekturze.',
-    },
+    { label: 'Model', title: 'Zaczynam od modelu, nie od ekranu', text: 'Większość problemów z interfejsem bierze się z tego, że produkt jest zbudowany inaczej, niż rozumie go użytkownik. Zanim zajmę się ekranami, sprawdzam, gdzie te dwa modele się rozjeżdżają.' },
+    { label: 'Dane', title: 'Decyzje opieram na danych', text: 'Zanim coś zmienię, sprawdzam, jak produkt jest naprawdę używany. Ustalam też, po czym poznamy, że zmiana zadziałała, i wracam do decyzji, gdy dane mówią coś innego.' },
+    { label: 'Decyzje', title: 'Prymitywy zamiast łatek', text: 'Każda nowa funkcja to koszt utrzymania i kolejna rzecz do zrozumienia. Szukam rozwiązań, które zadziałają w wielu miejscach, zamiast dokładać osobny mechanizm do każdego przypadku.' },
+    { label: 'Prototyp', title: 'Prototyp rozstrzyga, nie specyfikacja', text: 'Dyskusje o pomysłach kończą się najszybciej, gdy można w coś kliknąć. Prototypuję wcześnie i testuję z użytkownikami i zespołem, zanim decyzja trafi do developmentu.' },
+    { label: 'Zespół', title: 'Projektuję z developerami, nie dla nich', text: 'Rozumiem, jak to działa pod spodem, więc o ograniczeniach rozmawiamy na starcie, a nie przy wdrożeniu. Czasem najlepszy projekt to ten, który korzysta z tego, co już jest.' },
+    { label: 'AI', title: 'AI przyspiesza każdy etap', text: 'Korzystam z narzędzi AI od analizy researchu, przez prototypy w kodzie, po porządkowanie design systemu. Szybciej dochodzę do decyzji, a więcej czasu zostaje na to, czego AI za mnie nie zrobi.' },
   ],
   en: [
-    {
-      title: 'Systems, not single screens',
-      text: 'I design user flows, configuration models and the design system so the product can grow without chaos.',
-    },
-    {
-      title: 'Prototypes drive decisions',
-      text: 'I build clickable prototypes (in Figma, and now also in Claude Design as HTML) to test ideas quickly and align the team before development.',
-    },
-    {
-      title: 'I know how it works underneath',
-      text: 'An engineering background lets me design within real constraints and discuss architecture with developers.',
-    },
+    { label: 'Model', title: 'I start with the model, not the screen', text: 'Most interface problems come from a product being built differently from how users understand it. Before I touch the screens, I look for where those two models diverge.' },
+    { label: 'Data', title: 'I base decisions on data', text: 'Before I change anything, I check how the product is actually used. I also define how we\'ll know the change worked, and I revisit the decision when the data says otherwise.' },
+    { label: 'Decisions', title: 'Primitives, not patches', text: 'Every new feature adds maintenance cost and one more thing to understand. I look for solutions that work in many places instead of adding a separate mechanism for every case.' },
+    { label: 'Prototype', title: 'Prototypes settle it, not specs', text: 'Debates about ideas end fastest when there\'s something to click. I prototype early and test with users and the team before a decision reaches development.' },
+    { label: 'Team', title: 'I design with developers, not for them', text: 'I understand how things work under the hood, so we talk about constraints at the start, not during implementation. Sometimes the best design is the one that reuses what already exists.' },
+    { label: 'AI', title: 'AI speeds up every stage', text: 'I use AI tools from research analysis, through prototypes in code, to keeping the design system in order. I reach decisions faster and keep more time for what AI can\'t do for me.' },
   ],
 };
 

@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CaseCard from '../components/CaseCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
@@ -9,6 +10,7 @@ import { essay, readingMinutes } from '../data/essay';
 import { projects } from '../data/projects';
 import { href, ui, type Lang } from '../lib/i18n';
 import { site } from '../data/site';
+import { img } from '../lib/images';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -19,6 +21,7 @@ const featured = ['coresender', 'child-reward', 'trading'].map((s) => projects.f
 <Base lang={lang} alt="" description={i.lead}>
   <section class="hero">
     <div class="wrap">
+      <Image class="avatar" src={img('about/avatar')} alt={site.name} widths={[64, 128, 192]} sizes="64px" loading="eager" />
       <p class="eyebrow">Product Designer · UX/UI · Szczecin</p>
       <h1>{i.hero}</h1>
       <p class="lead">{i.lead}</p>
@@ -94,11 +97,14 @@ const featured = ['coresender', 'child-reward', 'trading'].map((s) => projects.f
 </Base>
 
 <style>
-  .hero { padding: clamp(72px, 12vw, 140px) 0 clamp(48px, 7vw, 72px); }
+  .hero { padding: clamp(56px, 10vw, 112px) 0 clamp(48px, 7vw, 72px); }
   /* Na desktopie 2 linie; twarda spacja przed ostatnim słowem (bez sierot) */
   .hero h1 { font-size: clamp(40px, 6.2vw, 80px); line-height: 1.02; letter-spacing: -0.035em; max-width: 14em; margin: 22px 0 0; }
   .lead { font-size: clamp(17px, 1.7vw, 20px); line-height: 1.55; max-width: 31em; color: var(--muted); margin: 26px 0 34px; }
-  .hero .btn { padding: 13px 22px; }
+  /* Wysokość przycisków hero ze zmiennej; avatar optycznie większy (koło wygląda na mniejsze niż przycisk) */
+  .hero { --hero-control: 52px; --avatar: 64px; }
+  .hero .btn { height: var(--hero-control); padding: 0 22px; }
+  .avatar { display: block; width: var(--avatar); height: var(--avatar); border-radius: 50%; border: 1px solid var(--line); object-fit: cover; margin-bottom: 20px; }
   /* Obszary: 5 kolumn (mobile 2), linia nad nimi */
   .areas { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; margin-top: clamp(56px, 8vw, 96px); border-top: 1px solid var(--line); padding-top: 22px; }
   .areas li { display: flex; flex-direction: column; gap: 4px; }

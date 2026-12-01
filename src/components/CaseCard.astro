@@ -28,6 +28,7 @@ const cardKey = [`${folder}/card`, `cards/card-${folder}`].find(hasImg);
   .card:hover { border-color: color-mix(in srgb, var(--fg) 30%, transparent); }
   /* Jaśniejsze tło z delikatnym gradientem */
   .thumb { aspect-ratio: 16 / 9; overflow: hidden; background: linear-gradient(180deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 35%, #fff) 100%); padding: 36px 20px 0; }
+  @media (prefers-color-scheme: dark) { .thumb { background: linear-gradient(180deg, #3b365e 0%, #1c1d1f 100%); } }
   /* Cały ekran: pełna szerokość, przycinany tylko dół */
   .thumb :global(img) { display: block; width: 100%; height: auto; border-radius: 8px 8px 0 0; box-shadow: 0 6px 24px rgba(0,0,0,.08); }
   /* Zbliżenie: element wyśrodkowany w kafelku */

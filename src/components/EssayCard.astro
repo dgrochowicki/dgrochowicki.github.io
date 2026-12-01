@@ -27,6 +27,7 @@ const c = essay.content[lang];
   .body p { font-size: 15px; flex: 1; }
   .list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
   .list li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; }
-  .n { background: var(--accent); color: var(--accent-fg); font-family: var(--mono); font-weight: 500; font-size: 12px; border-radius: 6px; text-align: center; padding: 2px 0; }
+  /* Numer lekcji: sam tekst w Geist Mono w kolorze linku, jak etykiety w „Jak pracuję” */
+  .n { font-family: var(--mono); font-weight: 500; font-size: 12.5px; letter-spacing: 0.04em; color: var(--link); line-height: 1.6; padding-top: 2px; }
   @media (max-width: 860px) { .essay { grid-template-columns: 1fr; } }
 </style>

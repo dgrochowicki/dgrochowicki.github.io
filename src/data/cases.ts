@@ -31,7 +31,7 @@ export type Section = {
   steps?: Step[];
   images?: string[];
   captions?: string[];
-  /** Obrazy (także w compare) jeden pod drugim, na pełną szerokość */
+  /** Obrazy jeden pod drugim, na pełną szerokość */
   stack?: boolean;
   compare?: { before: { list: string[]; images: string[] }; after: { list: string[]; images: string[] } };
   note?: string;
@@ -365,7 +365,6 @@ export const cases: CaseStudy[] = [
           },
           {
             title: 'Przed i po',
-            stack: true,
             compare: {
               before: {
                 list: [
@@ -444,7 +443,6 @@ export const cases: CaseStudy[] = [
           },
           {
             title: 'Before and after',
-            stack: true,
             compare: {
               before: {
                 list: [
@@ -517,6 +515,7 @@ export const cases: CaseStudy[] = [
                 text: 'Zmiana powitania, tonu czy języka jest od razu widoczna w podglądzie rozmowy. Użytkownik widzi efekt, zanim agent porozmawia z klientem.',
               },
             ],
+            stack: true,
             images: ['agent-profile/profile', 'agent-profile/profile-edit'],
             captions: ['Profil agenta z podglądem rozmowy', 'Edycja tożsamości agenta'],
           },
@@ -528,7 +527,7 @@ export const cases: CaseStudy[] = [
                   'Configure z zakładkami General (tożsamość, opis firmy, język, dostęp do danych), Audiences i Copilot: ustawienia zupełnie różnej natury w jednym miejscu',
                   'To, jak i kiedy agent odpowiada oraz przekazuje rozmowy, było w innych miejscach: Handoff, Channels',
                 ],
-                images: ['agent-profile/configure', 'agent-profile/handoff'],
+                images: ['agent-profile/configure-full', 'agent-profile/handoff-full'],
               },
               after: {
                 list: [
@@ -587,6 +586,7 @@ export const cases: CaseStudy[] = [
                 text: 'Changing the greeting, tone or language is instantly visible in a conversation preview. Users see the result before the agent talks to a customer.',
               },
             ],
+            stack: true,
             images: ['agent-profile/profile', 'agent-profile/profile-edit'],
             captions: ['Agent profile with conversation preview', 'Editing the agent’s identity'],
           },
@@ -598,7 +598,7 @@ export const cases: CaseStudy[] = [
                   'Configure with General (identity, company description, language, data access), Audiences and Copilot tabs: settings of a completely different nature in one place',
                   'How and when the agent responds and hands over lived elsewhere: Handoff, Channels',
                 ],
-                images: ['agent-profile/configure', 'agent-profile/handoff'],
+                images: ['agent-profile/configure-full', 'agent-profile/handoff-full'],
               },
               after: {
                 list: [
@@ -669,7 +669,6 @@ export const cases: CaseStudy[] = [
           },
           {
             title: 'Przed i po',
-            stack: true,
             compare: {
               before: {
                 list: [
@@ -752,7 +751,6 @@ export const cases: CaseStudy[] = [
           },
           {
             title: 'Before and after',
-            stack: true,
             compare: {
               before: {
                 list: [

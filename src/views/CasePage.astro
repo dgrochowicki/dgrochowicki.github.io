@@ -64,10 +64,12 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
             )}
             {s.steps?.some((st) => st.images) && <CaseStep step={s.steps[0]} n={1} lang={lang} />}
             {s.note && <p class="note">{s.note}</p>}
-            {s.stack && s.compare && <>
-              <span class="badge">{t.before}</span>
-              <ul class="bullets">{s.compare.before.list.map((l) => <li>{l}</li>)}</ul>
-            </>}
+            {s.compare && (['before', 'after'] as const).map((k) => (
+              <div class:list={['state', k]}>
+                <span class="badge">{t[k]}</span>
+                <ul class="bullets">{s.compare![k].list.map((l) => <li>{l}</li>)}</ul>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -82,32 +84,13 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
           </Fragment>
         ))}
 
-        {s.stack && s.compare && (['before', 'after'] as const).map((k) => (
-          <Fragment>
-            {k === 'after' && (
-              <div class="row next-step">
-                <span></span>
-                <div class="content after">
-                  <span class="badge">{t.after}</span>
-                  <ul class="bullets">{s.compare!.after.list.map((l) => <li>{l}</li>)}</ul>
-                </div>
-              </div>
-            )}
-            <div class="imgs step-imgs stack">
-              {s.compare![k].images.map((src) => <Figure src={src} caption={t[k]} stage="top" />)}
-            </div>
-          </Fragment>
-        ))}
-
-        {s.compare && !s.stack && (
-          <div class="compare">
-            {(['before', 'after'] as const).map((k) => (
-              <div class:list={['col', k]}>
-                <span class="badge">{t[k]}</span>
-                <ul class="bullets">{s.compare![k].list.map((l) => <li>{l}</li>)}</ul>
-                {s.compare![k].images.map((src) => <Figure src={src} caption={t[k]} sizes="(max-width: 860px) 100vw, 600px" />)}
-              </div>
-            ))}
+        {s.compare && (
+          <div class="imgs step-imgs compare">
+            {/* Pary w kadrze jak „Jeden mechanizm zamiast dwóch”; nieparzysty ostatni obraz na całą szerokość */}
+            {(['before', 'after'] as const).flatMap((k) => s.compare![k].images.map((src) => ({ src, k }))).map(({ src, k }, n, all) => {
+              const alone = n === all.length - 1 && all.length % 2 === 1;
+              return <div class:list={{ alone }}><Figure src={src} caption={t[k]} stage={alone ? 'top' : 'bleed'} sizes={alone ? undefined : '(max-width: 860px) 720px, 1100px'} /></div>;
+            })}
           </div>
         )}
 
@@ -240,15 +223,15 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
   .effect-text { font-weight: 600; margin: 0; }
   .process :global(figcaption) { font-size: 13px; }
 
-  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: var(--space-group); }
-  .compare .col { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 18px; }
-  .compare .after { border-color: color-mix(in srgb, var(--fg) 35%, transparent); }
+  /* Przed i po: teksty jeden pod drugim, obrazy w 2 kolumnach */
+  .state + .state { margin-top: var(--space-group); }
+  .imgs.compare { grid-template-columns: 1fr 1fr; }
+  .compare > div { min-width: 0; }
+  .compare > .alone { grid-column: 1 / -1; }
   .badge { align-self: start; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; padding: 3px 10px; border-radius: 999px; background: var(--bg-soft); }
-  .content > .badge { display: inline-block; margin-bottom: 16px; }
+  .state .badge { display: inline-block; margin-bottom: 16px; }
   .after .badge { background: var(--accent); color: var(--accent-fg); }
-  .compare .bullets { font-size: 15px; }
-  .compare :global(figcaption) { display: none; }
-  @media (max-width: 860px) { .compare { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) { .imgs.compare { grid-template-columns: 1fr; } }
 
   /* Wniosek: bez tła, duży nagłówek, link do eseju w kolorze linku ze strzałką */
   .lesson { margin-top: clamp(56px, 8vw, 96px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--line); }

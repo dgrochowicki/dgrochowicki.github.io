@@ -14,8 +14,8 @@ export type Step = {
   outcome?: string;
   /** Obrazy przy tej decyzji, na pełną szerokość */
   images?: string[];
-  /** Kadr w szarej ramce: center (cały obraz), bleed (ucięty z prawej i dołu), modal (jak bleed, kadr na modalu), flush (od krawędzi) */
-  stage?: 'center' | 'bleed' | 'modal' | 'flush';
+  /** Kadr w szarej ramce: center (cały obraz), top (jak cover), bleed (ucięty z prawej i dołu), modal (jak bleed, kadr na modalu), flush (od krawędzi) */
+  stage?: 'center' | 'top' | 'bleed' | 'modal' | 'flush';
   captions?: string[];
 };
 export type Research = {
@@ -353,15 +353,18 @@ export const cases: CaseStudy[] = [
               {
                 title: 'Nowa lista onboardingowa',
                 text: 'Tylko najważniejsze kroki do pierwszego uruchomienia. Onboarding nie jest zamkniętym tourem. Przyciski CTA prowadzą do konkretnych miejsc w strukturze agenta, żeby użytkownik poznał jego budowę i wiedział, gdzie później szukać ustawień.',
+                images: ['onboarding/step-company', 'onboarding/step-product', 'onboarding/step-answers', 'onboarding/step-channels'],
+                stage: 'top',
+                captions: ['Krok 2: co Lyro wie o firmie', 'Krok 3: co Lyro wie o produktach', 'Krok 4: jak Lyro odpowiada', 'Krok 5: gdzie Lyro odpowiada'],
               },
               {
                 title: 'Aktywacja: co dalej z listą',
                 text: 'Aktywacja na dowolnym kanale chowa stronę onboardingu. Agent zaczyna pracę, a użytkownik musi śledzić jego działanie, dlatego w miejscu Setupu pokazujemy Hub, a niewykonane kroki jako „recommended steps”. Sam Hub przebudowałem na podstawie danych: w Amplitude, gdzie śledziłem adopcję funkcji Lyro, było widać, że części jego elementów prawie nikt nie klikał, bo użytkownicy wchodzili w te same miejsca z menu.',
+                images: ['onboarding/hub'],
+                stage: 'top',
+                captions: ['Hub po aktywacji z rekomendowanymi krokami'],
               },
             ],
-            stack: true,
-            images: ['onboarding/setup', 'onboarding/hub'],
-            captions: ['Setup: agent przedstawia się w pierwszej osobie', 'Hub po aktywacji z rekomendowanymi krokami'],
           },
           {
             title: 'Przed i po',
@@ -431,15 +434,18 @@ export const cases: CaseStudy[] = [
               {
                 title: 'A new onboarding list',
                 text: 'Only the steps essential for the first launch. Onboarding isn’t a closed tour. CTAs lead to specific places in the agent’s structure, so users learn how it’s built and where to find settings later.',
+                images: ['onboarding/step-company', 'onboarding/step-product', 'onboarding/step-answers', 'onboarding/step-channels'],
+                stage: 'top',
+                captions: ['Step 2: what Lyro knows about the company', 'Step 3: what Lyro knows about the products', 'Step 4: how Lyro answers', 'Step 5: where Lyro responds'],
               },
               {
                 title: 'Activation: what happens to the list',
                 text: 'Activating any channel hides the onboarding page. The agent starts working and the user needs to monitor it, so the Hub replaces Setup and any skipped steps appear as “recommended steps”. I also redesigned the Hub itself based on data: Amplitude, where I tracked adoption of Lyro features, showed that some of its elements were barely clicked because users reached the same places from the menu.',
+                images: ['onboarding/hub'],
+                stage: 'top',
+                captions: ['Hub after activation with recommended steps'],
               },
             ],
-            stack: true,
-            images: ['onboarding/setup', 'onboarding/hub'],
-            captions: ['Setup: the agent introduces itself in the first person', 'Hub after activation with recommended steps'],
           },
           {
             title: 'Before and after',

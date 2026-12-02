@@ -72,7 +72,7 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
             {n > 0 && <div class="row next-step"><span></span><div class="content"><CaseStep step={st} n={n + 1} lang={lang} /></div></div>}
             {st.images && (
               <div class:list={['imgs', 'step-imgs', `n${st.images.length}`]}>
-                {st.images.map((src, k) => <Figure src={src} caption={st.captions?.[k]} stage={st.stage ?? 'center'} sizes={st.stage === 'bleed' ? '(max-width: 860px) 720px, 1080px' : st.images!.length > 1 ? '(max-width: 860px) 100vw, 600px' : undefined} />)}
+                {st.images.map((src, k) => <Figure src={src} caption={st.captions?.[k]} stage={st.stage ?? 'center'} sizes={st.stage === 'bleed' || st.stage === 'modal' ? '(max-width: 860px) 720px, 1100px' : st.images!.length > 1 ? '(max-width: 860px) 100vw, 600px' : undefined} />)}
               </div>
             )}
           </Fragment>
@@ -91,8 +91,8 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
         )}
 
         {s.images && (
-          <div class:list={['imgs', 'step-imgs', `n${s.images.length}`]}>
-            {s.images.map((src, n) => <Figure src={src} caption={s.captions?.[n]} stage="center" sizes={imgSizes(s.images!.length)} />)}
+          <div class:list={['imgs', 'step-imgs', s.stack ? 'stack' : `n${s.images.length}`]}>
+            {s.images.map((src, n) => <Figure src={src} caption={s.captions?.[n]} stage={s.stack ? 'top' : 'center'} sizes={imgSizes(s.stack ? 1 : s.images!.length)} />)}
           </div>
         )}
 
@@ -186,6 +186,7 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
   /* Między decyzjami dwa razy tyle, co między decyzją a jej obrazem */
   .block .row.next-step { border-top: 0; padding-top: clamp(64px, 8vw, 96px); }
   .imgs.step-imgs { margin-top: var(--space-group); }
+  .imgs.stack { gap: var(--space-group); }
   .step-imgs > :global(*) { min-width: 0; }
   .diagram { margin-top: var(--space-group); background: var(--bg-soft); border-radius: var(--radius); padding: clamp(20px, 3vw, 40px); }
   .content { max-width: var(--text); }

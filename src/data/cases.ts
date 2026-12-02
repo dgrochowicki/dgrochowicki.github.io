@@ -14,8 +14,8 @@ export type Step = {
   outcome?: string;
   /** Obrazy przy tej decyzji, na pełną szerokość */
   images?: string[];
-  /** Kadr w szarej ramce: center (cały obraz), bleed (ucięty z prawej i dołu), flush (od krawędzi) */
-  stage?: 'center' | 'bleed' | 'flush';
+  /** Kadr w szarej ramce: center (cały obraz), bleed (ucięty z prawej i dołu), modal (jak bleed, kadr na modalu), flush (od krawędzi) */
+  stage?: 'center' | 'bleed' | 'modal' | 'flush';
   captions?: string[];
 };
 export type Research = {
@@ -31,6 +31,8 @@ export type Section = {
   steps?: Step[];
   images?: string[];
   captions?: string[];
+  /** Obrazy jeden pod drugim, na pełną szerokość */
+  stack?: boolean;
   compare?: { before: { list: string[]; images: string[] }; after: { list: string[]; images: string[] } };
   note?: string;
 };
@@ -182,27 +184,25 @@ export const cases: CaseStudy[] = [
                 title: 'Istniejący komponent zamiast nowego',
                 text: 'Do budowania warunków użyliśmy komponentu „smart views” z inboxa, który użytkownicy już znali. Bez nowych komponentów czas implementacji był znacznie krótszy.',
                 rejected: 'osobny kreator warunków zaprojektowany od zera.',
-                images: ['audiences/d4-smart-views', 'audiences/d4-add-audience'],
+                images: ['audiences/Smart_views', 'audiences/add-audience'],
+                stage: 'modal',
                 captions: ['Smart views w inboxie', 'Ten sam komponent w Audiences'],
               },
             ],
           },
           {
-            title: 'Przykład: pytanie o panel z researchu',
+            title: 'Przykład: audience „English users”',
             steps: [
-              {
-                title: 'Grupy według strony',
-                text: 'Trzy audiences, każda z warunkiem URL jednego panelu.',
-              },
+              { title: 'Kanały', text: 'Gdzie grupa w ogóle obowiązuje: All channels, Live chat lub Messenger.' },
+              { title: 'Warunki', text: 'Bloki warunków: AND w bloku, OR między blokami. Np. język przeglądarki = English AND konkretny URL.' },
               {
                 title: 'Przypisanie',
-                text: 'Q&A o logowaniu do każdego panelu przypisane do jego grupy. Wspólne treści zostają dla Everyone.',
-              },
-              {
-                title: 'Odpowiedź',
-                text: 'Pytanie „Jak zalogować się do panelu?” zadane na stronie danego panelu dostaje odpowiedź tylko o nim.',
+                text: 'Audience przypisany do źródła wiedzy, np. dedykowanego PDF-a. Agent użyje go tylko w rozmowach z tą grupą. Reszta źródeł zostaje dla Everyone.',
               },
             ],
+            stack: true,
+            images: ['audiences/example-modal', 'audiences/example-source'],
+            captions: ['Definicja audience', 'Przypisanie audience do pojedynczego Q&A'],
           },
         ],
         lesson: 'Zanim zaprojektujesz funkcję, sprawdź, czy nie potrzebujesz prymitywu.',
@@ -278,27 +278,25 @@ export const cases: CaseStudy[] = [
                 title: 'An existing component instead of a new one',
                 text: 'To build conditions we reused the “smart views” component from the inbox, which users already knew. With no new components, implementation took much less time.',
                 rejected: 'a separate condition builder designed from scratch.',
-                images: ['audiences/d4-smart-views', 'audiences/d4-add-audience'],
+                images: ['audiences/Smart_views', 'audiences/add-audience'],
+                stage: 'modal',
                 captions: ['Smart views in the inbox', 'The same component in Audiences'],
               },
             ],
           },
           {
-            title: 'Example: the panel question from research',
+            title: 'Example: the “English users” audience',
             steps: [
-              {
-                title: 'Groups by page',
-                text: 'Three audiences, each with the URL condition of one panel.',
-              },
+              { title: 'Channels', text: 'Where the group applies at all: All channels, Live chat or Messenger.' },
+              { title: 'Conditions', text: 'Condition blocks: AND within a block, OR between blocks. E.g. browser language = English AND a specific URL.' },
               {
                 title: 'Assignment',
-                text: 'The login Q&A for each panel is assigned to its group. Shared content stays with Everyone.',
-              },
-              {
-                title: 'Answer',
-                text: '“How do I log in to the panel?” asked on a panel\'s page gets an answer about that panel only.',
+                text: 'The audience is assigned to a knowledge source, e.g. a dedicated PDF. The agent uses it only with that group; all other sources stay with Everyone.',
               },
             ],
+            stack: true,
+            images: ['audiences/example-modal', 'audiences/example-source'],
+            captions: ['Audience definition', 'Assigning an audience to a single Q&A'],
           },
         ],
         lesson: 'Before you design a feature, check whether you need a primitive instead.',

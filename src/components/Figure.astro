@@ -2,7 +2,7 @@
 import { Image, getImage } from 'astro:assets';
 import { img } from '../lib/images';
 
-interface Props { src: string; caption?: string; alt?: string; sizes?: string; eager?: boolean; frame?: boolean; stage?: 'center' | 'bleed' | 'flush' | 'top' | 'card' }
+interface Props { src: string; caption?: string; alt?: string; sizes?: string; eager?: boolean; frame?: boolean; stage?: 'center' | 'bleed' | 'modal' | 'flush' | 'top' | 'card' }
 const { src, caption, alt, sizes = '(max-width: 1248px) 100vw, 1200px', eager = false, frame = true, stage } = Astro.props;
 const meta = img(src);
 const full = await getImage({ src: meta, width: Math.min(meta.width, 2400), format: 'webp' });
@@ -40,8 +40,8 @@ const full = await getImage({ src: meta, width: Math.min(meta.width, 2400), form
   @media (max-width: 860px) { .card a { aspect-ratio: 5 / 2; } .card img { width: 100%; } }
   /* Obraz od krawędzi: obwódka w kolorze tła ramki oddziela go od strony */
   .flush a { border: 1px solid var(--bg-soft); }
-  .bleed a { aspect-ratio: 590 / 600; padding: clamp(20px, 4vw, 48px) 0 0 clamp(20px, 4vw, 48px); }
-  .bleed img { width: 1080px; max-width: none; border-radius: 8px 0 0 0; }
-  @media (max-width: 860px) { .bleed img { width: 720px; } .bleed a { aspect-ratio: 1; } }
+  .bleed a, .modal a { aspect-ratio: 450 / 516; padding: clamp(20px, 4vw, 48px) 0 0 clamp(20px, 4vw, 48px); }
+  .bleed img, .modal img { height: 104%; max-width: none; object-fit: cover; object-position: 0 0; border-radius: 8px 0 0 0; }
+  .modal img { object-position: 30% 0; }
   figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
 </style>

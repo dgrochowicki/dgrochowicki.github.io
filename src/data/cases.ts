@@ -490,7 +490,7 @@ export const cases: CaseStudy[] = [
         year: '2026',
         effect: 'Koncepcja trafiła do dalszych planów, ale zakończyłem pracę w Tidio, zanim przyszła kolej na jej wdrożenie. Cel: mniej zgłoszeń do supportu o to, gdzie są ustawienia agenta.',
         processImages: ['agent-profile/process-1', 'agent-profile/process-2', 'agent-profile/process-3'],
-        processCaptions: ['Obecna nawigacja, model mentalny i nowa struktura', 'Struktura nowego modelu: profil, praca z zespołem, ustawienia domyślne', 'Dokument roboczy: model agenta i nawigacji (wersja 17)'],
+        processCaptions: ['Obecna nawigacja, model mentalny i nowa struktura', 'Dokument roboczy (wersja 17): diagnoza i model agenta', 'Ten sam dokument: mapowanie, ryzyka i plan walidacji'],
         sections: [
           {
             title: 'Problem',
@@ -561,7 +561,7 @@ export const cases: CaseStudy[] = [
         year: '2026',
         effect: 'Planned for a later stage, but I left Tidio before it came up for implementation. Goal: fewer support tickets asking where agent settings live.',
         processImages: ['agent-profile/process-1', 'agent-profile/process-2', 'agent-profile/process-3'],
-        processCaptions: ['Current navigation, mental model and new structure', 'Structure of the new model: profile, working with the team, defaults', 'Working doc: agent and navigation model (version 17)'],
+        processCaptions: ['Current navigation, mental model and new structure', 'Working doc (version 17): diagnosis and agent model', 'Same doc: mapping, risks and validation plan'],
         sections: [
           {
             title: 'Problem',

@@ -188,7 +188,7 @@ export const skills: L10n<{ title: string; items: string[]; pills?: boolean }[]>
     {
       title: 'Narzędzia i nie tylko',
       pills: true,
-      items: ['Figma', 'Claude', 'Amplitude', 'HTML/CSS', 'Photoshop', 'Illustrator', 'InDesign', 'Branding', 'Strony www', 'DTP'],
+      items: ['Figma', 'Claude', 'Claude Code', 'Amplitude', 'HTML/CSS', 'Photoshop', 'Illustrator', 'InDesign', 'Branding', 'Strony www', 'DTP'],
     },
   ],
   en: [
@@ -203,7 +203,7 @@ export const skills: L10n<{ title: string; items: string[]; pills?: boolean }[]>
     {
       title: 'Tools and more',
       pills: true,
-      items: ['Figma', 'Claude', 'Amplitude', 'HTML/CSS', 'Photoshop', 'Illustrator', 'InDesign', 'Branding', 'Web design', 'DTP'],
+      items: ['Figma', 'Claude', 'Claude Code', 'Amplitude', 'HTML/CSS', 'Photoshop', 'Illustrator', 'InDesign', 'Branding', 'Web design', 'DTP'],
     },
   ],
 };

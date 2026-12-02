@@ -2,12 +2,12 @@
 import { Image, getImage } from 'astro:assets';
 import { img } from '../lib/images';
 
-interface Props { src: string; caption?: string; alt?: string; sizes?: string; eager?: boolean; frame?: boolean }
-const { src, caption, alt, sizes = '(max-width: 1248px) 100vw, 1200px', eager = false, frame = true } = Astro.props;
+interface Props { src: string; caption?: string; alt?: string; sizes?: string; eager?: boolean; frame?: boolean; stage?: 'center' | 'bleed' | 'flush' | 'top' | 'card' }
+const { src, caption, alt, sizes = '(max-width: 1248px) 100vw, 1200px', eager = false, frame = true, stage } = Astro.props;
 const meta = img(src);
 const full = await getImage({ src: meta, width: Math.min(meta.width, 2400), format: 'webp' });
 ---
-<figure class:list={['fig', { frame }]}>
+<figure class:list={['fig', stage ? ['stage', stage] : { frame }]}>
   <a href={full.src} data-lightbox data-caption={caption ?? ''}>
     <Image
       src={meta}
@@ -26,5 +26,22 @@ const full = await getImage({ src: meta, width: Math.min(meta.width, 2400), form
   .frame a { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--bg-soft); }
   .fig img { display: block; width: 100%; height: auto; transition: transform .3s; }
   .fig a:hover img { transform: scale(1.01); }
+  /* Szara ramka jak w coverze: obraz z marginesem, cały albo ucięty */
+  .stage a { background: var(--bg-soft); border-radius: var(--radius); overflow: hidden; }
+  /* Pary obok siebie: ramki równej wysokości */
+  .center { display: flex; flex-direction: column; height: 100%; }
+  .center a { flex: 1; display: grid; place-items: center; padding: clamp(16px, 4vw, 48px); }
+  .center img { width: auto; max-width: 100%; border-radius: 8px; }
+  /* Jak cover: obraz od góry, ucięty od dołu. top: szeroki, card: wąska karta na środku */
+  .top a { padding: clamp(16px, 4.5vw, 56px) 5% 0; max-height: 675px; }
+  .top img { border-radius: 8px 8px 0 0; }
+  .card a { padding: clamp(16px, 4vw, 48px) 5% 0; aspect-ratio: 1222 / 321; }
+  .card img { width: 66.6%; margin: 0 auto; border-radius: 8px 8px 0 0; box-shadow: 0 8px 32px rgba(40, 30, 90, .08); }
+  @media (max-width: 860px) { .card a { aspect-ratio: 5 / 2; } .card img { width: 100%; } }
+  /* Obraz od krawędzi: obwódka w kolorze tła ramki oddziela go od strony */
+  .flush a { border: 1px solid var(--bg-soft); }
+  .bleed a { aspect-ratio: 590 / 600; padding: clamp(20px, 4vw, 48px) 0 0 clamp(20px, 4vw, 48px); }
+  .bleed img { width: 1080px; max-width: none; border-radius: 8px 0 0 0; }
+  @media (max-width: 860px) { .bleed img { width: 720px; } .bleed a { aspect-ratio: 1; } }
   figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
 </style>

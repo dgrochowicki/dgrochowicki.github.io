@@ -1,0 +1,29 @@
+---
+import type { Step } from '../data/cases';
+import { ui, type Lang } from '../lib/i18n';
+interface Props { step: Step; n: number; lang: Lang }
+const { step, n, lang } = Astro.props;
+const t = ui[lang];
+---
+<div class="step">
+  <span class="num">{n}</span>
+  <div>
+    <h3>{step.title}</h3>
+    <p>{step.text}</p>
+    {(step.tradeoff || step.rejected || step.outcome) && <div class="asides">
+    {step.tradeoff && <p class="aside"><strong>{t.tradeoff}:</strong> {step.tradeoff}</p>}
+    {step.rejected && <p class="aside"><strong>{t.rejected}:</strong> {step.rejected}</p>}
+    {step.outcome && <p class="aside"><strong>{t.outcomeLabel}:</strong> {step.outcome}</p>}
+    </div>}
+  </div>
+</div>
+
+<style>
+  .step { display: grid; grid-template-columns: 32px 1fr; gap: 14px; }
+  .num { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--accent-fg); display: grid; place-items: center; font-family: var(--mono); font-weight: 500; font-size: 13px; }
+  h3 { font-size: 17px; margin: 2px 0 6px; }
+  p { margin: 0; }
+  /* Cena / Odrzucone / Co to dało: ten sam tekst co opis, oddzielony odstępem */
+  .asides { display: flex; flex-direction: column; gap: 8px; margin-top: 24px; }
+  .aside strong { font-weight: 600; }
+</style>

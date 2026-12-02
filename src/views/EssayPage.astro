@@ -86,7 +86,6 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
 
   .block { padding-top: var(--space-block); scroll-margin-top: 24px; }
   .block .row { border-top: 1px solid var(--line); }
-  .block h2.label { font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--fg); }
   .content { max-width: var(--text); }
   .content h3 { font-size: 20px; margin-bottom: 16px; }
   .content h4.eyebrow { margin: 18px 0 4px; }
@@ -103,7 +102,7 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
   .lesson .eyebrow { color: var(--accent); margin-bottom: 12px; }
   .lesson p:not(.eyebrow) { font-size: clamp(17px, 1.8vw, 20px); line-height: 1.5; max-width: 38em; margin: 0 0 12px; }
   .lesson p:last-child { margin-bottom: 0; }
-  @media (prefers-color-scheme: dark) { .lesson { background: var(--bg-soft); color: var(--fg); border: 1px solid var(--line); } }
+  :global([data-theme='dark']) .lesson { background: var(--bg-soft); color: var(--fg); border: 1px solid var(--line); }
 
   .next { padding-top: 40px; padding-bottom: clamp(56px, 8vw, 96px); }
   .next a { display: flex; flex-direction: column; gap: 6px; text-decoration: none; border-top: 1px solid var(--line); padding-top: 28px; }

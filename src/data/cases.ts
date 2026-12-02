@@ -5,7 +5,25 @@ import type { L10n } from '../lib/i18n';
  * Sekcja może mieć: text (akapity), list (punkty), steps (numerowane decyzje),
  * images (obrazy pod sekcją), compare (przed/po), note (wyróżniona notka).
  */
-export type Step = { title: string; text: string; rejected?: string };
+export type Step = {
+  title: string;
+  text: string;
+  /** Pod opisem w kolejności: Cena → Odrzucone → Co to dało */
+  tradeoff?: string;
+  rejected?: string;
+  outcome?: string;
+  /** Obrazy przy tej decyzji, na pełną szerokość */
+  images?: string[];
+  /** Kadr w szarej ramce: center (cały obraz), bleed (ucięty z prawej i dołu), flush (od krawędzi) */
+  stage?: 'center' | 'bleed' | 'flush';
+  captions?: string[];
+};
+export type Research = {
+  intro: string;
+  cards: { title: string; text: string }[];
+  quote?: { text: string; source: string };
+  insight: string;
+};
 export type Section = {
   title: string;
   text?: string[];
@@ -34,9 +52,17 @@ export type CaseContent = {
   year?: string;
   /** Efekt: wyróżniony blok po sekcji „Rozwiązanie” */
   effect: string;
+  /** Ograniczenia: osobna sekcja po Problemie, każdy wpis to akapit */
+  constraints?: string[];
+  /** Osobna sekcja po Problemie */
+  research?: Research;
+  /** Nazwa diagramu pod tekstem Efektu (patrz CasePage.astro) */
+  diagram?: string;
   /** Miniatury materiałów roboczych (otwierają się w lightboxie) */
   processImages: string[];
   processCaptions: string[];
+  /** Kadr obrazu procesu: card (wąska karta na środku); domyślnie poziome jak cover, pionowe w całości */
+  processStages?: ('card' | undefined)[];
   sections: Section[];
   lesson: string;
 };
@@ -94,57 +120,89 @@ export const cases: CaseStudy[] = [
         scope: ['Research', 'Model konfiguracji', 'User flows', 'UI', 'Testy z użytkownikami'],
         team: ['PM', 'EM', 'QA', '2–3 BE', '2–4 FE'],
         year: '2025',
-        effect: 'Funkcja dla większych firm. Ten sam mechanizm trafił później do Guidance, Procedures, Actions i wykluczania grup z rozmów z Lyro.',
-        processImages: ['audiences/process-1', 'audiences/process-2'],
-        processCaptions: ['Mapa hipotez i researchu: od zgłoszeń większych klientów do modelu grup', 'User flows: filtrowanie, akcje zbiorcze i przypisywanie audiences'],
+        effect: 'Wykluczenia z Handoff przeszły na wspólny model, a ten sam mechanizm trafił później do Guidance, Procedures i Actions bez budowania czegokolwiek od nowa.',
+        diagram: 'audiences',
+        constraints: [
+          'Lyro miał już mechanizm wykluczania odwiedzających z rozmów z agentem, tworzony w Handoff na podobnych zasadach jak grupy. Klienci z niego korzystali, więc nic nie mogło się zepsuć.',
+          'Domyślne zachowanie agenta musiało zostać takie samo dla klientów, którzy nie skonfigurują grup.',
+        ],
+        research: {
+          intro: 'Zgłoszenia z supportu i sprzedaży oraz wywiady z klientami.',
+          cards: [
+            { title: 'Różne grupy klientów', text: 'Firma z kilkoma markami na jednym koncie Instagram pytała, jak agent ma je rozróżnić. Bez tego nie użyłaby Lyro na swoim najważniejszym kanale.' },
+            { title: 'Różne kanały', text: 'Klient chciał, żeby agent odpowiadał inaczej na Instagramie i Facebooku niż na live chacie, a cała reszta została bez zmian.' },
+            { title: 'Różne strony', text: 'To samo pytanie, „Jak zalogować się do panelu?”, dotyczyło trzech różnych paneli. Lyro mylił się w 66% przypadków.' },
+          ],
+          quote: { text: 'It\'s almost like the multiple knowledge base idea… we dictate to that audience what information we actually want to allow them to see.', source: 'klient, wywiad' },
+          insight: 'Klienci prosili o wiele baz wiedzy, a potrzebowali jednej bazy i kontroli nad tym, kto co widzi.',
+        },
+        processImages: ['audiences/process-hypothesis', 'audiences/process-flows'],
+        processStages: ['card'],
+        processCaptions: [
+          'Pierwsza hipoteza: foldery Q&A włączane warunkowo, na bazie istniejących segmentów klientów. Ostatecznie grupy przypisujemy do dowolnego źródła i używamy w całym agencie.',
+          'Scenariusze user flow: dodawanie audience, edycja filtrów i warunków, usuwanie',
+        ],
         sections: [
           {
             title: 'Problem',
-            text: [
-              'Lyro korzystał z jednej bazy wiedzy, a każde źródło było dostępne w każdej rozmowie. Więksi klienci potrzebowali, żeby agent odpowiadał inaczej różnym grupom, na przykład:',
-            ],
-            list: [
-              'inne treści dla klientów z innego kraju lub w innym języku',
-              'osobne informacje dla klientów VIP',
-              'odpowiedzi zależne od strony, na której jest klient',
-            ],
+            text: ['Lyro korzystał z jednej bazy wiedzy, a każde źródło było dostępne w każdej rozmowie. Więksi klienci potrzebowali, żeby agent odpowiadał inaczej różnym grupom odwiedzających.'],
           },
           {
             title: 'Rozwiązanie',
-            text: ['Audiences: grupy odwiedzających budowane z kanałów i warunków, przypisywane do źródeł wiedzy. Domyślnie: Everyone.'],
+            text: ['Audiences: grupy odwiedzających budowane z kanałów i warunków, zarządzane w jednym miejscu i używane w różnych częściach agenta, na początek w źródłach wiedzy i wykluczeniach. Domyślnie: Everyone.'],
           },
           {
             title: 'Kluczowe decyzje',
             steps: [
               {
                 title: 'Grupy zamiast osobnych baz wiedzy',
-                text: 'Kilka baz to kilka kopii tych samych treści do utrzymania. Audiences zostawiają jedną bazę i tylko zawężają, kto widzi dane źródło.',
-                rejected: 'osobna baza wiedzy dla każdej grupy',
+                text: 'Kilka baz to kilka kopii tych samych treści do utrzymania. Zaproponowałem, żeby baza została jedna, a Audiences tylko zawężały, kto widzi dane źródło.',
+                tradeoff: 'użytkownik musi poznać nowe pojęcie i pamiętać o przypisaniu grupy do źródła.',
+                rejected: 'osobna baza dla każdej grupy oraz obejście przez Tasks, które wymagało osobnego taska dla każdego scenariusza i łatwo było coś pominąć.',
+                images: ['audiences/d1-source'],
+                stage: 'flush',
+                captions: ['Wybór audience przy pojedynczym Q&A'],
               },
               {
                 title: 'Prosty, addytywny model',
-                text: 'Klient może należeć do kilku grup naraz, bez priorytetów i konfliktów. Domyślnie wszystko jest dla Everyone, więc wdrożenie niczego nie psuje. Rozmowy można sprawdzić w inboxie, w folderze Lyro.',
+                text: 'Klient może należeć do kilku grup naraz, bez priorytetów i konfliktów, więc użytkownik nie musi przewidywać, która reguła wygra. Domyślnie wszystko jest dla Everyone, więc wdrożenie niczego nie psuje.',
+                tradeoff: 'grupa zawsze widzi też to, co ma Everyone. W wywiadzie klient chciał, żeby grupa z Instagrama widziała tylko swoje treści, „zamiast wszystkiego plus Instagram”. Da się to osiągnąć, przenosząc źródła z Everyone do konkretnych grup, ale przy wielu grupach trudniej to utrzymać. Wybraliśmy przewidywalność dla większości kosztem wygody w tym przypadku.',
+              },
+              {
+                title: 'Jeden mechanizm zamiast dwóch',
+                text: 'Zamiast budować osobny filtr tylko dla bazy wiedzy, przebudowaliśmy mechanizm wykluczeń z Handoff we wspólny model grup. Audiences dostały własne zarządzanie (tworzenie i edycja w jednym miejscu), istniejące wykluczenia przemigrowaliśmy na nowy model, a dopiero potem włączyliśmy grupy w źródłach wiedzy.',
+                tradeoff: 'większy zakres na start i migracja konfiguracji, z których klienci już korzystali.',
+                rejected: 'osobny filtr tylko dla Knowledge: szybszy do wdrożenia, ale oznaczałby dwa mechanizmy do utrzymania i do zrozumienia.',
+                outcome: 'kolejne części agenta dostały audiences bez budowania czegokolwiek od nowa.',
+                images: ['audiences/d3-before-handoff', 'audiences/d3-after'],
+                stage: 'bleed',
+                captions: ['Przed: wykluczenia przypisywane tylko w Handoff', 'Po: audiences zarządzane w jednym miejscu'],
               },
               {
                 title: 'Istniejący komponent zamiast nowego',
-                text: 'Do budowania warunków użyliśmy komponentu „smart views” z inboxa. Bez nowych komponentów czas implementacji był znacznie krótszy.',
+                text: 'Do budowania warunków użyliśmy komponentu „smart views” z inboxa, który użytkownicy już znali. Bez nowych komponentów czas implementacji był znacznie krótszy.',
+                rejected: 'osobny kreator warunków zaprojektowany od zera.',
+                images: ['audiences/d4-smart-views', 'audiences/d4-add-audience'],
+                captions: ['Smart views w inboxie', 'Ten sam komponent w Audiences'],
               },
             ],
-            images: ['audiences/configure', 'audiences/add-audience'],
-            captions: ['Lista audiences w Configure', 'Dodawanie audience: kanały i warunki'],
           },
           {
-            title: 'Przykład: audience „English users”',
+            title: 'Przykład: pytanie o panel z researchu',
             steps: [
-              { title: 'Kanały', text: 'Gdzie grupa w ogóle obowiązuje: All channels, Live chat lub Messenger.' },
-              { title: 'Warunki', text: 'Bloki warunków: AND w bloku, OR między blokami. Np. język przeglądarki = English AND konkretny URL.' },
+              {
+                title: 'Grupy według strony',
+                text: 'Trzy audiences, każda z warunkiem URL jednego panelu.',
+              },
               {
                 title: 'Przypisanie',
-                text: 'Audience przypisany do źródła wiedzy, np. dedykowanego PDF-a. Agent użyje go tylko w rozmowach z tą grupą. Reszta źródeł zostaje dla Everyone.',
+                text: 'Q&A o logowaniu do każdego panelu przypisane do jego grupy. Wspólne treści zostają dla Everyone.',
+              },
+              {
+                title: 'Odpowiedź',
+                text: 'Pytanie „Jak zalogować się do panelu?” zadane na stronie danego panelu dostaje odpowiedź tylko o nim.',
               },
             ],
-            images: ['audiences/example-modal', 'audiences/example-source'],
-            captions: ['Definicja audience', 'Przypisanie audience do pojedynczego Q&A'],
           },
         ],
         lesson: 'Zanim zaprojektujesz funkcję, sprawdź, czy nie potrzebujesz prymitywu.',
@@ -158,60 +216,92 @@ export const cases: CaseStudy[] = [
         scope: ['Research', 'Configuration model', 'User flows', 'UI', 'User testing'],
         team: ['PM', 'EM', 'QA', '2–3 BE', '2–4 FE'],
         year: '2025',
-        effect: 'A feature for larger companies. The same mechanism later powered Guidance, Procedures, Actions and excluding groups from Lyro conversations.',
-        processImages: ['audiences/process-1', 'audiences/process-2'],
-        processCaptions: ['Hypothesis and research map: from larger customers’ requests to a group model', 'User flows: filtering, bulk actions and assigning audiences'],
+        effect: 'Exclusions from Handoff moved to the shared model, and the same mechanism later reached Guidance, Procedures and Actions without rebuilding anything.',
+        diagram: 'audiences',
+        constraints: [
+          'Lyro already had a way to exclude visitors from conversations with the agent, created in Handoff in a similar way to groups. Customers relied on it, so nothing could break.',
+          'The agent\'s default behaviour had to stay the same for customers who never set up groups.',
+        ],
+        research: {
+          intro: 'Support and sales requests, plus customer interviews.',
+          cards: [
+            { title: 'Different customer groups', text: 'A company with several brands on one Instagram account asked how the agent would tell them apart. Without that, they wouldn\'t use Lyro on their busiest channel.' },
+            { title: 'Different channels', text: 'A customer wanted the agent to answer differently on Instagram and Facebook than in live chat, with everything else unchanged.' },
+            { title: 'Different pages', text: 'The same question, “How do I log in to the panel?”, referred to three different panels. Lyro got it wrong 66% of the time.' },
+          ],
+          quote: { text: 'It\'s almost like the multiple knowledge base idea… we dictate to that audience what information we actually want to allow them to see.', source: 'customer interview' },
+          insight: 'Customers asked for multiple knowledge bases, but what they needed was one base and control over who sees what.',
+        },
+        processImages: ['audiences/process-hypothesis', 'audiences/process-flows'],
+        processStages: ['card'],
+        processCaptions: [
+          'First hypothesis: Q&A folders switched on by conditions, based on existing customer segments. In the end, groups can be assigned to any source and are used across the whole agent.',
+          'User flow scenarios: adding an audience, editing filters and conditions, deleting',
+        ],
         sections: [
           {
             title: 'Problem',
-            text: [
-              'Lyro used a single knowledge base, and every source was available in every conversation. Larger customers needed the agent to answer different groups differently, for example:',
-            ],
-            list: [
-              'different content for customers from another country or language',
-              'separate information for VIP customers',
-              'answers that depend on the page the customer is on',
-            ],
+            text: ['Lyro used a single knowledge base, and every source was available in every conversation. Larger customers needed the agent to answer differently for different groups of visitors.'],
           },
           {
             title: 'Solution',
-            text: ['Audiences: visitor groups built from channels and conditions, assigned to knowledge sources. Default: Everyone.'],
+            text: ['Audiences: visitor groups built from channels and conditions, managed in one place and used across the agent, starting with knowledge sources and exclusions. Default: Everyone.'],
           },
           {
             title: 'Key decisions',
             steps: [
               {
                 title: 'Groups instead of separate knowledge bases',
-                text: 'Several bases mean several copies of the same content to maintain. Audiences keep one base and only narrow down who sees a given source.',
-                rejected: 'a separate knowledge base per group',
+                text: 'Several bases mean several copies of the same content to maintain. I proposed keeping one base and letting Audiences narrow down who sees each source.',
+                tradeoff: 'users need to learn a new concept and remember to assign a group to a source.',
+                rejected: 'a separate base per group, and the existing Tasks workaround, which needed a separate task for every scenario and made it easy to miss something.',
+                images: ['audiences/d1-source'],
+                stage: 'flush',
+                captions: ['Choosing an audience on a single Q&A'],
               },
               {
                 title: 'A simple, additive model',
-                text: 'A customer can belong to several groups at once, with no priorities and no conflicts. Everything defaults to Everyone, so rolling it out breaks nothing. Conversations can be reviewed in the inbox, in the Lyro folder.',
+                text: 'A visitor can belong to several groups at once, with no priorities or conflicts, so nobody has to predict which rule wins. By default everything is for Everyone, so rolling it out breaks nothing.',
+                tradeoff: 'a group always sees what Everyone sees, too. In an interview, a customer wanted their Instagram group to see only its own content, “instead of everything plus Instagram”. That\'s possible by moving sources from Everyone to specific groups, but harder to maintain with many groups. We chose predictability for most customers over convenience in this case.',
               },
               {
-                title: 'Reuse an existing component',
-                text: 'Conditions are built with the inbox “smart views” component. No new components meant a much shorter implementation time.',
+                title: 'One mechanism instead of two',
+                text: 'Instead of building a separate filter just for the knowledge base, we turned the exclusion mechanism from Handoff into a shared group model. Audiences got their own management (create and edit in one place), we migrated existing exclusions to the new model, and only then enabled groups in knowledge sources.',
+                tradeoff: 'a bigger scope up front and migrating configurations customers already relied on.',
+                rejected: 'a separate filter just for Knowledge: faster to ship, but two mechanisms to maintain and to understand.',
+                outcome: 'later parts of the agent got audiences without building anything from scratch.',
+                images: ['audiences/d3-before-handoff', 'audiences/d3-after'],
+                stage: 'bleed',
+                captions: ['Before: exclusions assigned only in Handoff', 'After: audiences managed in one place'],
+              },
+              {
+                title: 'An existing component instead of a new one',
+                text: 'To build conditions we reused the “smart views” component from the inbox, which users already knew. With no new components, implementation took much less time.',
+                rejected: 'a separate condition builder designed from scratch.',
+                images: ['audiences/d4-smart-views', 'audiences/d4-add-audience'],
+                captions: ['Smart views in the inbox', 'The same component in Audiences'],
               },
             ],
-            images: ['audiences/configure', 'audiences/add-audience'],
-            captions: ['Audience list in Configure', 'Adding an audience: channels and conditions'],
           },
           {
-            title: 'Example: the “English users” audience',
+            title: 'Example: the panel question from research',
             steps: [
-              { title: 'Channels', text: 'Where the group applies at all: All channels, Live chat or Messenger.' },
-              { title: 'Conditions', text: 'Condition blocks: AND within a block, OR between blocks. E.g. browser language = English AND a specific URL.' },
+              {
+                title: 'Groups by page',
+                text: 'Three audiences, each with the URL condition of one panel.',
+              },
               {
                 title: 'Assignment',
-                text: 'The audience is assigned to a knowledge source, e.g. a dedicated PDF. The agent uses it only with that group; all other sources stay with Everyone.',
+                text: 'The login Q&A for each panel is assigned to its group. Shared content stays with Everyone.',
+              },
+              {
+                title: 'Answer',
+                text: '“How do I log in to the panel?” asked on a panel\'s page gets an answer about that panel only.',
               },
             ],
-            images: ['audiences/example-modal', 'audiences/example-source'],
-            captions: ['Audience definition', 'Assigning an audience to a single Q&A'],
           },
         ],
-        lesson: 'Before you design a feature, check whether what you need is a primitive.',
+        lesson: 'Before you design a feature, check whether you need a primitive instead.',
       },
     },
   },

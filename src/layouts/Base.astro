@@ -41,6 +41,16 @@ const ogImage = new URL(asset('og.png'), siteUrl).href;
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={pageUrl} />
     <link rel="alternate" hreflang={other} href={href(alt, other)} />
+    <script is:inline>
+      // Motyw przed pierwszym rysowaniem strony, żeby nie mignął zły kolor
+      (() => {
+        const mq = matchMedia('(prefers-color-scheme: dark)');
+        const saved = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
+        const apply = () => { document.documentElement.dataset.theme = saved() || (mq.matches ? 'dark' : 'light'); };
+        apply();
+        mq.addEventListener('change', apply);
+      })();
+    </script>
     <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
   </head>
   <body>
@@ -56,6 +66,11 @@ const ogImage = new URL(asset('og.png'), siteUrl).href;
           <a href={href(aboutPath, lang)} aria-current={active === 'about' ? 'page' : undefined}>{t.navAbout}</a>
           <a href={asset(site.cv[lang])} target="_blank" rel="noopener">{t.navCv.replace(' (PDF)', '')}<span class="cv-pdf"> (PDF)</span></a>
           <a class="lang" href={href(alt, other)} hreflang={other} title={t.otherLangLabel}>{t.otherLang}</a>
+          <button class="theme" type="button" aria-label={t.themeToggle} title={t.themeToggle}>
+            {/* Phosphor Icons (regular): moon i sun */}
+            <svg class="i-moon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z" /></svg>
+            <svg class="i-sun" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z" /></svg>
+          </button>
         </nav>
       </div>
     </header>
@@ -83,6 +98,15 @@ const ogImage = new URL(asset('og.png'), siteUrl).href;
       <button class="lb-nav lb-next" aria-label={t.next}>›</button>
       <p class="lb-cap"></p>
     </dialog>
+
+    <script>
+      document.querySelector('.theme')!.addEventListener('click', () => {
+        const root = document.documentElement;
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch {}
+      });
+    </script>
 
     <script>
       const dlg = document.getElementById('lightbox') as HTMLDialogElement;
@@ -133,13 +157,22 @@ const ogImage = new URL(asset('og.png'), siteUrl).href;
   .name-short { display: none; }
   nav a:hover, nav a[aria-current='page'] { color: var(--fg); }
   .lang { border: 1px solid var(--line); padding: 3px 9px; border-radius: 999px; font-size: 13px; }
+  /* Przełącznik motywu: ikona pokazuje motyw, na który przełączy */
+  .theme { display: grid; place-items: center; width: 30px; height: 30px; flex: none; padding: 0; margin-left: calc(-1 * clamp(6px, 1.2vw, 16px)); border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--muted); cursor: pointer; }
+  .theme:hover { color: var(--fg); background: var(--bg-soft); }
+  .theme svg { width: 16px; height: 16px; }
+  .i-sun { display: none; }
+  :global([data-theme='dark']) .i-sun { display: block; }
+  :global([data-theme='dark']) .i-moon { display: none; }
   @media (max-width: 460px) {
-    .bar { gap: 12px; }
-    nav { gap: 12px; }
+    .bar { gap: 8px; }
+    nav { gap: 9px; }
+    .theme { margin-left: -4px; }
     .name-full { display: none; }
     .name-short { display: inline; }
     .cv-pdf { display: none; }
   }
+  @media (max-width: 385px) { .name-short { display: none; } }
 
   .site-footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 15px; }
   .foot { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }

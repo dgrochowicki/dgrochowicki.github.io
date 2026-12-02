@@ -1,14 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
 import Figure from '../components/Figure.astro';
+import CaseStep from '../components/CaseStep.astro';
+import AudiencesDiagram from '../components/AudiencesDiagram.astro';
 import { cases, type CaseStudy } from '../data/cases';
 import { essay } from '../data/essay';
+import { img } from '../lib/images';
 import { href, ui, type Lang } from '../lib/i18n';
 
 interface Props { lang: Lang; item: CaseStudy }
 const { lang, item } = Astro.props;
 const t = ui[lang];
 const c = item.content[lang];
+/** Diagramy pod Efektem, po nazwie z pola `diagram` */
+const diagrams: Record<string, typeof AudiencesDiagram> = { audiences: AudiencesDiagram };
+const Diagram = c.diagram ? diagrams[c.diagram] : undefined;
+/** Linia tylko nad sekcjami po Kluczowych decyzjach (i nad Researchem), reszta rozdzielona odstępem */
+const keyIdx = c.sections.findIndex((s) => s.steps);
+/** Proces: poziome obrazy na całą szerokość, pary pionowych obok siebie */
+const portrait = c.processImages.map((k) => img(k).height > img(k).width);
+const half = (i: number) => portrait[i] && portrait.filter(Boolean).length > 1;
 const idx = cases.findIndex((x) => x.slug === item.slug);
 const next = cases[(idx + 1) % cases.length];
 const lessonIdx = essay.content[lang].lessons.findIndex((l) => l.cases?.includes(item.slug));
@@ -35,36 +46,37 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
       <div class="cover"><Figure src={item.cover} eager frame={false} /></div>
     </div>
 
-    {c.sections.map((s) => (
+    {c.sections.map((s, si) => (
       <Fragment>
       {s.title === t.solution && (
-        <div class="wrap imgs n2 process">
-          {c.processImages.map((src, n) => <Figure src={src} caption={c.processCaptions[n]} sizes="(max-width: 860px) 100vw, 600px" />)}
+        <div class="wrap imgs process">
+          {c.processImages.map((src, n) => <div class:list={{ half: half(n) }}><Figure src={src} caption={c.processCaptions[n]} stage={c.processStages?.[n] ?? (portrait[n] ? 'center' : 'top')} /></div>)}
         </div>
       )}
-      <section class="wrap block">
+      <section class:list={['wrap', 'block', { first: si === 0, plain: si <= keyIdx }]}>
         <div class="row">
           <h2 class="label">{s.title}</h2>
           <div class="content">
             {s.text?.map((p) => <p>{p}</p>)}
             {s.list && <ul class="bullets">{s.list.map((l) => <li>{l}</li>)}</ul>}
-            {s.steps && (
-              <ol class="steps">
-                {s.steps.map((st, n) => (
-                  <li>
-                    <span class="num">{n + 1}</span>
-                    <div>
-                      <h3>{st.title}</h3>
-                      <p>{st.text}</p>
-                      {st.rejected && <p class="rejected">{lang === 'pl' ? 'Odrzucone' : 'Rejected'}: {st.rejected}</p>}
-                    </div>
-                  </li>
-                ))}
-              </ol>
+            {s.steps && !s.steps.some((st) => st.images) && (
+              <ol class:list={['steps', { decisions: si === keyIdx }]}>{s.steps.map((st, n) => <li><CaseStep step={st} n={n + 1} lang={lang} /></li>)}</ol>
             )}
+            {s.steps?.some((st) => st.images) && <CaseStep step={s.steps[0]} n={1} lang={lang} />}
             {s.note && <p class="note">{s.note}</p>}
           </div>
         </div>
+
+        {s.steps?.some((st) => st.images) && s.steps.map((st, n) => (
+          <Fragment>
+            {n > 0 && <div class="row next-step"><span></span><div class="content"><CaseStep step={st} n={n + 1} lang={lang} /></div></div>}
+            {st.images && (
+              <div class:list={['imgs', 'step-imgs', `n${st.images.length}`]}>
+                {st.images.map((src, k) => <Figure src={src} caption={st.captions?.[k]} stage={st.stage ?? 'center'} sizes={st.stage === 'bleed' ? '(max-width: 860px) 720px, 1080px' : st.images!.length > 1 ? '(max-width: 860px) 100vw, 600px' : undefined} />)}
+              </div>
+            )}
+          </Fragment>
+        ))}
 
         {s.compare && (
           <div class="compare">
@@ -79,20 +91,48 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
         )}
 
         {s.images && (
-          <div class:list={['imgs', `n${s.images.length}`]}>
-            {s.images.map((src, n) => <Figure src={src} caption={s.captions?.[n]} sizes={imgSizes(s.images!.length)} />)}
+          <div class:list={['imgs', 'step-imgs', `n${s.images.length}`]}>
+            {s.images.map((src, n) => <Figure src={src} caption={s.captions?.[n]} stage="center" sizes={imgSizes(s.images!.length)} />)}
           </div>
         )}
 
-        {s.title === t.solution && (
-          <div class="effect-row">
-            <div class="effect">
-              <p class="effect-label">{t.effect}</p>
-              <p class="effect-text">{c.effect}</p>
+      </section>
+      {s.title === t.problem && c.constraints && (
+        <section class="wrap block plain joined">
+          <div class="row">
+            <h2 class="label">{t.constraints}</h2>
+            <div class="content">{c.constraints.map((l) => <p>{l}</p>)}</div>
+          </div>
+        </section>
+      )}
+      {s.title === t.problem && c.research && (
+        <section class="wrap block">
+          <div class="row">
+            <h2 class="label">{t.research}</h2>
+            <div class="research">
+              <p>{c.research.intro} {c.research.insight}</p>
+              {c.research.quote && (
+                <blockquote>
+                  <p lang="en">“{c.research.quote.text}”</p>
+                  <footer>{c.research.quote.source}</footer>
+                </blockquote>
+              )}
+              <ul class="cards">
+                {c.research.cards.map((k) => <li><h3>{k.title}</h3><p>{k.text}</p></li>)}
+              </ul>
             </div>
           </div>
-        )}
-      </section>
+        </section>
+      )}
+      {s.title === t.solution && (
+        <section class="wrap block plain joined">
+          <div class="row">
+            <h2 class="label">{t.effect}</h2>
+            <div class="content"><p class="effect-text">{c.effect}</p></div>
+          </div>
+          {Diagram && <div class="diagram"><Diagram lang={lang} /></div>}
+        </section>
+      )}
       </Fragment>
     ))}
 
@@ -135,37 +175,50 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
   /* Cover: zrzut na tle z gradientem, przycięty od dołu */
   .cover { background: linear-gradient(180deg, #a49dd6 0%, #eceaf6 100%); border-radius: var(--radius); padding: clamp(20px, 5vw, 64px) clamp(16px, 5vw, 60px) 0; max-height: 760px; overflow: hidden; }
   .cover :global(img) { display: block; border-radius: 8px 8px 0 0; box-shadow: 0 8px 32px rgba(40, 30, 90, .18); }
-  @media (prefers-color-scheme: dark) { .cover { background: linear-gradient(180deg, #3b365e 0%, #1c1d1f 100%); } }
+  :global([data-theme='dark']) .cover { background: linear-gradient(180deg, #3b365e 0%, #1c1d1f 100%); }
 
   .block { padding-top: var(--space-block); }
   .block .row { border-top: 1px solid var(--line); }
-  .block h2.label { font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--fg); }
+  /* Linia tylko nad Researchem i sekcjami po Kluczowych decyzjach, reszta rozdzielona odstępem */
+  .block .row { padding-bottom: 0; padding-top: var(--space-block); }
+  .block.first .row, .block.plain .row { border-top: 0; padding-top: 0; }
+  .block.joined { padding-top: var(--space-group); }
+  /* Między decyzjami dwa razy tyle, co między decyzją a jej obrazem */
+  .block .row.next-step { border-top: 0; padding-top: clamp(64px, 8vw, 96px); }
+  .imgs.step-imgs { margin-top: var(--space-group); }
+  .step-imgs > :global(*) { min-width: 0; }
+  .diagram { margin-top: var(--space-group); background: var(--bg-soft); border-radius: var(--radius); padding: clamp(20px, 3vw, 40px); }
   .content { max-width: var(--text); }
+  /* Research: tekst w szerokości czytania, 3 kolumny (jak rząd meta) na całą kolumnę treści */
+  .research { min-width: 0; }
+  .research > p { max-width: var(--text); }
+  .cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: var(--space-group) 0 0; }
+  .cards h3 { font-family: var(--mono); font-size: 12.5px; font-weight: 500; line-height: 1.6; letter-spacing: 0.04em; text-transform: uppercase; padding-bottom: 12px; border-bottom: 1px solid var(--fg); margin-bottom: 14px; }
+  .cards p { font-size: 15px; margin: 0; }
+  blockquote { margin: 32px 0 0; padding-left: 20px; border-left: 3px solid var(--link); max-width: var(--text); }
+  blockquote p { font-size: 19px; line-height: 1.5; margin: 0; }
+  blockquote footer { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  @media (max-width: 860px) { .cards { grid-template-columns: 1fr; gap: 28px; } }
   .bullets { padding-left: 1.1em; display: flex; flex-direction: column; gap: 6px; }
   .content .bullets { margin-top: 4px; }
   .steps { list-style: none; display: flex; flex-direction: column; gap: 24px; }
-  .steps li { display: grid; grid-template-columns: 32px 1fr; gap: 14px; }
-  .steps .num { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--accent-fg); display: grid; place-items: center; font-family: var(--mono); font-weight: 500; font-size: 13px; }
-  .steps h3 { font-size: 17px; margin: 2px 0 6px; }
-  .steps p { margin: 0; }
-  .rejected { color: var(--muted); font-size: 15px; margin-top: 6px !important; text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent); }
+  .steps.decisions { gap: var(--space-group); }
   .note { margin-top: 24px; padding: 14px 18px; border-left: 3px solid var(--muted); background: var(--bg-soft); border-radius: 0 8px 8px 0; font-size: 15px; }
 
   .imgs { display: grid; gap: 24px; margin-top: 8px; }
   .imgs.n2 { grid-template-columns: 1fr 1fr; }
   .imgs.n3 { grid-template-columns: repeat(3, 1fr); }
   @media (max-width: 860px) { .imgs.n2, .imgs.n3 { grid-template-columns: 1fr; } }
-  /* Proces: zawsze 2 w rzędzie, mniejsze odstępy */
-  .imgs.n2.process { gap: 16px; margin-top: 32px; }
-  /* Efekt: szary blok w kolumnie treści, pogrubiony tekst w rozmiarze body */
-  .effect-row { display: grid; grid-template-columns: 220px 1fr; column-gap: 48px; margin: 8px 0 0; }
-  .effect { grid-column: 2; background: var(--bg-soft); border-radius: var(--radius); padding: clamp(20px, 3vw, 32px) clamp(20px, 3vw, 40px); }
-  .effect-label { color: var(--muted); font-size: 15px; margin: 0 0 6px; }
+  /* Proces: jeden pod drugim; pionowe dokumenty ograniczone wysokością (pełny rozmiar w lightboxie) */
+  .imgs.process { grid-template-columns: 1fr 1fr; gap: var(--space-group) 24px; margin-top: var(--space-block); }
+  .process > div { grid-column: 1 / -1; min-width: 0; }
+  .process > .half { grid-column: span 1; }
+  .process :global(.center img) { max-height: 720px; }
+  @media (max-width: 860px) { .process > .half { grid-column: 1 / -1; } }
   .effect-text { font-weight: 600; margin: 0; }
-  @media (max-width: 760px) { .effect-row { grid-template-columns: 1fr; } .effect { grid-column: 1; } }
   .process :global(figcaption) { font-size: 13px; }
 
-  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: var(--space-group); }
   .compare .col { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 18px; }
   .compare .after { border-color: color-mix(in srgb, var(--fg) 35%, transparent); }
   .badge { align-self: start; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; padding: 3px 10px; border-radius: 999px; background: var(--bg-soft); }
@@ -176,7 +229,7 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
 
   /* Wniosek: bez tła, duży nagłówek, link do eseju w kolorze linku ze strzałką */
   .lesson { margin-top: clamp(56px, 8vw, 96px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--line); }
-  .lesson-label { font-size: 15px; font-weight: 600; margin: 0 0 12px; }
+  .lesson-label { font-size: 17px; font-weight: 600; margin: 0 0 12px; }
   .lesson-text { font-size: clamp(26px, 3.4vw, 40px); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; max-width: 24em; margin: 0; }
   .essay-link { display: inline-flex; flex-direction: column; gap: 2px; margin-top: 24px; text-decoration: none; font-size: clamp(16px, 1.6vw, 18px); color: var(--link); font-weight: 500; }
   .essay-link .muted { font-size: 13px; font-weight: 400; margin-bottom: 6px; }

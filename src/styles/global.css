@@ -22,18 +22,18 @@
   --space-group: 48px;
   --font: 'Geist Sans', system-ui, sans-serif;
   --mono: 'Geist Mono', ui-monospace, monospace;
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #121212;
-    --bg-soft: #1c1d1f;
-    --fg: #ececec;
-    --muted: #9aa1ad;
-    --line: #2a2c30;
-    --link: #a5b4fc;
-  }
+/* Motyw: data-theme ustawia skrypt w Base.astro (zapisany wybór, a bez niego ustawienie systemu) */
+:root[data-theme='dark'] {
+  --bg: #121212;
+  --bg-soft: #1c1d1f;
+  --fg: #ececec;
+  --muted: #9aa1ad;
+  --line: #2a2c30;
+  --link: #a5b4fc;
+  color-scheme: dark;
 }
 
 *,
@@ -72,7 +72,8 @@ ul, ol { margin: 0; padding: 0; }
 /* Dwukolumnowy układ jak w CV: etykieta po lewej, treść po prawej */
 .row { display: grid; grid-template-columns: 220px 1fr; gap: 24px 48px; padding: 40px 0; border-top: 1px solid var(--line); }
 .row:first-child { border-top: 0; }
-.row > .label { color: var(--muted); font-weight: 500; }
+/* Etykieta po lewej: jedna na całej stronie (case studies, esej, O mnie) */
+.row > .label { color: var(--fg); font-size: 17px; font-weight: 600; line-height: 1.6; letter-spacing: -0.01em; }
 @media (max-width: 760px) { .row { grid-template-columns: 1fr; gap: 12px; } }
 
 .btn {

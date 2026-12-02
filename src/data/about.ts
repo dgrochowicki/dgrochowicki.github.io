@@ -179,7 +179,7 @@ export const skills: L10n<{ title: string; items: string[]; pills?: boolean }[]>
   pl: [
     {
       title: 'Projektowanie produktu',
-      items: ['UX/UI', 'projektowanie produktów AI', 'architektura informacji', 'przepływy użytkownika', 'prototypowanie w Figmie i w kodzie z pomocą AI', 'design systems'],
+      items: ['UX/UI', 'projektowanie produktów AI (agenci, asystenci)', 'architektura informacji', 'przepływy użytkownika', 'prototypowanie w Figmie i w kodzie z pomocą AI', 'design systems'],
     },
     {
       title: 'Badania i dane',
@@ -188,7 +188,7 @@ export const skills: L10n<{ title: string; items: string[]; pills?: boolean }[]>
     {
       title: 'Narzędzia i nie tylko',
       pills: true,
-      items: ['Figma', 'Claude', 'Claude Code', 'ChatGPT', 'Lovable', 'v0', 'Amplitude', 'HTML/CSS', 'Photoshop', 'Illustrator', 'InDesign', 'Branding', 'Strony www', 'DTP'],
+      items: ['Figma', 'Claude', 'Claude Code', 'Claude Design', 'ChatGPT', 'Lovable', 'v0', 'Amplitude', 'HTML/CSS', 'Photoshop', 'Illustrator', 'InDesign', 'Branding', 'Strony www', 'DTP'],
     },
   ],
   en: [
@@ -203,7 +203,7 @@ export const skills: L10n<{ title: string; items: string[]; pills?: boolean }[]>
     {
       title: 'Tools and more',
       pills: true,
-      items: ['Figma', 'Claude', 'Claude Code', 'ChatGPT', 'Lovable', 'v0', 'Amplitude', 'HTML/CSS', 'Photoshop', 'Illustrator', 'InDesign', 'Branding', 'Web design', 'DTP'],
+      items: ['Figma', 'Claude', 'Claude Code', 'Claude Design', 'ChatGPT', 'Lovable', 'v0', 'Amplitude', 'HTML/CSS', 'Photoshop', 'Illustrator', 'InDesign', 'Branding', 'Web design', 'DTP'],
     },
   ],
 };

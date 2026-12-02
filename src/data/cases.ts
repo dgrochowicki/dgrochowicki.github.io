@@ -31,7 +31,7 @@ export type Section = {
   steps?: Step[];
   images?: string[];
   captions?: string[];
-  /** Obrazy jeden pod drugim, na pełną szerokość */
+  /** Obrazy (także w compare) jeden pod drugim, na pełną szerokość */
   stack?: boolean;
   compare?: { before: { list: string[]; images: string[] }; after: { list: string[]; images: string[] } };
   note?: string;
@@ -359,11 +359,13 @@ export const cases: CaseStudy[] = [
                 text: 'Aktywacja na dowolnym kanale chowa stronę onboardingu. Agent zaczyna pracę, a użytkownik musi śledzić jego działanie, dlatego w miejscu Setupu pokazujemy Hub, a niewykonane kroki jako „recommended steps”. Sam Hub przebudowałem na podstawie danych: w Amplitude, gdzie śledziłem adopcję funkcji Lyro, było widać, że części jego elementów prawie nikt nie klikał, bo użytkownicy wchodzili w te same miejsca z menu.',
               },
             ],
+            stack: true,
             images: ['onboarding/setup', 'onboarding/hub'],
             captions: ['Setup: agent przedstawia się w pierwszej osobie', 'Hub po aktywacji z rekomendowanymi krokami'],
           },
           {
             title: 'Przed i po',
+            stack: true,
             compare: {
               before: {
                 list: [
@@ -436,11 +438,13 @@ export const cases: CaseStudy[] = [
                 text: 'Activating any channel hides the onboarding page. The agent starts working and the user needs to monitor it, so the Hub replaces Setup and any skipped steps appear as “recommended steps”. I also redesigned the Hub itself based on data: Amplitude, where I tracked adoption of Lyro features, showed that some of its elements were barely clicked because users reached the same places from the menu.',
               },
             ],
+            stack: true,
             images: ['onboarding/setup', 'onboarding/hub'],
             captions: ['Setup: the agent introduces itself in the first person', 'Hub after activation with recommended steps'],
           },
           {
             title: 'Before and after',
+            stack: true,
             compare: {
               before: {
                 list: [
@@ -665,6 +669,7 @@ export const cases: CaseStudy[] = [
           },
           {
             title: 'Przed i po',
+            stack: true,
             compare: {
               before: {
                 list: [
@@ -694,6 +699,7 @@ export const cases: CaseStudy[] = [
               { title: 'Ustawienia na folderze', text: 'Audience, Lyro i Copilot ustawiasz na folderze; pojedyncze Q&A może je nadpisać („Custom”).' },
               { title: 'Inbox → Suggestions', text: 'Sugestie z rozmów czekają w kolejce do przejrzenia; po akceptacji Q&A trafia do folderu Manual.' },
             ],
+            stack: true,
             images: ['knowledge/after', 'knowledge/folder'],
             captions: ['Poziom 1: foldery', 'Poziom 2: Q&A wewnątrz folderu'],
           },
@@ -746,6 +752,7 @@ export const cases: CaseStudy[] = [
           },
           {
             title: 'Before and after',
+            stack: true,
             compare: {
               before: {
                 list: [
@@ -775,6 +782,7 @@ export const cases: CaseStudy[] = [
               { title: 'Folder-level settings', text: 'Audience, Lyro and Copilot are set on the folder; a single Q&A can override them (“Custom”).' },
               { title: 'Inbox → Suggestions', text: 'Suggestions from conversations wait in a review queue; once accepted, the Q&A goes to the Manual folder.' },
             ],
+            stack: true,
             images: ['knowledge/after', 'knowledge/folder'],
             captions: ['Level 1: folders', 'Level 2: Q&As inside a folder'],
           },

@@ -64,6 +64,10 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
             )}
             {s.steps?.some((st) => st.images) && <CaseStep step={s.steps[0]} n={1} lang={lang} />}
             {s.note && <p class="note">{s.note}</p>}
+            {s.stack && s.compare && <>
+              <span class="badge">{t.before}</span>
+              <ul class="bullets">{s.compare.before.list.map((l) => <li>{l}</li>)}</ul>
+            </>}
           </div>
         </div>
 
@@ -78,7 +82,24 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
           </Fragment>
         ))}
 
-        {s.compare && (
+        {s.stack && s.compare && (['before', 'after'] as const).map((k) => (
+          <Fragment>
+            {k === 'after' && (
+              <div class="row next-step">
+                <span></span>
+                <div class="content after">
+                  <span class="badge">{t.after}</span>
+                  <ul class="bullets">{s.compare!.after.list.map((l) => <li>{l}</li>)}</ul>
+                </div>
+              </div>
+            )}
+            <div class="imgs step-imgs stack">
+              {s.compare![k].images.map((src) => <Figure src={src} caption={t[k]} stage="top" />)}
+            </div>
+          </Fragment>
+        ))}
+
+        {s.compare && !s.stack && (
           <div class="compare">
             {(['before', 'after'] as const).map((k) => (
               <div class:list={['col', k]}>
@@ -223,6 +244,7 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
   .compare .col { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 18px; }
   .compare .after { border-color: color-mix(in srgb, var(--fg) 35%, transparent); }
   .badge { align-self: start; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; padding: 3px 10px; border-radius: 999px; background: var(--bg-soft); }
+  .content > .badge { display: inline-block; margin-bottom: 16px; }
   .after .badge { background: var(--accent); color: var(--accent-fg); }
   .compare .bullets { font-size: 15px; }
   .compare :global(figcaption) { display: none; }

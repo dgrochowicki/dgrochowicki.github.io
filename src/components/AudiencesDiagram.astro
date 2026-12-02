@@ -103,6 +103,21 @@ const label = pl
   </svg>
 </div>
 
+<div class="vertical">
+  <p class="cap">{T[0]}</p>
+  <div class="box"><strong>{T[1]}</strong><span>{T[2]}</span></div>
+  <div class="box"><strong>{T[3]}</strong><span>{T[4]}</span></div>
+  <div class="down" aria-hidden="true"></div>
+  <div class="box main"><strong>{T[5]}</strong><span>{T[6]}</span></div>
+  <div class="down" aria-hidden="true"></div>
+  <p class="cap">{T[7]}</p>
+  <p class="cap now">{T[8]}</p>
+  <div class="box"><strong>{T[9]}</strong><span>{T[10]}</span></div>
+  <div class="box"><strong>{T[11]} <em>{T[13]}</em></strong><span>{T[12]}</span></div>
+  <p class="cap later">{T[14]}</p>
+  {[15, 17, 19].map((i) => <div class="box dashed"><strong>{T[i]}</strong><span>{T[i + 1]}</span></div>)}
+</div>
+
 <style>
   .scroll {
     --d-fg: var(--fg); --d-muted: var(--muted); --d-link: var(--link); --d-bg: var(--bg); --d-accent: var(--accent);
@@ -111,4 +126,25 @@ const label = pl
   }
   svg { display: block; width: 100%; min-width: 960px; height: auto; font-family: var(--font); }
   .mono-t { font-family: var(--mono); }
+
+  /* Mobile: wersja pionowa zamiast poziomego SVG */
+  .vertical { display: none; }
+  @media (max-width: 767px) {
+    .scroll { display: none; }
+    .vertical { display: flex; flex-direction: column; gap: 10px; }
+  }
+  .cap { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; line-height: 1.5; color: var(--muted); margin: 0; }
+  .cap.now { color: var(--link); }
+  .cap.later { margin-top: 14px; }
+  .box { border: 1.5px solid color-mix(in srgb, var(--fg) 18%, transparent); border-radius: 12px; background: var(--bg); padding: 14px 18px; display: flex; flex-direction: column; gap: 2px; }
+  .box strong { font-size: 17px; font-weight: 600; line-height: 1.35; }
+  .box span { font-size: 14px; line-height: 1.45; color: var(--muted); }
+  .box em { display: inline-block; vertical-align: 2px; margin-left: 4px; padding: 3px 9px; border-radius: 999px; background: var(--accent); color: var(--accent-fg); font: 500 11px/1.4 var(--mono); letter-spacing: 0.04em; }
+  .box.dashed { border-style: dashed; }
+  .box.main { background: var(--accent); border-color: var(--link); text-align: center; padding: 18px; }
+  .box.main strong { font-size: 22px; color: var(--accent-fg); letter-spacing: -0.015em; }
+  .box.main span { color: var(--accent-fg); }
+  /* Strzałka w dół */
+  .down { align-self: center; width: 1.5px; height: 26px; background: var(--muted); position: relative; margin-bottom: 8px; }
+  .down::after { content: ''; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); border: 5.5px solid transparent; border-top: 10px solid var(--muted); border-bottom: 0; }
 </style>

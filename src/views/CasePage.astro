@@ -15,7 +15,7 @@ const c = item.content[lang];
 /** Diagramy pod Efektem, po nazwie z pola `diagram` */
 const diagrams: Record<string, typeof AudiencesDiagram> = { audiences: AudiencesDiagram };
 const Diagram = c.diagram ? diagrams[c.diagram] : undefined;
-/** Linia tylko nad sekcjami po Kluczowych decyzjach (i nad Researchem), reszta rozdzielona odstępem */
+/** Linia nad Researchem, nad sekcjami po Kluczowych decyzjach i nad samymi decyzjami, gdy pod Efektem nie ma diagramu */
 const keyIdx = c.sections.findIndex((s) => s.steps);
 /** Proces: poziome obrazy na całą szerokość, pary pionowych obok siebie */
 const portrait = c.processImages.map((k) => img(k).height > img(k).width);
@@ -53,7 +53,7 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
           {c.processImages.map((src, n) => <div class:list={{ half: half(n) }}><Figure src={src} caption={c.processCaptions[n]} stage={c.processStages?.[n] ?? (portrait[n] ? 'center' : 'top')} /></div>)}
         </div>
       )}
-      <section class:list={['wrap', 'block', { first: si === 0, plain: si <= keyIdx }]}>
+      <section class:list={['wrap', 'block', { first: si === 0, plain: si < keyIdx || (si === keyIdx && Diagram) }]}>
         <div class="row">
           <h2 class="label">{s.title}</h2>
           <div class="content">
@@ -183,12 +183,13 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
 
   .block { padding-top: var(--space-block); }
   .block .row { border-top: 1px solid var(--line); }
-  /* Linia tylko nad Researchem i sekcjami po Kluczowych decyzjach, reszta rozdzielona odstępem */
+  /* Linia wg `plain` (patrz keyIdx), reszta rozdzielona odstępem */
   .block .row { padding-bottom: 0; padding-top: var(--space-block); }
   .block.first .row, .block.plain .row { border-top: 0; padding-top: 0; }
   .block.joined { padding-top: var(--space-group); }
-  /* Między decyzjami dwa razy tyle, co między decyzją a jej obrazem */
-  .block .row.next-step { border-top: 0; padding-top: clamp(64px, 8vw, 96px); }
+  /* Między decyzjami stały odstęp, z obrazem czy bez */
+  .block .row.next-step { border-top: 0; padding-top: var(--space-step); }
+  @media (max-width: 760px) { .next-step > span:empty { display: none; } }
   .imgs.step-imgs { margin-top: var(--space-group); }
   .imgs.stack { gap: var(--space-group); }
   .step-imgs > :global(*) { min-width: 0; }
@@ -207,7 +208,7 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
   .bullets { padding-left: 1.1em; display: flex; flex-direction: column; gap: 6px; }
   .content .bullets { margin-top: 4px; }
   .steps { list-style: none; display: flex; flex-direction: column; gap: 24px; }
-  .steps.decisions { gap: var(--space-group); }
+  .steps.decisions { gap: var(--space-step); }
   .note { margin-top: 24px; padding: 14px 18px; border-left: 3px solid var(--muted); background: var(--bg-soft); border-radius: 0 8px 8px 0; font-size: 15px; }
 
   .imgs { display: grid; gap: 24px; margin-top: 8px; }

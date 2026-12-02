@@ -353,9 +353,9 @@ export const cases: CaseStudy[] = [
               {
                 title: 'Nowa lista onboardingowa',
                 text: 'Tylko najważniejsze kroki do pierwszego uruchomienia. Onboarding nie jest zamkniętym tourem. Przyciski CTA prowadzą do konkretnych miejsc w strukturze agenta, żeby użytkownik poznał jego budowę i wiedział, gdzie później szukać ustawień.',
-                images: ['onboarding/step-company', 'onboarding/step-product', 'onboarding/step-answers', 'onboarding/step-channels'],
+                images: ['onboarding/step-company'],
                 stage: 'top',
-                captions: ['Krok 2: co Lyro wie o firmie', 'Krok 3: co Lyro wie o produktach', 'Krok 4: jak Lyro odpowiada', 'Krok 5: gdzie Lyro odpowiada'],
+                captions: ['Krok 2: co Lyro wie o firmie'],
               },
               {
                 title: 'Aktywacja: co dalej z listą',
@@ -434,9 +434,9 @@ export const cases: CaseStudy[] = [
               {
                 title: 'A new onboarding list',
                 text: 'Only the steps essential for the first launch. Onboarding isn’t a closed tour. CTAs lead to specific places in the agent’s structure, so users learn how it’s built and where to find settings later.',
-                images: ['onboarding/step-company', 'onboarding/step-product', 'onboarding/step-answers', 'onboarding/step-channels'],
+                images: ['onboarding/step-company'],
                 stage: 'top',
-                captions: ['Step 2: what Lyro knows about the company', 'Step 3: what Lyro knows about the products', 'Step 4: how Lyro answers', 'Step 5: where Lyro responds'],
+                captions: ['Step 2: what Lyro knows about the company'],
               },
               {
                 title: 'Activation: what happens to the list',

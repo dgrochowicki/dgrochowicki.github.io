@@ -21,7 +21,7 @@
   --space-block: clamp(40px, 6vw, 72px);
   --space-group: 48px;
   /* Między kluczowymi decyzjami w case studies */
-  --space-step: clamp(64px, 8vw, 96px);
+  --space-step: clamp(48px, 4.5vw, 64px);
   --font: 'Geist Sans', system-ui, sans-serif;
   --mono: 'Geist Mono', ui-monospace, monospace;
   color-scheme: light;

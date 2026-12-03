@@ -39,7 +39,7 @@ Portfolio i CV Product Designera (UX/UI). Strona jest w dwóch wersjach językow
 | Widoki stron | `src/views/` |
 | Komponenty (kafelki, zrzuty, kontakt) | `src/components/` |
 | Kolory i fonty | `src/styles/global.css` |
-| CV do pobrania (PL i EN) | `public/cv/dominik-grochowicki-cv_pl.pdf`, `public/cv/dominik-grochowicki-cv_en.pdf` |
+| CV do pobrania (PL i EN) | `public/cv/dg_cv_pl.pdf`, `public/cv/dg_cv_en.pdf` |
 | Favicona | `public/favicon.svg` |
 | Obrazek podglądu linku (LinkedIn, Slack) | `public/og.png` (1200×630) |
 

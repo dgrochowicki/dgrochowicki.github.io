@@ -5,7 +5,7 @@ export const site = {
   // Wklej pełny adres, np. 'https://www.linkedin.com/in/twoj-profil'. Pusty = link ukryty.
   linkedin: 'https://www.linkedin.com/in/dominik-grochowicki-874b5562',
   // Pliki w folderze public/cv/, osobno dla każdej wersji językowej
-  cv: { pl: 'cv/dg_cv_pl.pdf', en: 'cv/dg_cv_en.pdf' },
+  cv: { pl: 'cv/dgrochowicki_cv_pl.pdf', en: 'cv/dgrochowicki_cv_en.pdf' },
   // true = strona nie pojawi się w Google (tylko dla osób z linkiem).
   noindex: false,
 };

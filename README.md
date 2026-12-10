@@ -15,7 +15,7 @@ Portfolio i CV Product Designera (UX/UI). Strona jest w dwóch wersjach językow
     - Knowledge: uproszczony model źródeł wiedzy
   - **Esej „Czego nauczyło mnie projektowanie agenta AI”:** 6 lekcji z pracy nad Lyro (`/portfolio/ai-agent-lessons`), kafelek pod case studies.
   - **Wcześniejsze projekty (2012-2021):** 20 projektów, czyli aplikacje mobilne, produkty SaaS, fintech i strony www, z filtrem kategorii.
-  - **Side projects:** projekty po godzinach, budowane z pomocą AI (Aurora Now). W `src/data/projects.ts` mają kategorię `lab` i opcjonalny link `url`.
+  - **Side projects:** projekty po godzinach, budowane z pomocą AI (PSR.fm, Aurora Now). W `src/data/projects.ts` mają kategorię `lab` i opcjonalny link `url`. PSR.fm ma dłuższy opis w polu `story` (sekcje, tabela, zrzuty z komputera i telefonu w `src/img/projects/psr-fm/desk/` i `mob/`).
 - **O mnie:** doświadczenie, umiejętności, edukacja, nagrody, języki i wolontariat.
 - **CV w PDF** do pobrania, osobno po polsku i po angielsku.
 

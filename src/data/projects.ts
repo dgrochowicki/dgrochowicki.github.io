@@ -6,7 +6,15 @@ import type { L10n } from '../lib/i18n';
  */
 export type Category = 'product' | 'fintech' | 'web' | 'lab';
 /** category 'lab' = Side projects (osobna sekcja). url = link zewnętrzny do działającej wersji (opcjonalny). */
-export type Project = { slug: string; title: string; category: Category; url?: string; content: L10n<{ summary: string; text: string }> };
+export type Project = { slug: string; title: string; category: Category; url?: string; content: L10n<{ summary: string; text: string }>; story?: L10n<StoryBlock[]> };
+
+/**
+ * Dłuższy opis projektu (opcjonalny), np. PSR.fm. Bloki idą po kolei pod nagłówkiem strony projektu.
+ * h2 = nowa sekcja, h3 = podsekcja, p = akapity, table = tabela 2 kolumny (pierwszy wiersz to nagłówek),
+ * shots = zrzuty (src względem src/img/, bez rozszerzenia), phone = zrzuty z telefonu (trzy obok siebie).
+ * Projekt ze `story` nie pokazuje pod spodem galerii z folderu; okładka na kafelku to nadal pierwszy plik w folderze.
+ */
+export type StoryBlock = { h2?: string; h3?: string; p?: string[]; table?: [string, string][]; shots?: { src: string; caption: string }[]; phone?: boolean };
 
 export const categories: Record<Category, L10n> = {
   product: { pl: 'Produkty / SaaS', en: 'Products / SaaS' },
@@ -59,6 +67,102 @@ export const projects: Project[] = [
         summary: 'A service status page.',
         text: 'A status page: API, web app and SMTP server availability, uptime history, incidents and time-to-inbox for popular mailbox providers.',
       },
+    },
+  },
+  {
+    slug: 'psr-fm',
+    title: 'PSR.fm',
+    category: 'lab',
+    url: 'https://dgrochowicki.github.io/PulsarFM/',
+    content: {
+      pl: {
+        summary: 'Radio, które gra pogodę kosmiczną i pulsary na żywo.',
+        text: 'W kosmosie nie ma dźwięku, więc go robię. PSR.fm to radio, w którym stacjami są prawdziwe pulsary, a muzykę na żywo piszą pomiary wiatru słonecznego z NOAA, aktualizowane co minutę.',
+      },
+      en: {
+        summary: 'A radio that plays space weather and pulsars live.',
+        text: 'There is no sound in space, so I make it. PSR.fm is a radio where the stations are real pulsars and the music is written live by NOAA solar wind measurements, updated every minute.',
+      },
+    },
+    story: {
+      pl: [
+        { h3: 'Pomysł: dane, których się słucha', p: [
+          'Pogoda kosmiczna to liczby: prędkość wiatru, gęstość, pole magnetyczne, rozbłyski. W Aurora Now pokazuję je jako wykresy. Tu pytanie brzmi inaczej: co, jeśli te same dane można usłyszeć, a nie odczytać?',
+          'Pulsary dają rytm za darmo. To gwiazdy neutronowe, które błyskają z zegarową dokładnością, więc każdy ma własne tempo. B0329+54 błyska 84 razy na minutę, czyli gra 84 BPM.',
+        ] },
+        { h3: 'Moja rola', p: ['Projekt od pomysłu do wdrożenia: koncepcja, model danych do dźwięku, interfejs na komputer i telefon, identyfikacja. Buduję go po godzinach z pomocą AI, bez kroku budowania, na GitHub Pages.'] },
+
+        { h2: 'Decyzje' },
+        { h3: 'Jedna dana, jedna rola', p: ['Każde źródło danych dostaje jedną wyraźną rolę w muzyce. Inaczej powstaje szum, w którym nie da się usłyszeć zmiany.'], table: [
+          ['Dana', 'Co robi w muzyce'],
+          ['Prędkość wiatru', 'pisze melodię: ostatnie 16 minut to 16 nut'],
+          ['Gęstość', 'decyduje, ile się dzieje: od 4 do 10 nut w takcie'],
+          ['Pole Bz', 'przyciemnia skalę; skręt na południe to drop'],
+          ['Indeks Kp', 'dokłada wysoką poświatę przy burzy'],
+          ['Rozbłysk', 'uderza jak w zwiastunie filmu'],
+        ] },
+        { h3: 'Każdy pulsar to inna stacja', p: ['Pulsar wyznacza tempo i gatunek: jeden błysk to jedno uderzenie. Wolne pulsary grają house, dub, trip-hop czy ambient. Szybkie, jak Vela czy Krab, są tonem, a nie rytmem, więc dostają muzykę eksperymentalną strojoną od ich własnej częstotliwości. Na mapie jest 18 stacji.'] },
+        { h3: 'Wybór z nieba, nie z listy', p: ['Stacji nie wybiera się z listy. Stoisz w środku kuli nieba i szukasz pulsarów między prawdziwymi gwiazdami. Każdy miga w swoim prawdziwym rytmie. Auto gra pulsar najwyżej nad tobą, Shuffle zmienia stację co 3 minuty.'] },
+        { h3: 'Tylko prawdziwe dane', p: ['Słuchacz niczego nie wywołuje sam. Nie ma przycisku „zrób rozbłysk”. Gdy NOAA milknie, aplikacja gra prawdziwy zapis pomiarów z 18 października i sama wraca do Live.'] },
+        { h3: 'Dźwięk jak w prawdziwym radiu', p: ['Muzyka to reguły, nie model AI. Każdą stację mierzę w chmurze i wyrównuję do −14 LUFS, jak Spotify i YouTube. Przełączanie stacji nie wymaga ściszania.'] },
+
+        { h2: 'Komputer i telefon', p: ['Komputer i telefon to ten sam produkt w dwóch układach: mapa i obraz są równorzędne, odtwarzacz zawsze na dole.'] },
+        { h3: 'Komputer', p: ['Odtwarzacz na całą szerokość, podzielony na strefy jak w aplikacjach muzycznych: co gra, sterowanie, widmo dźwięku, dane na żywo. Panel danych z prawej pokazuje, jak wiatr słoneczny zamienia się w nuty, krok po kroku.'], shots: [
+          { src: 'projects/psr-fm/desk/1-map', caption: 'Stacje to prawdziwe pulsary na niebie. Każdy miga w swoim rytmie.' },
+          { src: 'projects/psr-fm/desk/2-data', caption: 'Wiatr z ostatnich 16 minut to 16 nut melodii. Żółte kroki grają teraz.' },
+          { src: 'projects/psr-fm/desk/3-card', caption: 'Tempo to błyski na minutę. Karta mówi, skąd wzięła się każda liczba.' },
+        ] },
+        { h3: 'Telefon', p: ['Na telefonie stoisz w środku kuli nieba i obracasz ją palcem. Wszystkie przyciski są nisko, pod kciukiem. Muzyka gra dalej po zablokowaniu ekranu, z okładką w kolorach pulsara.'], phone: true, shots: [
+          { src: 'projects/psr-fm/mob/1-map', caption: 'Niebo od środka: palec obraca, dwa palce przybliżają.' },
+          { src: 'projects/psr-fm/mob/2-np', caption: 'Pełny ekran o pulsarze: jak gra, fakty, sterowanie pod kciukiem.' },
+          { src: 'projects/psr-fm/mob/3-sun', caption: 'Droga wiatru od Słońca przez sondę L1 do Ziemi.' },
+        ] },
+
+        { h2: 'Wnioski' },
+        { h3: 'Ucho jest surowszym testerem niż oko', p: ['Zły odcień na ekranie można przeoczyć, zły dźwięk słychać od razu. Każdą stację sprawdzam ze słuchu, a głośność i proporcje warstw mierzę, zamiast zgadywać.'] },
+        { h3: 'Abstrakcja, z której widać, o co chodzi', p: ['Dosłowne Słońce i Ziemia były zbyt oczywiste. Obrazy reagują na te same dane co muzyka, ale nie ilustrują ich wprost: kolor mówi o polu magnetycznym, ruch o wietrze.'] },
+        { h3: 'Prototyp rozstrzyga', p: ['Gatunki powstają pod osobnym adresem testowym i trafiają na mapę dopiero po odsłuchu. Kilka stacji odpadło po próbach, bo nie dawały spójnej całości.'] },
+        { h3: 'Dalej', p: ['Kilkaset pulsarów z katalogu ATNF, nowe głosy z danych (promienie kosmiczne, przeloty ISS) i strumień audio na słabsze urządzenia.'] },
+      ],
+      en: [
+        { h3: 'The idea: data you listen to', p: [
+          'Space weather is numbers: wind speed, density, magnetic field, flares. In Aurora Now I show them as charts. Here the question is different: what if you could hear the same data instead of reading it?',
+          'Pulsars give you rhythm for free. They are neutron stars that flash with clockwork precision, so each one has its own tempo. B0329+54 flashes 84 times a minute, so it plays at 84 BPM.',
+        ] },
+        { h3: 'My role', p: ['The whole project, from idea to release: concept, the data-to-sound model, desktop and mobile UI, identity. I build it after hours with AI, with no build step, on GitHub Pages.'] },
+
+        { h2: 'Decisions' },
+        { h3: 'One data source, one role', p: ['Every data source gets one clear role in the music. Otherwise you get noise in which you can’t hear anything change.'], table: [
+          ['Data', 'What it does in the music'],
+          ['Wind speed', 'writes the melody: the last 16 minutes are 16 notes'],
+          ['Density', 'decides how much happens: 4 to 10 notes per bar'],
+          ['Bz field', 'darkens the scale; a southward turn is the drop'],
+          ['Kp index', 'adds a high shimmer during a storm'],
+          ['Flare', 'hits like a movie trailer'],
+        ] },
+        { h3: 'Every pulsar is a different station', p: ['The pulsar sets the tempo and the genre: one flash is one beat. Slow pulsars play house, dub, trip-hop or ambient. Fast ones, like Vela or the Crab, are a tone rather than a rhythm, so they get experimental music tuned to their own frequency. There are 18 stations on the map.'] },
+        { h3: 'Picked from the sky, not a list', p: ['You don’t choose a station from a list. You stand inside a sphere of sky and look for pulsars among real stars. Each one blinks at its real rate. Auto plays the pulsar highest above you, Shuffle changes the station every 3 minutes.'] },
+        { h3: 'Only real data', p: ['The listener can’t trigger anything. There is no “make a flare” button. When NOAA goes quiet, the app plays a real recording of measurements from 18 October and returns to Live by itself.'] },
+        { h3: 'Sound like real radio', p: ['The music is rules, not an AI model. I measure every station in the cloud and level it to −14 LUFS, like Spotify and YouTube. Switching stations never means reaching for the volume.'] },
+
+        { h2: 'Desktop and mobile', p: ['Desktop and mobile are the same product in two layouts: the map and the visual are equal, the player always sits at the bottom.'] },
+        { h3: 'Desktop', p: ['A full-width player split into zones like in music apps: what’s playing, controls, the sound spectrum, live data. The data panel on the right shows, step by step, how solar wind turns into notes.'], shots: [
+          { src: 'projects/psr-fm/desk/1-map', caption: 'Stations are real pulsars in the sky. Each blinks at its own rate.' },
+          { src: 'projects/psr-fm/desk/2-data', caption: 'Wind from the last 16 minutes is a 16-note melody. Yellow steps are playing now.' },
+          { src: 'projects/psr-fm/desk/3-card', caption: 'Tempo is flashes per minute. The card says where every number comes from.' },
+        ] },
+        { h3: 'Mobile', p: ['On the phone you stand inside the sky sphere and turn it with your finger. All controls sit low, under your thumb. Music keeps playing on the lock screen, with cover art in the pulsar’s colours.'], phone: true, shots: [
+          { src: 'projects/psr-fm/mob/1-map', caption: 'The sky from inside: drag to turn, pinch to zoom.' },
+          { src: 'projects/psr-fm/mob/2-np', caption: 'A full screen about the pulsar: how it plays, facts, controls under the thumb.' },
+          { src: 'projects/psr-fm/mob/3-sun', caption: 'The wind’s path from the Sun past the L1 probe to Earth.' },
+        ] },
+
+        { h2: 'What I learned' },
+        { h3: 'The ear is a stricter tester than the eye', p: ['You can miss a wrong shade on screen, but you hear a wrong sound at once. I check every station by ear, and I measure loudness and layer balance instead of guessing.'] },
+        { h3: 'Abstract, but you can tell what it is', p: ['A literal Sun and Earth were too obvious. The visuals react to the same data as the music but don’t illustrate it directly: colour speaks for the magnetic field, motion for the wind.'] },
+        { h3: 'The prototype decides', p: ['Genres are built at a separate test address and reach the map only after a listen. Several stations were dropped after trials because they didn’t add up to a coherent whole.'] },
+        { h3: 'Next', p: ['Hundreds of pulsars from the ATNF catalogue, new voices from data (cosmic rays, ISS passes) and an audio stream for weaker devices.'] },
+      ],
     },
   },
   {

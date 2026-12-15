@@ -10,6 +10,7 @@ import type { L10n } from '../lib/i18n';
  *  items      etykieta | lista: tytuł + opis
  *  statement  etykieta | jedno duże zdanie (h3)
  *  image      obraz na całą szerokość (opcjonalny podpis)
+ *  screens    kadr z ekranami aplikacji (Screens.astro)
  *  decisions  etykieta, potem decyzje: obraz, pod nim tytuł | opis; half = dwie obok siebie
  *  gallery    kilka obrazów w rzędzie + podpis
  *  effect     etykieta | duże zdanie | liczby
@@ -21,7 +22,8 @@ export type Block = { divider?: boolean } & (
   | { type: 'items'; label: string; items: { title: string; text: string }[] }
   | { type: 'statement'; label: string; text: string }
   | { type: 'image'; image: string; caption?: string }
-  | { type: 'decisions'; label: string; items: { title: string; text: string; image: string; half?: boolean }[] }
+  | { type: 'screens'; screens: string[]; tone?: 'tint' | 'soft'; align?: 'center' | 'start'; ratio?: 'wide' }
+  | { type: 'decisions'; label: string; items: { title: string; text: string; screens: string[]; half?: boolean }[] }
   | { type: 'gallery'; images: string[]; caption?: string }
   | { type: 'effect'; label: string; text: string; stats: { value: string; label: string }[] }
   | { type: 'lesson'; text: string }
@@ -69,7 +71,7 @@ export const studies: Study[] = [
             lead: 'Klient miał prototyp. Potrzebował produktu.',
             text: ['Bartosz przyszedł z wireframe’ami i działającym MVP. Logika była gotowa: zadania, gwiazdki, nagrody. Brakowało projektu, który zamieni ją w aplikację gotową do sklepów.'],
           },
-          { type: 'image', image: `${cr}/prototype` },
+          { type: 'screens', screens: [1, 2, 3, 4].map((n) => `${cr}/proto-${n}`), tone: 'soft', align: 'start', ratio: 'wide' },
           {
             type: 'text',
             label: 'Problem',
@@ -95,14 +97,14 @@ export const studies: Study[] = [
             divider: true,
             label: 'Kluczowe decyzje',
             items: [
-              { title: 'Dzień, nie tydzień.', text: 'Zamiast tabeli z siedmiu dni: dzieci z awatarami, liczbą gwiazdek i pierścieniem postępu, a pod spodem zadania na dziś. Rodzic w sekundę wie, co się dzieje, a dziecko widzi krótką listę, którą da się skończyć.', image: `${cr}/decision-1` },
-              { title: 'Zatwierdzenie jednym dotknięciem.', text: 'Kto, co i kiedy zrobił, z przyciskiem „Confirm”. Rodzic weryfikuje, ale nie liczy.', image: `${cr}/decision-2`, half: true },
-              { title: 'Zadanie w trzech dotknięciach.', text: 'Kategoria z ikoną, gotowa nazwa, suwak gwiazdek. Bez pustego formularza na start.', image: `${cr}/decision-3`, half: true },
-              { title: 'Nagrody, nie wypłata.', text: 'W prototypie sekcja nazywała się „Payout”, czyli wypłata. Zastąpiłem ją nagrodami z celem w gwiazdkach i statystykami postępu. Dziecko wie, po co się stara, a rodzic widzi, czy jest lepiej niż miesiąc temu.', image: `${cr}/decision-4` },
+              { title: 'Dzień, nie tydzień.', text: 'Zamiast tabeli z siedmiu dni: dzieci z awatarami, liczbą gwiazdek i pierścieniem postępu, a pod spodem zadania na dziś. Rodzic w sekundę wie, co się dzieje, a dziecko widzi krótką listę, którą da się skończyć.', screens: [`${cr}/panel-home`, `${cr}/panel-tasks`] },
+              { title: 'Zatwierdzenie jednym dotknięciem.', text: 'Kto, co i kiedy zrobił, z przyciskiem „Confirm”. Rodzic weryfikuje, ale nie liczy.', screens: [`${cr}/notification`], half: true },
+              { title: 'Zadanie w trzech dotknięciach.', text: 'Kategoria z ikoną, gotowa nazwa, suwak gwiazdek. Bez pustego formularza na start.', screens: [`${cr}/add-task`], half: true },
+              { title: 'Nagrody, nie wypłata.', text: 'W prototypie sekcja nazywała się „Payout”, czyli wypłata. Zastąpiłem ją nagrodami z celem w gwiazdkach i statystykami postępu. Dziecko wie, po co się stara, a rodzic widzi, czy jest lepiej niż miesiąc temu.', screens: [`${cr}/list-rewards`, `${cr}/stats`] },
             ],
           },
-          { type: 'image', image: `${cr}/decision-5` },
-          { type: 'gallery', images: [`${cr}/avatars-1`, `${cr}/avatars-2`, `${cr}/icons`], caption: 'Avatary i ikony wykonane specjalnie do aplikacji' },
+          { type: 'screens', screens: [`${cr}/list-children`, `${cr}/add-child`, `${cr}/list-tasks`] },
+          { type: 'gallery', images: [`${cr}/avatars-2`, `${cr}/avatars-1`, `${cr}/icons`], caption: 'Avatary i ikony wykonane specjalnie do aplikacji' },
           {
             type: 'effect',
             divider: true,
@@ -134,7 +136,7 @@ export const studies: Study[] = [
             lead: 'The client had a prototype. He needed a product.',
             text: ['Bartosz came with wireframes and a working MVP. The logic was ready: tasks, stars, rewards. What was missing was a design that would turn it into an app ready for the stores.'],
           },
-          { type: 'image', image: `${cr}/prototype` },
+          { type: 'screens', screens: [1, 2, 3, 4].map((n) => `${cr}/proto-${n}`), tone: 'soft', align: 'start', ratio: 'wide' },
           {
             type: 'text',
             label: 'Problem',
@@ -160,14 +162,14 @@ export const studies: Study[] = [
             divider: true,
             label: 'Key decisions',
             items: [
-              { title: 'A day, not a week.', text: 'Instead of a seven-day table: kids with avatars, star counts and a progress ring, with today’s tasks below. The parent knows what’s going on in a second, and the child sees a short list they can finish.', image: `${cr}/decision-1` },
-              { title: 'Approval in one tap.', text: 'Who did what and when, with a “Confirm” button. The parent verifies, but doesn’t count.', image: `${cr}/decision-2`, half: true },
-              { title: 'A task in three taps.', text: 'A category with an icon, a ready-made name, a star slider. No empty form to start with.', image: `${cr}/decision-3`, half: true },
-              { title: 'Rewards, not a payout.', text: 'In the prototype the section was called “Payout”. I replaced it with rewards that have a star goal, plus progress stats. The child knows what they’re working towards, and the parent sees whether it’s better than a month ago.', image: `${cr}/decision-4` },
+              { title: 'A day, not a week.', text: 'Instead of a seven-day table: kids with avatars, star counts and a progress ring, with today’s tasks below. The parent knows what’s going on in a second, and the child sees a short list they can finish.', screens: [`${cr}/panel-home`, `${cr}/panel-tasks`] },
+              { title: 'Approval in one tap.', text: 'Who did what and when, with a “Confirm” button. The parent verifies, but doesn’t count.', screens: [`${cr}/notification`], half: true },
+              { title: 'A task in three taps.', text: 'A category with an icon, a ready-made name, a star slider. No empty form to start with.', screens: [`${cr}/add-task`], half: true },
+              { title: 'Rewards, not a payout.', text: 'In the prototype the section was called “Payout”. I replaced it with rewards that have a star goal, plus progress stats. The child knows what they’re working towards, and the parent sees whether it’s better than a month ago.', screens: [`${cr}/list-rewards`, `${cr}/stats`] },
             ],
           },
-          { type: 'image', image: `${cr}/decision-5` },
-          { type: 'gallery', images: [`${cr}/avatars-1`, `${cr}/avatars-2`, `${cr}/icons`], caption: 'Avatars and icons made specifically for the app' },
+          { type: 'screens', screens: [`${cr}/list-children`, `${cr}/add-child`, `${cr}/list-tasks`] },
+          { type: 'gallery', images: [`${cr}/avatars-2`, `${cr}/avatars-1`, `${cr}/icons`], caption: 'Avatars and icons made specifically for the app' },
           {
             type: 'effect',
             divider: true,

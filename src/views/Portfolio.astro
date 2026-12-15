@@ -104,21 +104,21 @@ const cats = (Object.keys(categories) as Category[]).filter((c) => earlier.some(
 </script>
 
 <style>
-  .title { font-size: clamp(30px, 4.4vw, 48px); margin: 12px 0 40px; letter-spacing: -0.035em; }
+  .title { margin: 12px 0 40px; }
   .title.other { margin: 0 0 8px; }
   .tidio { max-width: 52em; }
-  .tidio p { font-size: 18px; }
+  .tidio p { font-size: var(--text-l); line-height: var(--text-l-lh); }
   .mini-stats { list-style: none; margin-top: 28px; display: flex; flex-direction: column; gap: 8px; }
   .mini-stats strong { display: inline-block; min-width: 4.2em; font-weight: 600; }
 
-  .sub { font-size: clamp(22px, 2.6vw, 28px); margin: clamp(56px, 8vw, 96px) 0 28px; }
+  .sub { font-size: var(--h3); line-height: var(--h3-lh); margin: var(--space-section) 0 32px; }
   .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
   .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 24px; }
   @media (max-width: 860px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
   @media (min-width: 861px) and (max-width: 1080px) { .grid3 { grid-template-columns: 1fr 1fr; } }
 
-  .areas { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-bottom: clamp(56px, 7vw, 88px); }
-  .areas li { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 14px; font-size: 15px; }
+  .areas { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-bottom: var(--space-section); }
+  .areas li { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 16px; font-size: var(--text-m); line-height: var(--text-m-lh); }
   /* Ostatni obszar (Design system) na całą szerokość */
   .areas li:last-child { grid-column: 1 / -1; }
   .areas li:last-child span { max-width: 52em; }
@@ -134,6 +134,6 @@ const cats = (Object.keys(categories) as Category[]).filter((c) => earlier.some(
   .more .btn { background: transparent; color: var(--fg); font-family: inherit; cursor: pointer; }
   .more .btn:hover { background: var(--fg); color: var(--bg); }
   .filters { display: flex; gap: 8px; flex-wrap: wrap; }
-  .filters button { border: 1px solid transparent; cursor: pointer; font: inherit; font-size: 14px; color: var(--fg); }
+  .filters button { border: 1px solid transparent; cursor: pointer; font: inherit; font-size: var(--text-m); line-height: var(--text-m-lh); color: var(--fg); }
   .filters button.active { background: var(--fg); color: var(--bg); }
 </style>

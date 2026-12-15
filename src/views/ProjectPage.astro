@@ -34,15 +34,15 @@ const next = projects[(idx + 1) % projects.length];
 </Base>
 
 <style>
-  .head { padding-top: clamp(40px, 7vw, 80px); padding-bottom: 40px; }
-  .back { display: inline-block; margin-bottom: 40px; font-size: 15px; }
-  .head h1 { font-size: clamp(32px, 5vw, 56px); margin: 14px 0 20px; letter-spacing: -0.035em; }
-  .lead { font-size: clamp(17px, 1.8vw, 20px); color: var(--muted); max-width: 38em; }
+  .head { padding-top: var(--space-section); padding-bottom: 40px; }
+  .back { display: inline-block; margin-bottom: 40px; font-size: var(--text-m); line-height: var(--text-m-lh); }
+  .head h1 { margin: 16px 0 24px; }
+  .lead { color: var(--fg-2); max-width: 42em; }
   .live { margin-top: 28px; }
   .imgs { display: flex; flex-direction: column; gap: 24px; }
   .pn { display: flex; justify-content: space-between; gap: 24px; padding-top: 56px; padding-bottom: 96px; }
   .pn a { display: flex; flex-direction: column; gap: 4px; text-decoration: none; }
   .pn a:hover strong { text-decoration: underline; }
   .pn .r { text-align: right; }
-  .pn strong { font-size: 20px; }
+  .pn strong { font-size: var(--h4); line-height: var(--h4-lh); letter-spacing: var(--tracking-h); }
 </style>

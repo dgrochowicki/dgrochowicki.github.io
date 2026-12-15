@@ -33,10 +33,10 @@ const t = ui[Astro.props.lang];
   );
 </script>
 <style>
-  .contact h2 { font-size: clamp(28px, 4vw, 44px); margin-bottom: 12px; }
+  .contact h2 { margin-bottom: 8px; }
   .mail-row { display: flex; align-items: center; gap: 12px; margin: 12px 0 28px; flex-wrap: wrap; }
-  .copy { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 6px; border-radius: 8px; color: var(--muted); cursor: pointer; font: inherit; font-size: 14px; }
+  .copy { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; padding: 8px; border-radius: 8px; color: var(--muted); cursor: pointer; font: inherit; font-size: var(--text-m); line-height: var(--text-m-lh); }
   .copy:hover, .copy.done { color: var(--fg); }
   .copy:hover { background: var(--bg-soft); }
-  .mail { display: inline-block; font-size: clamp(20px, 3vw, 28px); text-decoration-color: var(--accent); text-decoration-thickness: 4px; text-underline-offset: 6px; }
+  .mail { display: inline-block; font-size: var(--h4); line-height: var(--h4-lh); text-decoration-color: var(--accent); text-decoration-thickness: 4px; text-underline-offset: 8px; }
 </style>

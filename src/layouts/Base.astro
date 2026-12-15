@@ -146,19 +146,19 @@ const ogImage = new URL(asset('og.png'), siteUrl).href;
   .site-header {
     position: sticky; top: 0; z-index: 10;
     background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
   }
   .bar { display: flex; justify-content: space-between; align-items: center; height: 64px; gap: 16px; }
-  .brand { text-decoration: none; display: flex; gap: 10px; align-items: center; font-size: 15px; white-space: nowrap; color: var(--fg); }
-  .logo { width: 22px; height: 22px; flex: none; }
-  nav { display: flex; gap: clamp(14px, 2.5vw, 28px); font-size: 15px; align-items: center; }
-  nav a { text-decoration: none; color: var(--muted); font-weight: 500; white-space: nowrap; }
+  .brand { text-decoration: none; display: flex; gap: 8px; align-items: center; font-size: var(--text-m); line-height: var(--text-m-lh); white-space: nowrap; color: var(--fg); }
+  .logo { width: 24px; height: 24px; flex: none; }
+  nav { display: flex; gap: 24px; font-size: var(--text-m); line-height: var(--text-m-lh); align-items: center; }
+  nav a { text-decoration: none; color: var(--fg-2); font-weight: 500; white-space: nowrap; }
   .name-short { display: none; }
   nav a:hover, nav a[aria-current='page'] { color: var(--fg); }
-  .lang { border: 1px solid var(--line); padding: 3px 9px; border-radius: 999px; font-size: 13px; }
+  .lang { display: inline-flex; align-items: center; height: var(--control-h-s); border: 1px solid var(--line); padding: 0 12px; border-radius: 999px; font-size: var(--text-s); line-height: var(--text-s-lh); }
   /* Przełącznik motywu: ikona pokazuje motyw, na który przełączy */
-  .theme { display: grid; place-items: center; width: 30px; height: 30px; flex: none; padding: 0; margin-left: calc(-1 * clamp(6px, 1.2vw, 16px)); border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--muted); cursor: pointer; }
+  .theme { display: grid; place-items: center; width: 32px; height: 32px; flex: none; padding: 0; margin-left: -8px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--muted); cursor: pointer; }
   .theme:hover { color: var(--fg); background: var(--bg-soft); }
   .theme svg { width: 16px; height: 16px; }
   .i-sun { display: none; }
@@ -166,15 +166,15 @@ const ogImage = new URL(asset('og.png'), siteUrl).href;
   :global([data-theme='dark']) .i-moon { display: none; }
   @media (max-width: 600px) {
     .bar { gap: 8px; }
-    nav { gap: 9px; }
+    nav { gap: 8px; }
     .theme { margin-left: -4px; }
     .name-full { display: none; }
     .name-short { display: inline; }
     .cv-pdf { display: none; }
   }
-  @media (max-width: 385px) { .name-short { display: none; } }
+  @media (max-width: 384px) { .name-short { display: none; } }
 
-  .site-footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 15px; }
+  .site-footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: var(--text-m); line-height: var(--text-m-lh); }
   .foot { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
   .links { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
   .links a { text-decoration: none; }
@@ -185,12 +185,12 @@ const ogImage = new URL(asset('og.png'), siteUrl).href;
     width: 100vw; height: 100vh; display: none;
   }
   dialog[open] { display: grid; place-items: center; }
-  dialog::backdrop { background: rgba(10, 10, 10, 0.92); }
-  dialog img { max-width: 94vw; max-height: 86vh; width: auto; border-radius: 6px; cursor: zoom-out; }
-  .lb-cap { position: fixed; bottom: 16px; left: 0; right: 0; text-align: center; color: #ccc; font-size: 14px; margin: 0; }
+  dialog::backdrop { background: rgb(4 4 4 / 0.92); }
+  dialog img { max-width: 94vw; max-height: 86vh; width: auto; border-radius: 8px; cursor: zoom-out; }
+  .lb-cap { position: fixed; bottom: 16px; left: 0; right: 0; text-align: center; color: rgb(255 255 255 / 0.7); font-size: var(--text-m); line-height: var(--text-m-lh); margin: 0; }
   .lb-close, .lb-nav {
     position: fixed; background: rgba(255,255,255,.12); color: #fff; border: 0; cursor: pointer;
-    width: 44px; height: 44px; border-radius: 999px; font-size: 26px; line-height: 1;
+    width: 44px; height: 44px; border-radius: 999px; font-size: var(--h4); line-height: var(--h4-lh);
   }
   .lb-close { top: 16px; right: 16px; }
   .lb-prev { left: 16px; top: 50%; }

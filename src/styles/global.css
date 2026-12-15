@@ -2,38 +2,73 @@
 @import '@fontsource/geist-sans/500.css';
 @import '@fontsource/geist-sans/600.css';
 @import '@fontsource/geist-mono/400.css';
-@import '@fontsource/geist-mono/500.css';
 
+/*
+  SYSTEM (redesign). Używaj wyłącznie tych tokenów. Nowa wartość = najpierw decyzja, potem token.
+  Siatka: wszystkie rozmiary, wysokości linii i odstępy to wielokrotności 8 (wyjątkowo 4).
+  Kolor: jeden atrament (#040404), odcienie przez przezroczystość.
+*/
 :root {
+  --ink: 4 4 4;
   --bg: #ffffff;
-  --bg-soft: #f4f5f6;
-  --fg: #161616;
-  --muted: #6e7686;
-  --line: #e6e7ea;
+  --fg: rgb(var(--ink));                 /* tekst główny, mocne linie */
+  --fg-2: rgb(var(--ink) / 0.7);         /* tekst drugorzędny, eyebrow, meta */
+  --line: rgb(var(--ink) / 0.1);         /* linie podziału, obrysy kart */
+  --line-control: rgb(var(--ink) / 0.3); /* obrys przycisku secondary */
+  --bg-soft: rgb(var(--ink) / 0.04);     /* tło kadrów, pigułek, notatek */
+  --muted: var(--fg-2);                  /* alias, starsze komponenty */
   --accent: #e4e0ff;
-  --accent-fg: #161616;
+  --accent-fg: #040404;
   --link: #4f46e5;
-  --max: 1200px;
-  --text: 680px;
-  --pad: clamp(20px, 5vw, 48px);
-  --radius: 14px;
-  /* Odstępy: między blokami treści (sekcje case study, eseju, wiersze O mnie) i między grupami w bloku */
-  --space-block: clamp(40px, 6vw, 72px);
-  --space-group: 48px;
-  /* Między kluczowymi decyzjami w case studies */
-  --space-step: clamp(48px, 4.5vw, 64px);
+
+  /* Typografia: 7 rozmiarów. h = nagłówki (600, -2%), text = treść (400) */
   --font: 'Geist Sans', system-ui, sans-serif;
   --mono: 'Geist Mono', ui-monospace, monospace;
+  --h1: 56px;  --h1-lh: 64px;
+  --h2: 48px;  --h2-lh: 56px;
+  --h3: 32px;  --h3-lh: 40px;
+  --h4: 24px;  --h4-lh: 32px;
+  --text-l: 16px; --text-l-lh: 24px;  /* lead, akapity, tytuły zasad */
+  --text-m: 14px; --text-m-lh: 20px;  /* krótkie opisy, menu, przyciski, etykiety mono */
+  --text-s: 12px; --text-s-lh: 16px;  /* mały przycisk, podpisy diagramów */
+  --tracking-h: -0.02em;
+
+  /* Odstępy */
+  --space-section: 80px;  /* góra i dół sekcji */
+  --space-block: 64px;    /* między blokami treści (sekcje case study, eseju) */
+  --space-group: 48px;    /* między grupami w bloku */
+  --space-step: 64px;     /* między kluczowymi decyzjami w case studies */
+  --space-inset: 48px;    /* wewnętrzny margines kart, kadrów i okładek */
+  --max: 1200px;
+  --text: 680px;
+  --pad: 48px;
+
+  --radius: 16px;
+  --radius-s: 8px;
+  --control-h: 48px;
+  --control-h-s: 32px;
   color-scheme: light;
+}
+
+/* Mobile: mniejsze nagłówki i odstępy, nadal na siatce */
+@media (max-width: 760px) {
+  :root {
+    --h1: 40px; --h1-lh: 48px;
+    --h2: 32px; --h2-lh: 40px;
+    --h3: 24px; --h3-lh: 32px;
+    --space-section: 56px;
+    --space-block: 48px;
+    --space-group: 40px;
+    --space-step: 48px;
+    --space-inset: 24px;
+    --pad: 24px;
+  }
 }
 
 /* Motyw: data-theme ustawia skrypt w Base.astro (zapisany wybór, a bez niego ustawienie systemu) */
 :root[data-theme='dark'] {
-  --bg: #121212;
-  --bg-soft: #1c1d1f;
-  --fg: #ececec;
-  --muted: #9aa1ad;
-  --line: #2a2c30;
+  --ink: 255 255 255;
+  --bg: #040404;
   --link: #a5b4fc;
   color-scheme: dark;
 }
@@ -47,56 +82,65 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font: 400 17px/1.6 var(--font);
+  font: 400 var(--text-l)/var(--text-l-lh) var(--font);
   -webkit-font-smoothing: antialiased;
 }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
-h1, h2, h3, h4 { font-weight: 600; line-height: 1.2; margin: 0; letter-spacing: -0.01em; }
-h1 { line-height: 1.05; letter-spacing: -0.035em; }
-h2 { line-height: 1.1; letter-spacing: -0.03em; }
-p { margin: 0 0 1em; }
+h1, h2, h3, h4 { font-weight: 600; margin: 0; letter-spacing: var(--tracking-h); }
+h1 { font-size: var(--h1); line-height: var(--h1-lh); }
+h2 { font-size: var(--h2); line-height: var(--h2-lh); }
+h3 { font-size: var(--h4); line-height: var(--h4-lh); }
+h4 { font-size: var(--text-l); line-height: var(--text-l-lh); letter-spacing: 0; }
+/* Klasy rozmiarów, gdy znacznik ma inny poziom niż wygląd */
+.t-h1 { font-size: var(--h1); line-height: var(--h1-lh); letter-spacing: var(--tracking-h); }
+.t-h2 { font-size: var(--h2); line-height: var(--h2-lh); letter-spacing: var(--tracking-h); }
+.t-h3 { font-size: var(--h3); line-height: var(--h3-lh); letter-spacing: var(--tracking-h); }
+.t-h4 { font-size: var(--h4); line-height: var(--h4-lh); letter-spacing: var(--tracking-h); }
+.t-l { font-size: var(--text-l); line-height: var(--text-l-lh); letter-spacing: 0; }
+.t-m { font-size: var(--text-m); line-height: var(--text-m-lh); letter-spacing: 0; }
+.t-s { font-size: var(--text-s); line-height: var(--text-s-lh); letter-spacing: 0; }
+p { margin: 0 0 16px; }
 p:last-child { margin-bottom: 0; }
 ul, ol { margin: 0; padding: 0; }
 
 .wrap { max-width: calc(var(--max) + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad); }
 .muted { color: var(--muted); }
 /* Geist Mono: eyebrow, linie kategorii, numery, etykiety meta */
-.eyebrow, .mono { font-family: var(--mono); font-size: 12.5px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.eyebrow, .mono { font-family: var(--mono); font-size: var(--text-m); line-height: var(--text-m-lh); font-weight: 400; letter-spacing: 0; text-transform: uppercase; color: var(--fg-2); }
 
-.section { padding: clamp(56px, 9vw, 112px) 0; }
+.section { padding: var(--space-section) 0; }
 .section + .section { border-top: 1px solid var(--line); }
-.section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
-.section-head h2 { font-size: clamp(30px, 3.4vw, 40px); }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 40px; flex-wrap: wrap; }
 /* Mobile: link „Całe portfolio →” pod nagłówkiem, nie obok */
 @media (max-width: 760px) { .section-head { flex-direction: column; align-items: flex-start; gap: 12px; } }
 
 /* Dwukolumnowy układ jak w CV: etykieta po lewej, treść po prawej */
-.row { display: grid; grid-template-columns: 220px 1fr; gap: 24px 48px; padding: 40px 0; border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 224px 1fr; gap: 24px 48px; padding: 40px 0; border-top: 1px solid var(--line); }
 .row:first-child { border-top: 0; }
 /* Etykieta po lewej: jedna na całej stronie (case studies, esej, O mnie) */
-.row > .label { color: var(--fg); font-size: 17px; font-weight: 600; line-height: 1.6; letter-spacing: -0.01em; }
+.row > .label { color: var(--fg); font-size: var(--text-l); line-height: var(--text-l-lh); font-weight: 600; }
 @media (max-width: 760px) { .row { grid-template-columns: 1fr; gap: 12px; } }
 
 .btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 11px 18px; border-radius: 999px; border: 1px solid var(--fg);
-  font-weight: 500; font-size: 15px; text-decoration: none; transition: .15s;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: var(--control-h); padding: 0 24px; border-radius: 999px; border: 1px solid var(--line-control);
+  font-weight: 600; font-size: var(--text-m); line-height: var(--text-m-lh); text-decoration: none; color: var(--fg); transition: .15s;
 }
-.btn.primary { background: var(--fg); color: var(--bg); }
+.btn.primary { background: var(--fg); border-color: var(--fg); color: var(--bg); }
 .btn:hover { transform: translateY(-1px); }
 /* Hover: secondary dostaje delikatne tło, primary lekko jaśnieje. Żaden nie zmienia się w drugi */
-.btn.primary:hover { background: color-mix(in srgb, var(--fg) 85%, var(--bg)); }
+.btn.primary:hover { background: color-mix(in srgb, var(--fg) 85%, var(--bg)); border-color: transparent; }
 .btn:not(.primary):hover { background: var(--bg-soft); }
 .btns { display: flex; gap: 12px; flex-wrap: wrap; }
 
-.tag { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--bg-soft); font-size: 14px; }
+.tag { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--bg-soft); font-size: var(--text-m); line-height: var(--text-m-lh); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
-.hl { background: var(--accent); color: var(--accent-fg); padding: 0 .25em; border-radius: 4px; }
+.hl { background: var(--accent); color: var(--accent-fg); padding: 0 4px; border-radius: 4px; }
 
-.text-link { color: var(--link); text-decoration: none; font-weight: 500; }
+.text-link { color: var(--link); text-decoration: none; font-weight: 600; }
 .text-link:hover { text-decoration: underline; }
 
-:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; border-radius: 4px; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }

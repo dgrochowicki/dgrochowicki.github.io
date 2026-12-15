@@ -97,19 +97,19 @@ const featured = ['coresender', 'child-reward', 'trading'].map((s) => projects.f
 </Base>
 
 <style>
-  .hero { padding: clamp(56px, 10vw, 112px) 0 clamp(48px, 7vw, 72px); }
+  .hero { padding: var(--space-section) 0; }
   /* Na desktopie 2 linie; twarda spacja przed ostatnim słowem (bez sierot) */
-  .hero h1 { font-size: clamp(40px, 6.2vw, 80px); line-height: 1.02; letter-spacing: -0.035em; max-width: 14em; margin: 22px 0 0; }
-  .lead { font-size: clamp(17px, 1.7vw, 20px); line-height: 1.55; max-width: 31em; color: var(--muted); margin: 26px 0 34px; }
+  .hero h1 { max-width: 14em; margin: 24px 0 0; }
+  .lead { max-width: 37em; color: var(--fg-2); margin: 24px 0 32px; }
   /* Wysokość przycisków hero ze zmiennej; avatar optycznie większy (koło wygląda na mniejsze niż przycisk) */
   .hero { --hero-control: 52px; --avatar: 64px; }
-  .hero .btn { height: var(--hero-control); padding: 0 22px; }
+  .hero .btn { height: var(--hero-control); padding: 0 24px; }
   .avatar { display: block; width: var(--avatar); height: var(--avatar); border-radius: 50%; border: 1px solid var(--line); object-fit: cover; margin-bottom: 20px; }
   /* Obszary: 5 kolumn (mobile 2), linia nad nimi */
-  .areas { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; margin-top: clamp(56px, 8vw, 96px); border-top: 1px solid var(--line); padding-top: 22px; }
+  .areas { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; margin-top: var(--space-section); border-top: 1px solid var(--line); padding-top: 24px; }
   .areas li { display: flex; flex-direction: column; gap: 4px; }
-  .areas strong { font-size: 15px; font-weight: 600; }
-  .areas span { color: var(--muted); font-size: 14px; line-height: 1.4; }
+  .areas strong { font-size: var(--text-m); line-height: var(--text-m-lh); font-weight: 600; }
+  .areas span { color: var(--fg-2); font-size: var(--text-m); line-height: var(--text-m-lh); }
   @media (max-width: 860px) { .areas { grid-template-columns: 1fr 1fr; gap: 20px 16px; } }
 
   .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
@@ -119,18 +119,18 @@ const featured = ['coresender', 'child-reward', 'trading'].map((s) => projects.f
   /* Jak pracuję: siatka 3 × 2, linia nad każdym punktem, label w Geist Mono w kolorze linku */
   .head-lead { margin-top: 12px; max-width: 34em; }
   .principles { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-group) 40px; }
-  .principles li { border-top: 1px solid var(--line); padding-top: 22px; }
-  .p-label { display: block; font-family: var(--mono); font-size: 12.5px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--link); margin-bottom: 14px; }
-  .principles h3 { font-size: 21px; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; margin-bottom: 10px; }
-  .principles p { font-size: 15px; margin: 0; }
+  .principles li { border-top: 1px solid var(--line); padding-top: 24px; }
+  .p-label { display: block; font-family: var(--mono); font-size: var(--text-m); line-height: var(--text-m-lh); text-transform: uppercase; color: var(--fg-2); margin-bottom: 4px; }
+  .principles h3 { font-size: var(--text-l); line-height: var(--text-l-lh); letter-spacing: 0; margin-bottom: 12px; }
+  .principles p { font-size: var(--text-m); line-height: var(--text-m-lh); color: var(--fg-2); margin: 0; }
   @media (max-width: 860px) { .principles { grid-template-columns: 1fr; gap: 32px; } }
   /* Esej: wiersz pod zasadami, oddzielony linią, bez ramki */
-  .essay-row { display: flex; justify-content: space-between; align-items: end; gap: 24px 40px; margin-top: clamp(48px, 6vw, 72px); padding-top: 28px; border-top: 1px solid var(--line); text-decoration: none; }
-  .essay-row h3 { font-size: clamp(22px, 2.6vw, 28px); letter-spacing: -0.015em; margin: 10px 0 8px; }
-  .essay-row p.muted { font-size: 15px; margin: 0; }
+  .essay-row { display: flex; justify-content: space-between; align-items: end; gap: 24px 40px; margin-top: var(--space-block); padding-top: 28px; border-top: 1px solid var(--line); text-decoration: none; }
+  .essay-row h3 { font-size: var(--h4); line-height: var(--h4-lh); margin: 8px 0; }
+  .essay-row p.muted { font-size: var(--text-m); line-height: var(--text-m-lh); margin: 0; }
   .essay-row .text-link { white-space: nowrap; }
   .essay-row .arrow { display: inline-block; transition: transform .25s ease; }
-  .essay-row:hover .arrow { transform: translateX(6px); }
+  .essay-row:hover .arrow { transform: translateX(8px); }
   @media (max-width: 760px) { .essay-row { flex-direction: column; align-items: start; } }
   @media (prefers-reduced-motion: reduce) { .essay-row .arrow { transition: none; } }
 </style>

@@ -99,9 +99,9 @@ const L = {
 
 <style>
   .top { padding-bottom: 72px; }
-  .intro { display: grid; grid-template-columns: 1fr 340px; gap: clamp(32px, 6vw, 96px); align-items: stretch; }
-  .intro h1 { font-size: clamp(34px, 5vw, 56px); margin-top: 12px; letter-spacing: -0.035em; }
-  .role { color: var(--muted); font-size: 20px; margin: 6px 0 28px; }
+  .intro { display: grid; grid-template-columns: 1fr 340px; gap: var(--space-block); align-items: stretch; }
+  .intro h1 { margin-top: 12px; }
+  .role { color: var(--fg-2); font-size: var(--text-l); line-height: var(--text-l-lh); margin: 8px 0 24px; }
   .intro p:not(.eyebrow):not(.role) { max-width: var(--text); }
   .intro .btns { margin-top: 28px; }
   /* Zdjęcie rozciąga się na wysokość kolumny z tekstem (do przycisku CV) */
@@ -113,25 +113,25 @@ const L = {
   /* Wiersze O mnie: ten sam odstęp co między sekcjami case study */
   .cv .row { padding: var(--space-block) 0; }
   .jobs { list-style: none; display: flex; flex-direction: column; gap: 64px; max-width: 920px; }
-  .job { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 32px; align-items: baseline; }
+  .job { display: grid; grid-template-columns: minmax(0, 1fr) 152px; gap: 32px; align-items: baseline; }
   .job-body { max-width: 720px; }
-  .job-body h3 { font-size: 18px; }
-  .job-years { white-space: nowrap; font-size: 15px; text-align: right; }
+  .job-body h3 { font-size: var(--text-l); line-height: var(--text-l-lh); letter-spacing: 0; }
+  .job-years { white-space: nowrap; font-size: var(--text-m); line-height: var(--text-m-lh); text-align: right; }
   @media (max-width: 760px) {
     .jobs { gap: 44px; }
     .job { grid-template-columns: 1fr; gap: 2px; }
     .job-years { order: -1; text-align: left; }
   }
-  .job-role { margin: 2px 0 10px; }
-  .bullets { padding-left: 1.1em; display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+  .job-role { margin: 2px 0 8px; }
+  .bullets { padding-left: 24px; display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
   .bullets.plain { margin: 0; }
   .skills { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-group) 40px; }
   @media (max-width: 600px) { .skills { grid-template-columns: 1fr; gap: 32px; } }
-  .skills h3 { font-size: 16px; margin-bottom: 12px; }
+  .skills h3 { font-size: var(--text-l); line-height: var(--text-l-lh); letter-spacing: 0; margin-bottom: 12px; }
   /* Narzędzia: pigułki na lekkim tle, nieklikalne (inne niż filtry w Portfolio) */
   .skills .wide { grid-column: 1 / -1; }
   .pills { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; }
-  .pills li { padding: 5px 12px; background: var(--bg-soft); border-radius: 999px; font-size: 14px; line-height: 1.4; }
+  .pills li { padding: 4px 12px; background: var(--bg-soft); border-radius: 999px; font-size: var(--text-m); line-height: var(--text-m-lh); }
   .entries { list-style: none; display: flex; flex-direction: column; gap: 28px; max-width: 920px; }
   .entries p { margin: 4px 0 0; }
 </style>

@@ -30,11 +30,11 @@ const cardKey = [`${folder}/card`, `cards/card-${folder}`].find(hasImg);
   .thumb { aspect-ratio: 16 / 9; overflow: hidden; background: linear-gradient(180deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 35%, #fff) 100%); padding: 36px 20px 0; }
   :global([data-theme='dark']) .thumb { background: linear-gradient(180deg, #3b365e 0%, #1c1d1f 100%); }
   /* Cały ekran: pełna szerokość, przycinany tylko dół */
-  .thumb :global(img) { display: block; width: 100%; height: auto; border-radius: 8px 8px 0 0; box-shadow: 0 6px 24px rgba(0,0,0,.08); }
+  .thumb :global(img) { display: block; width: 100%; height: auto; border-radius: 8px 8px 0 0; box-shadow: 0 8px 24px rgb(4 4 4 / 0.08); }
   /* Zbliżenie: element wyśrodkowany w kafelku */
   .thumb.zoom { display: grid; place-items: center; padding: 28px; }
-  .thumb.zoom :global(img) { width: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px; }
-  .body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-  .body h3 { font-size: 22px; line-height: 1.25; letter-spacing: -0.015em; }
-  .body p { font-size: 15px; flex: 1; }
+  .thumb.zoom :global(img) { width: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+  .body { padding: 24px 24px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .body h3 { font-size: var(--h4); line-height: var(--h4-lh); }
+  .body p { font-size: var(--text-m); line-height: var(--text-m-lh); flex: 1; }
 </style>

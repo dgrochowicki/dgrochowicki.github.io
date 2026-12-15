@@ -20,6 +20,7 @@ const src = img('home/portrait-avatar').src;
   const RAMP = " .'`,:;-~=+*xoO#%&@";
   const GLY = '01<>/\\|{}[]*+#@%&$';
   const root = document.documentElement;
+  const TOP = 32; // odstęp nad rysunkiem (jak w Figmie), na siatce 8
   document.querySelectorAll<HTMLElement>('.ascii').forEach((box) => {
     const cv = box.querySelector('canvas')!;
     const x = cv.getContext('2d')!;
@@ -35,7 +36,7 @@ const src = img('home/portrait-avatar').src;
       o.width = cols; o.height = rows;
       const k = o.getContext('2d', { willReadFrequently: true })!;
       // Kadr „cover”, przesunięty w poziomie do 35% (twarz jest po lewej stronie zdjęcia)
-      const ia = im.width / im.height, ta = W / H;
+      const ia = im.width / im.height, ta = W / (H - TOP);
       let sw = im.width, sh = im.height, sx = 0, sy = 0;
       if (ia > ta) { sw = im.height * ta; sx = (im.width - sw) * 0.35; } else { sh = im.width / ta; sy = (im.height - sh) * 0.2; }
       k.drawImage(im, sx, sy, sw, sh, 0, 0, cols, rows);
@@ -54,7 +55,7 @@ const src = img('home/portrait-avatar').src;
       W = r.width; H = r.height;
       cv.width = W * dpr; cv.height = H * dpr;
       x.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cols = Math.round(W / 5.6); cw = W / cols; ch = cw / 0.56; rows = Math.ceil(H / ch);
+      cols = Math.round(W / 5.6); cw = W / cols; ch = cw / 0.56; rows = Math.ceil((H - TOP) / ch);
       sample();
       rnd = new Float32Array(cols * rows).map(Math.random);
       t0 = reduce ? -1e9 : performance.now();
@@ -78,7 +79,7 @@ const src = img('home/portrait-avatar').src;
         if (fade < 1 && rnd[i] > fade * 1.1) continue;
         // Ten sam rysunek w obu motywach (gęstszy znak = ciemniejszy piksel); motyw zmienia tylko kolor
         const k = Math.round((1 - v) * fade * (RAMP.length - 1));
-        const px = c * cw, py = r * ch;
+        const px = c * cw, py = TOP + r * ch;
         const dd = Math.hypot(px + cw / 2 - mx, py + ch / 2 - my);
         const near = dd < 70 ? 1 - dd / 70 : 0;
         if (k <= 0 && !near) continue;

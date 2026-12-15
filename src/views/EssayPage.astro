@@ -82,7 +82,7 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
   .toc { margin-top: 24px; padding-left: 24px; display: flex; flex-direction: column; gap: 8px; font-size: var(--text-m); line-height: var(--text-m-lh); }
   .toc li::marker { color: var(--muted); }
   .toc a { text-decoration: none; }
-  .toc a:hover { text-decoration: underline; }
+  .toc a:hover { color: var(--fg); }
 
   .block { padding-top: var(--space-block); scroll-margin-top: 24px; }
   .block .row { border-top: 1px solid var(--line); }
@@ -107,5 +107,5 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
   .next { padding-top: 40px; padding-bottom: var(--space-section); }
   .next a { display: flex; flex-direction: column; gap: 8px; text-decoration: none; border-top: 1px solid var(--line); padding-top: 28px; }
   .next strong { font-size: var(--h4); line-height: var(--h4-lh); font-weight: 600; letter-spacing: var(--tracking-h); }
-  .next a:hover strong { text-decoration: underline; }
+  .next a:hover strong { color: var(--fg-2); }
 </style>

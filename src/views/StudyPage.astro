@@ -1,7 +1,7 @@
 ---
 /**
  * Case study w nowym szablonie (bloki z src/data/studies.ts). Układ wg Figmy (ramka „Child Reward”).
- * Rząd: etykieta 224 px | treść. Bloki z etykietą mają odstęp 64 u góry i u dołu, obrazy bez własnego odstępu.
+ * Rząd: etykieta 224 px | treść. Bloki z etykietą mają odstęp 80 u góry i u dołu (jak sekcje na głównej), obrazy bez własnego odstępu.
  */
 import Base from '../layouts/Base.astro';
 import Figure from '../components/Figure.astro';
@@ -134,9 +134,9 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
   .gallery .ph { aspect-ratio: 387 / 260; }
 
   /* Bloki */
-  .block { position: relative; padding-top: var(--space-block); padding-bottom: var(--space-block); }
+  .block { position: relative; padding-top: var(--space-section); padding-bottom: var(--space-section); }
   .b-image, .b-screens { padding-top: 0; padding-bottom: 0; }
-  .b-gallery { padding-top: var(--space-block); padding-bottom: var(--space-block); }
+  .b-gallery { padding-top: var(--space-section); padding-bottom: var(--space-section); }
   .block .row { padding: 0; border-top: 0; }
   .has-divider::before {
     content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);

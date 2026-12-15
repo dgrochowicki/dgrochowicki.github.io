@@ -123,11 +123,11 @@ export const studies: Study[] = [
             stats: [
               { value: '100K+ pobrań', label: 'w Google Play' },
               { value: '4,5', label: 'Google Play (ok. 1,2K ocen)', star: true },
-              { value: '4,7', label: 'App Store' },
+              { value: '4,7', label: 'App Store', star: true },
               { value: '7 lat na rynku', label: 'rozwijana do dziś (wersja 6.x)' },
             ],
           },
-          { type: 'reviews', divider: true, label: 'Opinie', items: [
+          { type: 'reviews', joined: true, label: 'Opinie', items: [
             // Prawdziwe opinie z Google Play (wybrane przez Dominika), cytowane dosłownie
             { author: 'Kamil M.', stars: 5, col: 1, text: 'Bardzo ciekawy pomysł dla rodziców i dzieci. Apka ma bardzo fajny interfejs.' },
             { author: 'Użytkownik Google', stars: 4, col: 1, text: 'I wonder if there are widgets with premium account. All other perks exept ads free are useless for me as I need only basics for my ADHD child, but widget with quick accepting done tasks would be perfect.' },
@@ -197,11 +197,11 @@ export const studies: Study[] = [
             stats: [
               { value: '100K+ downloads', label: 'on Google Play' },
               { value: '4.5', label: 'Google Play (approx. 1.2K ratings)', star: true },
-              { value: '4.7', label: 'App Store' },
+              { value: '4.7', label: 'App Store', star: true },
               { value: '7 years on the market', label: 'still developed (version 6.x)' },
             ],
           },
-          { type: 'reviews', divider: true, label: 'Reviews', items: [
+          { type: 'reviews', joined: true, label: 'Reviews', items: [
             // Prawdziwe opinie z Google Play (chosen by Dominik), quoted verbatim
             { author: 'Kamil M.', stars: 5, col: 1, text: 'Bardzo ciekawy pomysł dla rodziców i dzieci. Apka ma bardzo fajny interfejs.' },
             { author: 'A Google user', stars: 4, col: 1, text: 'I wonder if there are widgets with premium account. All other perks exept ads free are useless for me as I need only basics for my ADHD child, but widget with quick accepting done tasks would be perfect.' },

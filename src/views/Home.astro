@@ -95,7 +95,7 @@ const [lyro, ...rest] = featured;
 
   <section class="section">
     <div class="wrap">
-      <header class="head">
+      <header class="head principles-head">
         <h2>{s.principles.title}</h2>
         <div class="head-row"><p>{s.principles.text}</p></div>
       </header>
@@ -159,7 +159,8 @@ const [lyro, ...rest] = featured;
   @media (max-width: 960px) { .tiles, .tiles.games { grid-template-columns: 1fr; } }
 
   /* Zasady: 3 × 2 */
-  .principles { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 32px; padding-top: 24px; }
+  .principles { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .principles-head { margin-bottom: 32px; } /* w tej sekcji nagłówek → zasady 32 (jak w Figmie) */
   .principles h3 { margin: 4px 0 12px; font-size: var(--text-l); line-height: var(--text-l-lh); letter-spacing: var(--tracking); }
   .principles p { margin: 0; font-size: var(--text-m); line-height: var(--text-m-lh); color: var(--fg-2); }
   @media (max-width: 960px) { .principles { grid-template-columns: 1fr 1fr; } }

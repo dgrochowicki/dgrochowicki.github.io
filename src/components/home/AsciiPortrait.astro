@@ -67,7 +67,6 @@ const src = img('home/portrait-avatar').src;
       const INK = cs.getPropertyValue('--fg').trim();
       const MUT = cs.getPropertyValue('--fg-2').trim();
       const ACC = cs.getPropertyValue('--link').trim();
-      const dark = root.dataset.theme === 'dark';
       x.clearRect(0, 0, W, H);
       x.font = `400 ${ch * 0.92}px 'Geist Mono', monospace`;
       x.textBaseline = 'top';
@@ -77,7 +76,8 @@ const src = img('home/portrait-avatar').src;
         if (v < 0) continue;
         const fade = Math.min(1, (1 - r / rows) / 0.28); // dolne 28% rozpływa się w pojedyncze znaki
         if (fade < 1 && rnd[i] > fade * 1.1) continue;
-        const k = Math.round((dark ? v : 1 - v) * fade * (RAMP.length - 1));
+        // Ten sam rysunek w obu motywach (gęstszy znak = ciemniejszy piksel); motyw zmienia tylko kolor
+        const k = Math.round((1 - v) * fade * (RAMP.length - 1));
         const px = c * cw, py = r * ch;
         const dd = Math.hypot(px + cw / 2 - mx, py + ch / 2 - my);
         const near = dd < 70 ? 1 - dd / 70 : 0;

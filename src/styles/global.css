@@ -110,7 +110,16 @@ ul, ol { margin: 0; padding: 0; }
 .eyebrow, .mono { font-family: var(--mono); font-size: var(--text-m); line-height: var(--text-m-lh); font-weight: 400; letter-spacing: 0; text-transform: uppercase; color: var(--fg-2); }
 
 .section { padding: var(--space-section) 0; }
-.section + .section { border-top: 1px solid var(--line); }
+.section { position: relative; }
+/* Divider: tylko na szerokość treści (jak .wrap), nie na całe okno */
+.section + .section::before, .divider-top::before, .divider-bottom::after {
+  content: ''; position: absolute; left: 50%; transform: translateX(-50%);
+  width: calc(min(100%, var(--max) + 2 * var(--pad)) - 2 * var(--pad));
+  border-top: 1px solid var(--line); pointer-events: none;
+}
+.section + .section::before, .divider-top::before { top: 0; }
+.divider-bottom::after { bottom: 0; }
+.divider-top, .divider-bottom { position: relative; }
 .section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 40px; flex-wrap: wrap; }
 /* Mobile: link „Całe portfolio →” pod nagłówkiem, nie obok */
 @media (max-width: 760px) { .section-head { flex-direction: column; align-items: flex-start; gap: 12px; } }

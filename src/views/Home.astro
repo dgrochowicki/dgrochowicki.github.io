@@ -19,7 +19,7 @@ const s = sections[lang];
 const [lyro, ...rest] = featured;
 ---
 <Base lang={lang} alt="" description={h.lead}>
-  <section class="hero">
+  <section class="hero divider-bottom">
     <div class="wrap hero-grid">
       <div class="hero-text">
         <Image class="avatar" src={img('about/avatar')} alt={site.name} widths={[56, 112, 168]} sizes="56px" loading="eager" />
@@ -116,7 +116,6 @@ const [lyro, ...rest] = featured;
 
 <style>
   /* Hero: tekst po lewej, portret po prawej (590 × 620), linia na dole */
-  .hero { border-bottom: 1px solid var(--line); }
   .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
   .avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; margin-bottom: 16px; }
   .hero h1 { margin-top: 12px; }

@@ -45,7 +45,7 @@
 
   --radius: 16px;
   --radius-s: 8px;
-  --control-h: 48px;
+  --control-h: 44px;    /* przycisk: 12 + 20 (interlinia 14/20) + 12 */
   --control-h-s: 32px;
   color-scheme: light;
 }
@@ -135,7 +135,7 @@ ul, ol { margin: 0; padding: 0; }
 
 .btn { letter-spacing: var(--tracking);
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  height: var(--control-h); padding: 0 24px; border-radius: 999px; border: 1px solid var(--line-control);
+  height: var(--control-h); padding: 0 20px; border-radius: 999px; border: 1px solid var(--line-control);
   font-weight: 600; font-size: var(--text-m); line-height: var(--text-m-lh); text-decoration: none; color: var(--fg); transition: .15s;
 }
 .btn.primary { background: var(--fg); border-color: var(--fg); color: var(--bg); }

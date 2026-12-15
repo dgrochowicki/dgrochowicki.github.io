@@ -59,7 +59,7 @@ export const studies: Study[] = [
         title: 'Child Reward: aplikacja mobilna do obowiązków, rutyn i nagród dla dzieci.',
         summary: 'Aplikacja dla rodzin, w której dziecko zbiera gwiazdki za domowe zadania i wymienia je na nagrody. Odpowiadałem za projekt produktu, strukturę, przepływy, interfejs, identyfikację i ilustrowane postacie.',
         meta: [
-          { title: 'Moja rola', text: 'Product / UI designer' },
+          { title: 'Rola', text: 'Product / UI designer' },
           { title: 'Zespół', text: 'Projektant, Developer' },
           { title: 'Klient', text: 'Bartosz Smyk' },
           { title: 'Data', text: '2019' },
@@ -124,7 +124,7 @@ export const studies: Study[] = [
         title: 'Child Reward: a mobile app for kids’ chores, routines and rewards.',
         summary: 'An app for families where kids collect stars for chores and exchange them for rewards. I was responsible for product design, structure, flows, interface, visual identity and the illustrated characters.',
         meta: [
-          { title: 'My role', text: 'Product / UI designer' },
+          { title: 'Role', text: 'Product / UI designer' },
           { title: 'Team', text: 'Designer, Developer' },
           { title: 'Client', text: 'Bartosz Smyk' },
           { title: 'Date', text: '2019' },

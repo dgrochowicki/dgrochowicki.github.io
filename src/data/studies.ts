@@ -29,7 +29,7 @@ export type Block = { divider?: boolean; /** Doklejony do poprzedniego bloku: be
   | { type: 'items'; label: string; items: { title: string; text: string }[] }
   | { type: 'statement'; label: string; text: string }
   | { type: 'image'; image: string; caption?: string }
-  | { type: 'screens'; screens: string[]; tone?: 'tint' | 'soft'; align?: 'center' | 'start'; ratio?: 'wide'; desktop?: boolean }
+  | { type: 'screens'; screens: string[]; tone?: 'tint' | 'soft'; align?: 'center' | 'start'; ratio?: 'wide'; desktop?: boolean; bleed?: boolean }
   | { type: 'decisions'; label: string; text?: string; items: Decision[] }
   | { type: 'gallery'; images: string[]; caption?: string }
   | { type: 'effect'; label: string; text: string; stats: { value: string; label: string; /** Liczba pełnych gwiazdek (z 5) pod wartością */ stars?: number }[] }
@@ -238,7 +238,7 @@ export const studies: Study[] = [
             lead: 'Nowy produkt. Bez niczego na start.',
             text: ['Omnicorp budował od podstaw narzędzie do masowej wysyłki maili. Nie było poprzedniej wersji ani gotowego interfejsu. Zaczęliśmy od wireframe’ów, potem powstały panel i landing page, a na końcu design system, który spiął całość.'],
           },
-          { type: 'screens', screens: [`${co}/wireframe`], desktop: true, ratio: 'wide' },
+          { type: 'screens', screens: [1, 2, 3].map((n) => `${co}/wireframe-${n}`), bleed: true },
           {
             type: 'text',
             label: 'Problem',
@@ -308,7 +308,7 @@ export const studies: Study[] = [
             lead: 'A new product. Nothing to start from.',
             text: ['Omnicorp was building a bulk email tool from the ground up. There was no previous version and no existing interface. We started with wireframes, then came the app and the landing page, and finally a design system that tied it all together.'],
           },
-          { type: 'screens', screens: [`${co}/wireframe`], desktop: true, ratio: 'wide' },
+          { type: 'screens', screens: [1, 2, 3].map((n) => `${co}/wireframe-${n}`), bleed: true },
           {
             type: 'text',
             label: 'Problem',

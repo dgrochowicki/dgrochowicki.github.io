@@ -66,7 +66,7 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
         {b.type === 'image' && (
           <div class="pic">{hasImg(b.image) ? <Figure src={b.image} caption={b.caption} frame={false} /> : <div class="ph">{b.image}</div>}</div>
         )}
-        {b.type === 'screens' && <Screens screens={b.screens} tone={b.tone} align={b.align} ratio={b.ratio} desktop={b.desktop} />}
+        {b.type === 'screens' && <Screens screens={b.screens} tone={b.tone} align={b.align} ratio={b.ratio} desktop={b.desktop} bleed={b.bleed} />}
         {b.type === 'decisions' && (
           <Fragment>
             <div class="row decisions-head">

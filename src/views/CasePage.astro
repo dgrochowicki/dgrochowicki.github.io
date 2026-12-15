@@ -6,6 +6,7 @@ import AudiencesDiagram from '../components/AudiencesDiagram.astro';
 import { cases, type CaseStudy } from '../data/cases';
 import { essay } from '../data/essay';
 import { img } from '../lib/images';
+import { nextCase } from '../lib/caseOrder';
 import { href, ui, type Lang } from '../lib/i18n';
 
 interface Props { lang: Lang; item: CaseStudy }
@@ -20,8 +21,7 @@ const keyIdx = c.sections.findIndex((s) => s.steps);
 /** Proces: poziome obrazy na całą szerokość, pary pionowych obok siebie */
 const portrait = c.processImages.map((k) => img(k).height > img(k).width);
 const half = (i: number) => portrait[i] && portrait.filter(Boolean).length > 1;
-const idx = cases.findIndex((x) => x.slug === item.slug);
-const next = cases[(idx + 1) % cases.length];
+const next = nextCase(item.slug, lang);
 const lessonIdx = essay.content[lang].lessons.findIndex((l) => l.cases?.includes(item.slug));
 const relLesson = lessonIdx >= 0 ? essay.content[lang].lessons[lessonIdx] : undefined;
 const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(max-width: 1248px) 100vw, 1200px');
@@ -157,7 +157,7 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
     <nav class="wrap next">
       <a href={href(`portfolio/${next.slug}`, lang)}>
         <strong>{t.next} case study <span class="arrow">→</span></strong>
-        <span class="muted">{next.content[lang].title}</span>
+        <span class="muted">{next.title}</span>
       </a>
     </nav>
   </article>

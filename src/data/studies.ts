@@ -50,8 +50,8 @@ export type StudyContent = {
 export type Study = {
   slug: string;
   cover: string;
-  /** Następny projekt na dole strony */
-  next: { href: string; title: string };
+  /** Krótka nazwa (np. w „Następny case study”) */
+  name: string;
   content: L10n<StudyContent>;
 };
 
@@ -62,7 +62,7 @@ export const studies: Study[] = [
   {
     slug: 'child-reward',
     cover: `${cr}/cover`,
-    next: { href: 'portfolio/coresender', title: 'Coresender' },
+    name: 'Child Reward',
     content: {
       pl: {
         label: 'Mobile app · iOS i Android',
@@ -219,16 +219,16 @@ export const studies: Study[] = [
   {
     slug: 'coresender',
     cover: `${co}/cover`,
-    next: { href: 'portfolio/child-reward', title: 'Child Reward' },
+    name: 'Coresender',
     content: {
       pl: {
-        label: 'Case study · SaaS B2B · Web',
+        label: 'SaaS B2B · Web',
         title: 'Coresender. Wysyłka maili, w której widać każdą wiadomość.',
         summary: 'Platforma do wysyłki i monitorowania maili transakcyjnych i marketingowych przez SMTP i API. Zaprojektowałem ją od zera: panel, landing page i design system.',
         meta: [
           { title: 'Rola', text: 'Product designer, UX/UI' },
+          { title: 'Zespół', text: 'Product designer, PM, FE, BE' },
           { title: 'Klient', text: 'Omnicorp' },
-          { title: 'Zespół', text: 'Projektant, PM, frontend, backend' },
           { title: 'Data', text: '2019–2021' },
         ],
         blocks: [
@@ -292,13 +292,13 @@ export const studies: Study[] = [
         ],
       },
       en: {
-        label: 'Case study · B2B SaaS · Web',
+        label: 'B2B SaaS · Web',
         title: 'Coresender. Email sending where you can see every message.',
         summary: 'A platform for sending and monitoring transactional and marketing emails via SMTP and API. I designed it from scratch: the app, the landing page and the design system.',
         meta: [
           { title: 'Role', text: 'Product designer, UX/UI' },
+          { title: 'Team', text: 'Product designer, PM, FE, BE' },
           { title: 'Client', text: 'Omnicorp' },
-          { title: 'Team', text: 'Designer, PM, frontend, backend' },
           { title: 'Date', text: '2019–2021' },
         ],
         blocks: [

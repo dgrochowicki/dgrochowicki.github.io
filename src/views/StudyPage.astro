@@ -10,12 +10,14 @@ import Screens from '../components/Screens.astro';
 import Gallery from '../components/Gallery.astro';
 import type { Study } from '../data/studies';
 import { hasImg } from '../lib/images';
+import { nextCase } from '../lib/caseOrder';
 import { href, ui, type Lang } from '../lib/i18n';
 
 interface Props { lang: Lang; item: Study }
 const { lang, item } = Astro.props;
 const t = ui[lang];
 const c = item.content[lang];
+const next = nextCase(item.slug, lang);
 /** **tak** → pogrubienie; reszta jako tekst */
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 /** Gwiazdka oceny (Phosphor Star, fill) */
@@ -137,8 +139,8 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
     ))}
 
     <nav class="wrap next">
-      <p class="eyebrow">{t.nextProject}</p>
-      <a class="t-h2" href={href(item.next.href, lang)}>{item.next.title}<svg class="arrow" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
+      <p class="eyebrow">{t.next} case study</p>
+      <a class="t-h2" href={href(`portfolio/${next.slug}`, lang)}>{next.name}<svg class="arrow" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
     </nav>
   </article>
 </Base>

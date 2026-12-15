@@ -91,14 +91,14 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
           </Fragment>
         )}
         {b.type === 'effect' && (
-          <div class="row">
-            <h2 class="label">{b.label}</h2>
-            <div class="content effect">
+          <div class="effect">
+            <div>
+              <h2 class="label">{b.label}</h2>
               <p class="statement">{b.text}</p>
-              <dl class="stats">
-                {b.stats.map((s) => <div><dt>{s.value}</dt><dd>{s.label}</dd></div>)}
-              </dl>
             </div>
+            <dl class="stats">
+              {b.stats.map((s) => <div><dt>{s.value}</dt><dd>{s.label}</dd></div>)}
+            </dl>
           </div>
         )}
         {b.type === 'lesson' && (
@@ -162,8 +162,10 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
   .decisions .content { margin: 0; }
 
 
-  /* Efekt: zdanie | liczby */
+  /* Efekt: po lewej etykieta i zdanie (12), po prawej liczby; dwie równe kolumny */
   .effect { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .effect .statement { margin-top: 12px; max-width: 590px; }
+  .effect .label { color: var(--fg-1); font-size: var(--text-l); line-height: var(--text-l-lh); font-weight: 600; letter-spacing: var(--tracking); } /* jak etykieta rzędu */
   .stats { margin: 0; display: grid; gap: 24px; }
   .stats dt { font-size: var(--h3); line-height: var(--h3-lh); font-weight: 600; color: var(--fg); }
   .stats dd { margin: 0; }

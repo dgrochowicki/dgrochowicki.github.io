@@ -73,7 +73,7 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
               {b.items.map((d) => (
                 <li class:list={{ half: d.half }}>
                   {d.screens && <Screens screens={d.screens} half={d.half} />}
-                  {d.gallery && <div><Gallery images={d.gallery.images} caption={d.gallery.caption} /></div>}
+                  {d.gallery && <div class="d-gallery"><Gallery images={d.gallery.images} caption={d.gallery.caption} /></div>}
                   {d.title && (
                     <div class="row">
                       <h3 class="label">{d.title}</h3>
@@ -155,7 +155,8 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
   /* Kluczowe decyzje: obraz, pod nim tytuł | opis; half = dwie obok siebie */
   .decisions-head { margin-bottom: 24px; }
   .decisions { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-block) 24px; }
-  .decisions li { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 24px; }
+  .decisions li { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 12px; }
+  .d-gallery { margin-top: 12px; } /* kadr → galeria 24 (12 + 12) */
   .decisions li.half { grid-column: auto; }
   .decisions h3.label { margin: 0; }
   .decisions .content { margin: 0; }

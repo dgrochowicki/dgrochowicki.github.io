@@ -128,7 +128,7 @@ export const studies: Study[] = [
             ],
           },
           { type: 'reviews', joined: true, label: 'Opinie', items: [
-            // Prawdziwe opinie z Google Play (wybrane przez Dominika), cytowane dosłownie
+            // Prawdziwe opinie z Google Play (wybrane przez Dominika), cytowane dosłownie; autor: imię + inicjał nazwiska (bez pełnych nazwisk)
             { author: 'Kamil M.', stars: 5, col: 1, text: 'Bardzo ciekawy pomysł dla rodziców i dzieci. Apka ma bardzo fajny interfejs.' },
             { author: 'Anna C.', stars: 4, col: 1, text: 'I wonder if there are widgets with premium account. All other perks exept ads free are useless for me as I need only basics for my ADHD child, but widget with quick accepting done tasks would be perfect.' },
             { author: 'Sebastian P.', stars: 4, col: 2, text: "I miss a couple of functions: setting repeating tasks for weekdays only, closing app by hitting back button. Other than that after a day of testing it seems ok. So far the child likes it, too. We'll see how long her motivation to collect points will last. Probably it depends on the reward system that I will set up, so there's my part to all of this, too." },

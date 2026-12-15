@@ -132,12 +132,12 @@ const [lyro, ...rest] = featured;
   .head .eyebrow { margin-bottom: 16px; }
   .head-row { display: flex; justify-content: space-between; align-items: start; gap: 8px 24px; flex-wrap: wrap; color: var(--fg-2); }
   .head-row p { margin: 0; max-width: 800px; }
-  .more { font-weight: 600; letter-spacing: var(--tracking-h); text-decoration: none; color: var(--fg); white-space: nowrap; }
+  .more { font-weight: 600; letter-spacing: var(--tracking); text-decoration: none; color: var(--fg); white-space: nowrap; }
   .more:hover { color: var(--fg-2); }
   .more.after { display: inline-block; margin-top: 40px; }
 
   /* Etykieta mono w treści (nie wersaliki) */
-  .eyebrow-l { font-family: var(--mono); font-size: var(--text-m); line-height: var(--text-m-lh); color: var(--fg-2); }
+  .eyebrow-l { font-family: var(--mono); font-size: var(--text-m); line-height: var(--text-m-lh); color: var(--fg-2); letter-spacing: 0; }
   .tidio-label { margin: 64px 0 16px; }
   .tidio { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
   .case { display: flex; flex-direction: column; text-decoration: none; color: var(--fg); }
@@ -157,7 +157,7 @@ const [lyro, ...rest] = featured;
 
   /* Zasady: 3 × 2 */
   .principles { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 32px; padding-top: 24px; }
-  .principles h3 { margin: 4px 0 12px; font-size: var(--text-l); line-height: var(--text-l-lh); letter-spacing: 0; }
+  .principles h3 { margin: 4px 0 12px; font-size: var(--text-l); line-height: var(--text-l-lh); letter-spacing: var(--tracking); }
   .principles p { margin: 0; font-size: var(--text-m); line-height: var(--text-m-lh); color: var(--fg-2); }
   @media (max-width: 960px) { .principles { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 600px) { .principles { grid-template-columns: 1fr; gap: 32px; } }

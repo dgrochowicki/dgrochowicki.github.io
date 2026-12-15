@@ -24,14 +24,14 @@
   /* Typografia: 7 rozmiarów. h = nagłówki (600, -2%), text = treść (400) */
   --font: 'Geist Sans', system-ui, sans-serif;
   --mono: 'Geist Mono', ui-monospace, monospace;
-  --h1: 48px;  --h1-lh: 56px;
+  --h1: 52px;  --h1-lh: 64px;
   --h2: 40px;  --h2-lh: 48px;
   --h3: 32px;  --h3-lh: 40px;
   --h4: 24px;  --h4-lh: 32px;
   --text-l: 16px; --text-l-lh: 24px;  /* lead, akapity, tytuły zasad */
   --text-m: 14px; --text-m-lh: 20px;  /* krótkie opisy, menu, przyciski, etykiety mono */
   --text-s: 12px; --text-s-lh: 16px;  /* mały przycisk, podpisy diagramów */
-  --tracking-h: -0.02em;
+  --tracking: -0.02em; /* -2% dla całego tekstu bezszeryfowego; mono: 0 */
 
   /* Odstępy */
   --space-section: 80px;  /* góra i dół sekcji */
@@ -83,23 +83,24 @@ body {
   background: var(--bg);
   color: var(--fg);
   font: 400 var(--text-l)/var(--text-l-lh) var(--font);
+  letter-spacing: var(--tracking);
   -webkit-font-smoothing: antialiased;
 }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
-h1, h2, h3, h4 { font-weight: 600; margin: 0; letter-spacing: var(--tracking-h); }
+h1, h2, h3, h4 { font-weight: 600; margin: 0; letter-spacing: var(--tracking); }
 h1 { font-size: var(--h1); line-height: var(--h1-lh); }
 h2 { font-size: var(--h2); line-height: var(--h2-lh); }
 h3 { font-size: var(--h4); line-height: var(--h4-lh); }
-h4 { font-size: var(--text-l); line-height: var(--text-l-lh); letter-spacing: 0; }
+h4 { font-size: var(--text-l); line-height: var(--text-l-lh); letter-spacing: var(--tracking); }
 /* Klasy rozmiarów, gdy znacznik ma inny poziom niż wygląd */
-.t-h1 { font-size: var(--h1); line-height: var(--h1-lh); letter-spacing: var(--tracking-h); }
-.t-h2 { font-size: var(--h2); line-height: var(--h2-lh); letter-spacing: var(--tracking-h); }
-.t-h3 { font-size: var(--h3); line-height: var(--h3-lh); letter-spacing: var(--tracking-h); }
-.t-h4 { font-size: var(--h4); line-height: var(--h4-lh); letter-spacing: var(--tracking-h); }
-.t-l { font-size: var(--text-l); line-height: var(--text-l-lh); letter-spacing: 0; }
-.t-m { font-size: var(--text-m); line-height: var(--text-m-lh); letter-spacing: 0; }
-.t-s { font-size: var(--text-s); line-height: var(--text-s-lh); letter-spacing: 0; }
+.t-h1 { font-size: var(--h1); line-height: var(--h1-lh); letter-spacing: var(--tracking); }
+.t-h2 { font-size: var(--h2); line-height: var(--h2-lh); letter-spacing: var(--tracking); }
+.t-h3 { font-size: var(--h3); line-height: var(--h3-lh); letter-spacing: var(--tracking); }
+.t-h4 { font-size: var(--h4); line-height: var(--h4-lh); letter-spacing: var(--tracking); }
+.t-l { font-size: var(--text-l); line-height: var(--text-l-lh); letter-spacing: var(--tracking); }
+.t-m { font-size: var(--text-m); line-height: var(--text-m-lh); letter-spacing: var(--tracking); }
+.t-s { font-size: var(--text-s); line-height: var(--text-s-lh); letter-spacing: var(--tracking); }
 p { margin: 0 0 16px; }
 p:last-child { margin-bottom: 0; }
 ul, ol { margin: 0; padding: 0; }
@@ -131,7 +132,7 @@ ul, ol { margin: 0; padding: 0; }
 .row > .label { color: var(--fg); font-size: var(--text-l); line-height: var(--text-l-lh); font-weight: 600; }
 @media (max-width: 760px) { .row { grid-template-columns: 1fr; gap: 12px; } }
 
-.btn { letter-spacing: var(--tracking-h);
+.btn { letter-spacing: var(--tracking);
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   height: var(--control-h); padding: 0 24px; border-radius: 999px; border: 1px solid var(--line-control);
   font-weight: 600; font-size: var(--text-m); line-height: var(--text-m-lh); text-decoration: none; color: var(--fg); transition: .15s;
@@ -147,7 +148,7 @@ ul, ol { margin: 0; padding: 0; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
 .hl { background: var(--accent); color: var(--accent-fg); padding: 0 4px; border-radius: 4px; }
 
-.text-link { color: var(--link); text-decoration: none; font-weight: 600; letter-spacing: var(--tracking-h); }
+.text-link { color: var(--link); text-decoration: none; font-weight: 600; letter-spacing: var(--tracking); }
 .text-link:hover { opacity: 0.7; }
 
 :focus-visible { outline: 2px solid var(--link); outline-offset: 4px; border-radius: 4px; }

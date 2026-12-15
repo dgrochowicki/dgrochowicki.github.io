@@ -24,9 +24,9 @@ const c = item.content[lang];
   .ui .frame { background: linear-gradient(180deg, var(--link), color-mix(in srgb, var(--link) 5%, transparent)); padding: 40px 40px 0; }
   .ui .frame :global(img) { height: auto; border-radius: var(--radius-s) var(--radius-s) 0 0; box-shadow: 0 8px 32px rgb(4 4 4 / 0.18); transform-origin: top center; }
   .feature:hover .frame :global(img) { transform: scale(1.02); }
-  .meta { margin-top: 24px; font-family: var(--mono); font-size: var(--text-m); line-height: var(--text-m-lh); color: var(--fg-2); }
-  .title { margin-top: 24px; max-width: 600px; font-size: var(--h3); line-height: var(--h3-lh); font-weight: 600; letter-spacing: var(--tracking-h); }
-  .tags { margin-top: 12px; font-family: var(--mono); font-size: var(--text-m); line-height: var(--text-m-lh); color: var(--fg-2); }
+  .meta { margin-top: 24px; font-family: var(--mono); font-size: var(--text-m); line-height: var(--text-m-lh); color: var(--fg-2); letter-spacing: 0; }
+  .title { margin-top: 24px; max-width: 600px; font-size: var(--h3); line-height: var(--h3-lh); font-weight: 600; letter-spacing: var(--tracking); }
+  .tags { margin-top: 12px; font-family: var(--mono); font-size: var(--text-m); line-height: var(--text-m-lh); color: var(--fg-2); letter-spacing: 0; }
   @media (max-width: 960px) { .frame { aspect-ratio: 16 / 10; } .ui .frame { padding: 24px 24px 0; } }
   @media (prefers-reduced-motion: reduce) { .frame :global(img) { transition: none; } }
 </style>

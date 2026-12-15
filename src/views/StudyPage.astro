@@ -101,6 +101,20 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
             </dl>
           </div>
         )}
+        {b.type === 'reviews' && b.items.length > 0 && (
+          <div class="row">
+            <h2 class="label">{b.label}</h2>
+            <ul class="content reviews">
+              {b.items.map((r) => (
+                <li>
+                  <span class="stars" aria-label={`${r.stars}/5`}>{'★'.repeat(r.stars)}</span>
+                  <p>{r.text}</p>
+                  <span class="by">{r.author} · {r.source} · {r.date}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         {b.type === 'lesson' && (
           <div class="row">
             <h2 class="label">{t.lesson}</h2>
@@ -171,6 +185,14 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
   .stats { margin: 0; display: grid; gap: 24px; }
   .stats dt { font-size: var(--h3); line-height: var(--h3-lh); font-weight: 600; color: var(--fg); }
   .stats dd { margin: 0; }
+
+  /* Opinie: karty po 2 w wierszu */
+  .reviews { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .reviews li { display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: var(--radius); background: var(--bg-soft); }
+  .reviews p { margin: 0; }
+  .stars { color: var(--fg); letter-spacing: 0; }
+  .by { margin-top: auto; font: 400 var(--text-m)/var(--text-m-lh) var(--mono); letter-spacing: 0; color: var(--fg-2); }
+  @media (max-width: 760px) { .reviews { grid-template-columns: 1fr; } }
 
   /* Następny projekt */
   .next { position: relative; padding-top: var(--space-section); padding-bottom: var(--space-section); }

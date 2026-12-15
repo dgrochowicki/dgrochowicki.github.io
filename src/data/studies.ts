@@ -15,6 +15,7 @@ import type { L10n } from '../lib/i18n';
  *  gallery    kilka obrazów w rzędzie + podpis
  *  effect     etykieta | duże zdanie | liczby
  *  lesson     wniosek (jak w case'ach Tidio)
+ *  reviews    etykieta | karty z opiniami (pusta lista = sekcja ukryta)
  *  divider: linia nad blokiem
  */
 /** Decyzja: kadr z ekranami, opcjonalnie galeria pod nim (24 px), opcjonalnie tytuł | opis; half = dwie obok siebie */
@@ -30,6 +31,8 @@ export type Block = { divider?: boolean } & (
   | { type: 'gallery'; images: string[]; caption?: string }
   | { type: 'effect'; label: string; text: string; stats: { value: string; label: string }[] }
   | { type: 'lesson'; text: string }
+  /** Opinie użytkowników (prawdziwe, ze sklepu): gwiazdki, cytat, autor, źródło i data */
+  | { type: 'reviews'; label: string; items: { stars: number; text: string; author: string; source: string; date: string }[] }
 );
 
 export type StudyContent = {
@@ -121,6 +124,8 @@ export const studies: Study[] = [
               { value: '7 lat na rynku', label: 'rozwijana do dziś (wersja 6.x)' },
             ],
           },
+          // Opinie z Google Play: wkleić prawdziwe (dopóki lista jest pusta, sekcja się nie pokazuje)
+          { type: 'reviews', divider: true, label: 'Opinie', items: [] },
         ],
       },
       en: {
@@ -187,6 +192,7 @@ export const studies: Study[] = [
               { value: '7 years on the market', label: 'still developed (version 6.x)' },
             ],
           },
+          { type: 'reviews', divider: true, label: 'Reviews', items: [] },
         ],
       },
     },

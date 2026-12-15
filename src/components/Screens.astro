@@ -3,23 +3,24 @@
  * Kadr z ekranami aplikacji (jak w Figmie): tło, ekrany 290 px na 1200 (lub na pół szerokości),
  * odstęp 40 od góry, ucięte od dołu. tone: tint = kolor projektu (--tint) z gradientem, soft = szare tło.
  * align start: ekrany od lewej, ucięte z prawej (np. prototyp klienta).
+ * desktop: jeden zrzut panelu 1120 na 1200 (40 od góry i boków), ucięty od dołu; w połowie 896 na 588, ucięty z prawej.
  * Każdy ekran otwiera się w lightboxie.
  */
 import { Image, getImage } from 'astro:assets';
 import { img } from '../lib/images';
 
-interface Props { screens: string[]; half?: boolean; tone?: 'tint' | 'soft'; align?: 'center' | 'start'; ratio?: string }
-const { screens, half = false, tone = 'tint', align = 'center', ratio } = Astro.props;
+interface Props { screens: string[]; half?: boolean; tone?: 'tint' | 'soft'; align?: 'center' | 'start'; ratio?: string; desktop?: boolean }
+const { screens, half = false, tone = 'tint', align = 'center', ratio, desktop = false } = Astro.props;
 const items = await Promise.all(screens.map(async (k) => {
   const meta = img(k);
   const full = await getImage({ src: meta, width: Math.min(meta.width, 1600), format: 'webp' });
   return { meta, full: full.src };
 }));
 ---
-<div class:list={['screens', tone, align, { half }]} data-ratio={ratio}>
+<div class:list={['screens', tone, align, { half, desktop }]} data-ratio={ratio}>
   {items.map(({ meta, full }) => (
     <a class="screen" href={full} data-lightbox data-caption="">
-      <Image src={meta} alt="" widths={[300, 600, 900]} sizes={half ? '(max-width: 960px) 50vw, 290px' : '(max-width: 960px) 25vw, 290px'} loading="lazy" />
+      <Image src={meta} alt="" widths={desktop ? [600, 1120, 1800, 2240] : [300, 600, 900]} sizes={desktop ? (half ? '(max-width: 960px) 150vw, 900px' : '(max-width: 1248px) 100vw, 1120px') : half ? '(max-width: 960px) 50vw, 290px' : '(max-width: 960px) 25vw, 290px'} loading="lazy" />
     </a>
   ))}
 </div>
@@ -35,4 +36,11 @@ const items = await Promise.all(screens.map(async (k) => {
   .half { aspect-ratio: 588 / 600; padding-top: 6.8%; }
   .half .screen { width: 49.3%; }
   .screen :global(img) { display: block; width: 100%; height: auto; border-radius: 5.5% / 2.55%; } /* = 16 px przy ekranie 290 px, skaluje się na mobile */
+  /* Desktop: zrzut panelu, zaokrąglone tylko górne rogi */
+  .desktop { justify-content: flex-start; padding: 3.33% 3.33% 0; }
+  .desktop .screen { width: 100%; }
+  .desktop .screen :global(img) { border-radius: var(--radius-s) var(--radius-s) 0 0; }
+  .desktop.half { padding: 6.8% 0 0 6.8%; }
+  .desktop.half .screen { width: 152.4%; }
+  .desktop.half .screen :global(img) { border-radius: var(--radius-s) 0 0 0; }
 </style>

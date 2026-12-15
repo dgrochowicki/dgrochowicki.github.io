@@ -64,7 +64,7 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
         {b.type === 'image' && (
           <div class="pic">{hasImg(b.image) ? <Figure src={b.image} caption={b.caption} frame={false} /> : <div class="ph">{b.image}</div>}</div>
         )}
-        {b.type === 'screens' && <Screens screens={b.screens} tone={b.tone} align={b.align} ratio={b.ratio} />}
+        {b.type === 'screens' && <Screens screens={b.screens} tone={b.tone} align={b.align} ratio={b.ratio} desktop={b.desktop} />}
         {b.type === 'decisions' && (
           <Fragment>
             <div class="row decisions-head">
@@ -74,7 +74,7 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
             <ol class="decisions">
               {b.items.map((d) => (
                 <li class:list={{ half: d.half }}>
-                  {d.screens && <Screens screens={d.screens} half={d.half} />}
+                  {d.screens && <Screens screens={d.screens} half={d.half} desktop={d.desktop} />}
                   {d.gallery && <div class="d-gallery"><Gallery images={d.gallery.images} caption={d.gallery.caption} /></div>}
                   {d.title && (
                     <div class="row">
@@ -146,6 +146,7 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
 <style>
   /* Kolor projektu (tło kadrów z ekranami), po slugu */
   [data-study='child-reward'] { --tint: #fce6b9; }
+  [data-study='coresender'] { --tint: #dee2e5; }
 
   /* Hero: powrót, eyebrow, tytuł, lead */
   .hero { padding-top: var(--space-block); }

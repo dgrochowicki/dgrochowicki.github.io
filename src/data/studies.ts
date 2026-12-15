@@ -22,14 +22,14 @@ import type { L10n } from '../lib/i18n';
 export type Review = { author: string; stars: number; text: string; col: number };
 
 /** Decyzja: kadr z ekranami, opcjonalnie galeria pod nim (24 px), opcjonalnie tytuł | opis; half = dwie obok siebie */
-export type Decision = { title?: string; text?: string; screens?: string[]; gallery?: { images: string[]; caption?: string }; half?: boolean };
+export type Decision = { title?: string; text?: string; screens?: string[]; /** Zrzuty panelu (desktop) zamiast ekranów telefonu */ desktop?: boolean; gallery?: { images: string[]; caption?: string }; half?: boolean };
 
 export type Block = { divider?: boolean; /** Doklejony do poprzedniego bloku: bez linii, odstęp 64 zamiast 80 + 80 */ joined?: boolean } & (
   | { type: 'text'; label: string; lead?: string; text: string[] }
   | { type: 'items'; label: string; items: { title: string; text: string }[] }
   | { type: 'statement'; label: string; text: string }
   | { type: 'image'; image: string; caption?: string }
-  | { type: 'screens'; screens: string[]; tone?: 'tint' | 'soft'; align?: 'center' | 'start'; ratio?: 'wide' }
+  | { type: 'screens'; screens: string[]; tone?: 'tint' | 'soft'; align?: 'center' | 'start'; ratio?: 'wide'; desktop?: boolean }
   | { type: 'decisions'; label: string; text?: string; items: Decision[] }
   | { type: 'gallery'; images: string[]; caption?: string }
   | { type: 'effect'; label: string; text: string; stats: { value: string; label: string; /** Liczba pełnych gwiazdek (z 5) pod wartością */ stars?: number }[] }
@@ -56,6 +56,7 @@ export type Study = {
 };
 
 const cr = 'studies/child-reward';
+const co = 'studies/coresender';
 
 export const studies: Study[] = [
   {
@@ -211,6 +212,153 @@ export const studies: Study[] = [
             { author: 'A Google user', stars: 5, col: 4, text: 'Great app!' },
             { author: 'A Google user', stars: 5, col: 4, text: 'Polecam aplikacje dla wszystkich rodzicow.' },
           ] },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'coresender',
+    cover: `${co}/cover`,
+    next: { href: 'portfolio/child-reward', title: 'Child Reward' },
+    content: {
+      pl: {
+        label: 'Case study · SaaS B2B · Web',
+        title: 'Coresender. Wysyłka maili, w której widać każdą wiadomość.',
+        summary: 'Platforma do wysyłki i monitorowania maili transakcyjnych i marketingowych przez SMTP i API. Zaprojektowałem ją od zera: panel, landing page i design system.',
+        meta: [
+          { title: 'Rola', text: 'Product designer, UX/UI' },
+          { title: 'Klient', text: 'Omnicorp' },
+          { title: 'Zespół', text: 'Projektant, PM, frontend, backend' },
+          { title: 'Data', text: '2019–2021' },
+        ],
+        blocks: [
+          {
+            type: 'text',
+            label: 'Kontekst i background',
+            lead: 'Nowy produkt. Bez niczego na start.',
+            text: ['Omnicorp budował od podstaw narzędzie do masowej wysyłki maili. Nie było poprzedniej wersji ani gotowego interfejsu. Zaczęliśmy od wireframe’ów, potem powstały panel i landing page, a na końcu design system, który spiął całość.'],
+          },
+          { type: 'screens', screens: [`${co}/wireframe`], desktop: true, ratio: 'wide' },
+          {
+            type: 'text',
+            label: 'Problem',
+            lead: 'Wysłać to połowa pracy. Druga to wiedzieć, co stało się z mailem.',
+            text: ['Firma, która wysyła tysiące maili, musi wiedzieć, **czy dotarły, dlaczego się odbiły i kto je otworzył**. Zanim wyśle pierwszy, musi też poprawnie skonfigurować domeny, klucze i serwery SMTP. Narzędzie miało sprawić, że ani jedno, ani drugie **nie wymaga zgadywania**.'],
+          },
+          {
+            type: 'items',
+            joined: true,
+            label: 'Wyzwania',
+            items: [
+              { title: 'Dwóch użytkowników', text: 'Developer integruje SMTP i API, marketer importuje listy i wysyła kampanie. Jeden panel dla obu.' },
+              { title: 'Techniczna konfiguracja', text: 'Domeny, DNS, klucze, webhooki. Jeden błąd i maile nie dochodzą, a użytkownik nie wie dlaczego.' },
+              { title: 'Skala danych', text: 'Miliony wiadomości i zdarzeń. Trzeba w kilka sekund znaleźć jedną i zrozumieć, co się z nią stało.' },
+            ],
+          },
+          { type: 'statement', divider: true, label: 'Cel', text: 'Narzędzie wygodne i sprawne. Konfiguracja bez zgadywania, status każdej wiadomości na wyciągnięcie ręki.' },
+          {
+            type: 'decisions',
+            divider: true,
+            label: 'Kluczowe decyzje',
+            text: 'Sześć decyzji. Każda odpowiada na jedno wyzwanie.',
+            items: [
+              { title: 'Konfiguracja jako lista kroków.', text: 'Każda organizacja przechodzi ręczną weryfikację. Zamiast blokady: pasek „Setup completed”, lista czterech kroków i przycisk „Do it” przy każdym brakującym. Użytkownik zawsze wie, co zostało.', screens: [`${co}/setup`], desktop: true },
+              { title: 'Każda wiadomość ma historię.', text: 'Status na liście, a w szczegółach oś zdarzeń: przyjęta, dostarczona, otwarta, kliknięta.', screens: [`${co}/message-history`], desktop: true },
+              { title: 'Import bez zgadywania.', text: 'Dopasowanie kolumn z podglądem danych i stanem każdej kolumny: dopasowana, pominięta, niedopasowana.', screens: [`${co}/import`], desktop: true },
+              { title: 'Pusty stan, który uczy.', text: 'Brak kluczy API to nie pusta tabela, tylko wyjaśnienie, do czego służą, i jeden przycisk.', screens: [`${co}/empty-api-keys`], desktop: true, half: true },
+              { title: 'Liczby, które mówią, co zrobić.', text: 'Pięć wskaźników dostarczalności z kolorem statusu, a pod spodem rozbicie na konta wysyłkowe.', screens: [`${co}/statistics`], desktop: true, half: true },
+            ],
+          },
+          {
+            type: 'text',
+            divider: true,
+            label: 'Design system jako baza.',
+            text: ['Po panelu i landingu zebrałem wszystko w jeden system: skale kolorów, typografię, przyciski, pola i kontrolki. Nowe ekrany powstawały z gotowych elementów, a produkt wyglądał spójnie od strony logowania po landing.'],
+          },
+          { type: 'image', image: `${co}/design-system` },
+          {
+            type: 'effect',
+            divider: true,
+            label: 'Efekt',
+            text: 'Od zera do kompletnego produktu. Panel, landing page, design system.',
+            stats: [
+              { value: '60+', label: 'ekranów panelu, ze stanami pustymi i błędami' },
+              { value: '3', label: 'części produktu: panel, landing page, design system' },
+              { value: '84', label: 'komponenty i warianty' },
+              { value: '2', label: 'typy wysyłki: transakcyjna (SMTP, API) i marketingowa' },
+            ],
+          },
+          { type: 'image', image: `${co}/landing` },
+        ],
+      },
+      en: {
+        label: 'Case study · B2B SaaS · Web',
+        title: 'Coresender. Email sending where you can see every message.',
+        summary: 'A platform for sending and monitoring transactional and marketing emails via SMTP and API. I designed it from scratch: the app, the landing page and the design system.',
+        meta: [
+          { title: 'Role', text: 'Product designer, UX/UI' },
+          { title: 'Client', text: 'Omnicorp' },
+          { title: 'Team', text: 'Designer, PM, frontend, backend' },
+          { title: 'Date', text: '2019–2021' },
+        ],
+        blocks: [
+          {
+            type: 'text',
+            label: 'Context and background',
+            lead: 'A new product. Nothing to start from.',
+            text: ['Omnicorp was building a bulk email tool from the ground up. There was no previous version and no existing interface. We started with wireframes, then came the app and the landing page, and finally a design system that tied it all together.'],
+          },
+          { type: 'screens', screens: [`${co}/wireframe`], desktop: true, ratio: 'wide' },
+          {
+            type: 'text',
+            label: 'Problem',
+            lead: 'Sending is half the job. The other half is knowing what happened to the email.',
+            text: ['A company sending thousands of emails needs to know **whether they arrived, why they bounced and who opened them**. Before sending the first one, it also has to set up domains, keys and SMTP servers correctly. The tool had to make sure **neither requires guesswork**.'],
+          },
+          {
+            type: 'items',
+            joined: true,
+            label: 'Challenges',
+            items: [
+              { title: 'Two users', text: 'A developer integrates SMTP and the API, a marketer imports lists and sends campaigns. One app for both.' },
+              { title: 'Technical setup', text: 'Domains, DNS, keys, webhooks. One mistake and emails don’t arrive, and the user doesn’t know why.' },
+              { title: 'Scale of data', text: 'Millions of messages and events. You need to find one in seconds and understand what happened to it.' },
+            ],
+          },
+          { type: 'statement', divider: true, label: 'Goal', text: 'A tool that is comfortable and efficient. Setup without guesswork, the status of every message within reach.' },
+          {
+            type: 'decisions',
+            divider: true,
+            label: 'Key decisions',
+            text: 'Six decisions. Each answers one challenge.',
+            items: [
+              { title: 'Setup as a list of steps.', text: 'Every organisation goes through manual verification. Instead of a block: a “Setup completed” bar, a list of four steps and a “Do it” button next to each missing one. The user always knows what’s left.', screens: [`${co}/setup`], desktop: true },
+              { title: 'Every message has a history.', text: 'Status in the list, and in the details a timeline of events: accepted, delivered, opened, clicked.', screens: [`${co}/message-history`], desktop: true },
+              { title: 'Import without guesswork.', text: 'Column matching with a data preview and the state of each column: matched, skipped, unmatched.', screens: [`${co}/import`], desktop: true },
+              { title: 'An empty state that teaches.', text: 'No API keys isn’t an empty table, but an explanation of what they’re for, and one button.', screens: [`${co}/empty-api-keys`], desktop: true, half: true },
+              { title: 'Numbers that tell you what to do.', text: 'Five deliverability metrics with a status colour, broken down by sending account below.', screens: [`${co}/statistics`], desktop: true, half: true },
+            ],
+          },
+          {
+            type: 'text',
+            divider: true,
+            label: 'Design system as the foundation.',
+            text: ['After the app and the landing page, I brought everything into one system: colour scales, typography, buttons, fields and controls. New screens were built from ready-made elements, and the product looked consistent from the login page to the landing page.'],
+          },
+          { type: 'image', image: `${co}/design-system` },
+          {
+            type: 'effect',
+            divider: true,
+            label: 'Outcome',
+            text: 'From zero to a complete product. App, landing page, design system.',
+            stats: [
+              { value: '60+', label: 'app screens, including empty and error states' },
+              { value: '3', label: 'parts of the product: app, landing page, design system' },
+              { value: '84', label: 'components and variants' },
+              { value: '2', label: 'sending types: transactional (SMTP, API) and marketing' },
+            ],
+          },
+          { type: 'image', image: `${co}/landing` },
         ],
       },
     },

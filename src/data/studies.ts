@@ -16,12 +16,12 @@ import type { L10n } from '../lib/i18n';
  *  effect     etykieta | duże zdanie | liczby
  *  lesson     wniosek (jak w case'ach Tidio)
  *  reviews    etykieta | karty z opiniami (pusta lista = sekcja ukryta)
- *  divider: linia nad blokiem
+ *  divider: linia nad blokiem; joined: doklejony do poprzedniego (np. Problem + Wyzwania)
  */
 /** Decyzja: kadr z ekranami, opcjonalnie galeria pod nim (24 px), opcjonalnie tytuł | opis; half = dwie obok siebie */
 export type Decision = { title?: string; text?: string; screens?: string[]; gallery?: { images: string[]; caption?: string }; half?: boolean };
 
-export type Block = { divider?: boolean } & (
+export type Block = { divider?: boolean; /** Doklejony do poprzedniego bloku: bez linii, odstęp 64 zamiast 80 + 80 */ joined?: boolean } & (
   | { type: 'text'; label: string; lead?: string; text: string[] }
   | { type: 'items'; label: string; items: { title: string; text: string }[] }
   | { type: 'statement'; label: string; text: string }
@@ -89,7 +89,7 @@ export const studies: Study[] = [
           },
           {
             type: 'items',
-            divider: true,
+            joined: true,
             label: 'Wyzwania',
             items: [
               { title: 'Dwóch użytkowników', text: 'Rodzic chce kontroli i szybkości, dziecko zabawy i nagrody. Jeden produkt, często jeden telefon.' },
@@ -162,7 +162,7 @@ export const studies: Study[] = [
           },
           {
             type: 'items',
-            divider: true,
+            joined: true,
             label: 'Challenges',
             items: [
               { title: 'Two users', text: 'The parent wants control and speed, the child wants fun and rewards. One product, often one phone.' },

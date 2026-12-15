@@ -37,7 +37,7 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
     </div>
 
     {c.blocks.map((b) => (
-      <section class:list={['wrap', 'block', `b-${b.type}`, { 'has-divider': b.divider }]}>
+      <section class:list={['wrap', 'block', `b-${b.type}`, { 'has-divider': b.divider, joined: b.joined }]}>
         {b.type === 'text' && (
           <div class="row">
             <h2 class="label">{b.label}</h2>
@@ -156,6 +156,9 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
   .b-image, .b-screens { padding-top: 0; padding-bottom: 0; }
   .b-gallery { padding-top: var(--space-section); padding-bottom: var(--space-section); }
   .block .row { padding: 0; border-top: 0; }
+  /* Blok doklejony (np. Wyzwania pod Problemem): razem 64 zamiast 80 + 80 */
+  .block:has(+ .joined) { padding-bottom: 0; }
+  .joined { padding-top: var(--space-block); }
   .has-divider::before {
     content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
     width: calc(min(100%, var(--max) + 2 * var(--pad)) - 2 * var(--pad)); border-top: 1px solid var(--line);
@@ -169,7 +172,7 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
   .statement { margin: 0; font-size: var(--h3); line-height: var(--h3-lh); font-weight: 600; color: var(--fg); }
 
   /* Kluczowe decyzje: obraz, pod nim tytuł | opis; half = dwie obok siebie */
-  .decisions-head { margin-bottom: 40px; } /* jak nagłówek sekcji → treść na głównej */
+  .decisions-head { margin-bottom: var(--space-section); } /* 80: ważny wstęp przed kadrami */
   .decisions { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-block) 24px; }
   .decisions li { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 12px; }
   .d-gallery { margin-top: 12px; } /* kadr → galeria 24 (12 + 12) */

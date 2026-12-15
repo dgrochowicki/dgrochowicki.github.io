@@ -41,6 +41,7 @@
   --space-group: 48px;    /* między grupami w bloku */
   --space-step: 64px;     /* między kluczowymi decyzjami w case studies */
   --space-inset: 48px;    /* wewnętrzny margines kart, kadrów i okładek */
+  --space-nav: 120px;     /* góra i dół nawigacji „Następny case study” */
   --max: 1200px;
   --text: 680px;
   --pad: 48px;
@@ -63,6 +64,7 @@
     --space-group: 40px;
     --space-step: 48px;
     --space-inset: 24px;
+    --space-nav: 80px;
     --pad: 24px;
   }
 }

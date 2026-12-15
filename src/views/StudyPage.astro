@@ -225,7 +225,7 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
   @media (max-width: 600px) { .reviews { grid-template-columns: 1fr; } }
 
   /* Następny projekt */
-  .next { position: relative; padding-top: var(--space-section); padding-bottom: var(--space-section); }
+  .next { position: relative; padding-top: var(--space-nav); padding-bottom: var(--space-nav); }
   .next::before {
     content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
     width: calc(min(100%, var(--max) + 2 * var(--pad)) - 2 * var(--pad)); border-top: 1px solid var(--line);

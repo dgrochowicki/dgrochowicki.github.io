@@ -94,7 +94,7 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
           <div class="effect">
             <div>
               <h2 class="label">{b.label}</h2>
-              <p class="statement">{b.text}</p>
+              <p class="statement">{b.text.split('\n').map((line, n) => <>{n > 0 && <br />}{line}</>)}</p>
             </div>
             <dl class="stats">
               {b.stats.map((s) => <div><dt>{s.value}</dt><dd>{s.label}</dd></div>)}

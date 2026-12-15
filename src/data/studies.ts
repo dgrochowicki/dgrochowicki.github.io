@@ -113,7 +113,7 @@ export const studies: Study[] = [
             type: 'effect',
             divider: true,
             label: 'Efekt',
-            text: 'W sklepach od 2019. Rozwijana do dziś',
+            text: 'W sklepach od 2019.\nRozwijana do dziś',
             stats: [
               { value: '100K+ pobrań', label: 'w Google Play' },
               { value: '4,5', label: 'Google Play (ok. 1,2K ocen)' },
@@ -179,7 +179,7 @@ export const studies: Study[] = [
             type: 'effect',
             divider: true,
             label: 'Outcome',
-            text: 'In the stores since 2019. Still being developed',
+            text: 'In the stores since 2019.\nStill being developed',
             stats: [
               { value: '100K+ downloads', label: 'on Google Play' },
               { value: '4.5', label: 'Google Play (approx. 1.2K ratings)' },

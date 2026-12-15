@@ -1,0 +1,32 @@
+---
+/** Karta z obrazem i podpisem na gradiencie u dołu (więcej projektów, gry). Wysokość 360 px */
+import { Image } from 'astro:assets';
+import type { TileItem } from '../../data/home';
+import { img } from '../../lib/images';
+import { href, type Lang } from '../../lib/i18n';
+interface Props { item: TileItem; lang: Lang }
+const { item, lang } = Astro.props;
+const c = item.content[lang];
+const Tag = item.href ? 'a' : 'div';
+const src = img(item.image);
+---
+<Tag class:list={['tile', { wide: item.wide, pixelated: item.pixelated }]} href={item.href ? href(item.href, lang) : undefined}>
+  {item.pixelated
+    ? <img src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />
+    : <Image src={src} alt="" widths={[400, 800, 1200]} sizes="(max-width: 960px) 100vw, 800px" loading="lazy" />}
+  <span class="cap">
+    <span class="meta">{c.meta}</span>
+    <strong>{c.title}</strong>
+  </span>
+</Tag>
+<style>
+  .tile { position: relative; display: flex; align-items: flex-end; height: 360px; padding: 32px 24px; border-radius: var(--radius); overflow: hidden; background: var(--bg-soft); text-decoration: none; color: #fff; }
+  .tile :global(img), .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s ease; }
+  .pixelated img { image-rendering: pixelated; }
+  .tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgb(4 4 4 / 0.6)); }
+  .cap { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 4px; }
+  .meta { font-family: var(--mono); font-size: var(--text-m); line-height: var(--text-m-lh); color: rgb(255 255 255 / 0.8); }
+  strong { font-size: var(--h4); line-height: var(--h4-lh); font-weight: 600; letter-spacing: var(--tracking-h); color: rgb(255 255 255 / 0.9); }
+  a.tile:hover :global(img), a.tile:hover img { transform: scale(1.02); }
+  @media (prefers-reduced-motion: reduce) { .tile :global(img), .tile img { transition: none; } }
+</style>

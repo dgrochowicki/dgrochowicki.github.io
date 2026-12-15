@@ -1,0 +1,150 @@
+import type { L10n } from '../lib/i18n';
+
+/**
+ * Strona główna (redesign, wg Figmy „Ideas” → Main).
+ * Obrazy w src/img/home/ są tymczasowe (eksport z Figmy), docelowe podmieni Dominik.
+ * EN to szkic do akceptacji.
+ */
+
+export const hero: L10n<{ eyebrow: string; title: string[]; lead: string; primary: string; secondary: string; portrait: string }> = {
+  pl: {
+    eyebrow: 'Product Designer · UX/UI',
+    title: ['Porządkuję złożoność.', 'Dopieszczam detal.'],
+    lead: 'Łączę potrzeby użytkowników z tym, co da się realnie zbudować, od pierwszego researchu po gotowy interfejs.',
+    primary: 'Moje projekty',
+    secondary: 'LinkedIn',
+    portrait: 'Portret Dominika Grochowickiego ze znaków ASCII',
+  },
+  en: {
+    eyebrow: 'Product Designer · UX/UI',
+    title: ['I untangle complexity.', 'I polish the details.'],
+    lead: 'I connect what users need with what can realistically be built, from early research to the shipped interface.',
+    primary: 'My work',
+    secondary: 'LinkedIn',
+    portrait: 'ASCII portrait of Dominik Grochowicki',
+  },
+};
+
+export type Fact = { title: string; text: string };
+
+export const stats: L10n<Fact[]> = {
+  pl: [
+    { title: 'Wieloletnie doświadczenie', text: 'UX/UI, produkty a także branding, websites, gry, grafika użytkowa' },
+    { title: '3+ lat projektowania rozwiązań AI', text: 'Tidio: Lyro AI Agent, Copilot, AI Panel Agent, Design system' },
+    { title: '8+ lat w design team', text: 'samodzielnie i w zespołach produktowych oraz designerskich' },
+    { title: 'mgr inż. informatyki', text: 'rozumiem, jak działa to, co projektuję, i rozmawiam z developerami ich językiem' },
+  ],
+  en: [
+    { title: 'Many years of experience', text: 'UX/UI, products, and also branding, websites, games, graphic design' },
+    { title: '3+ years designing AI products', text: 'Tidio: Lyro AI Agent, Copilot, AI Panel Agent, design system' },
+    { title: '8+ years in design teams', text: 'on my own and in product and design teams' },
+    { title: 'MSc Eng. in Computer Science', text: "I understand how what I design works, and I speak developers' language" },
+  ],
+};
+
+export const sections: L10n<{
+  featured: { title: string; text: string; all: string };
+  tidioMore: string;
+  more: { title: string; text: string; all: string };
+  archive: { eyebrow: string; title: string; text: string; all: string };
+  principles: { title: string; text: string };
+  contact: { eyebrow: string };
+}> = {
+  pl: {
+    featured: { title: 'Wybrane projekty', text: 'Trzy wybrane produkty, przy których odpowiadałem za całość: od struktury po interfejs.', all: 'Całe portfolio →' },
+    tidioMore: 'Więcej przykładów dla Tidio',
+    more: { title: 'Więcej projektów', text: 'Fintech, SaaS, projekty własne', all: 'Całe portfolio →' },
+    archive: {
+      eyebrow: 'Archiwum',
+      title: 'Zaczynałem od pikseli.',
+      text: 'Zanim pojawiły się smartfony, robiłem grafiki i animacje spritów do gier w Javie (J2ME) na telefony z klawiaturą. Ekrany miały po kilkaset pikseli, a cała gra musiała się zmieścić w pliku liczonym w kilobajtach. Każdy piksel był decyzją projektową.',
+      all: 'Wszystkie gry →',
+    },
+    principles: { title: 'Czego możesz się spodziewać', text: 'Zasady, które wyniosłem z projektowania złożonych produktów.' },
+    contact: { eyebrow: 'Kontakt' },
+  },
+  en: {
+    featured: { title: 'Selected work', text: 'Three products where I owned the whole thing: from structure to interface.', all: 'Full portfolio →' },
+    tidioMore: 'More from Tidio',
+    more: { title: 'More projects', text: 'Fintech, SaaS, side projects', all: 'Full portfolio →' },
+    archive: {
+      eyebrow: 'Archive',
+      title: 'I started with pixels.',
+      text: 'Before smartphones, I made graphics and sprite animations for Java (J2ME) games on keypad phones. Screens were a few hundred pixels wide, and the whole game had to fit in a file measured in kilobytes. Every pixel was a design decision.',
+      all: 'All games →',
+    },
+    principles: { title: 'What to expect', text: 'Principles I took from designing complex products.' },
+    contact: { eyebrow: 'Contact' },
+  },
+};
+
+/** Duże karty „Wybrane projekty”. href: ścieżka bez prefiksu języka. image: klucz w src/img. frame: ui = zrzut z marginesem na gradiencie, cover = grafika na cały kadr */
+export type Featured = { key: string; href: string; image: string; frame: 'ui' | 'cover'; content: L10n<{ meta: string; title: string; tags?: string }> };
+
+export const featured: Featured[] = [
+  {
+    key: 'lyro',
+    href: 'portfolio',
+    image: 'audiences/configure',
+    frame: 'ui',
+    content: {
+      pl: { meta: 'Tidio · Lyro AI Agent · 2023–2026', title: 'Lyro: agent AI od pierwszej wersji do pełnoprawnego członka zespołu supportu' },
+      en: { meta: 'Tidio · Lyro AI Agent · 2023–2026', title: 'Lyro: an AI agent from its first version to a full member of the support team' },
+    },
+  },
+  {
+    key: 'coresender',
+    href: 'portfolio/coresender',
+    image: 'home/coresender',
+    frame: 'cover',
+    content: {
+      pl: { meta: 'Omnicorp · 2019–2021 · SaaS B2B', title: 'Coresender: platforma do wysyłki i monitorowania maili transakcyjnych i marketingowych', tags: 'Panel produktu, Design system, Landing page' },
+      en: { meta: 'Omnicorp · 2019–2021 · SaaS B2B', title: 'Coresender: a platform for sending and monitoring transactional and marketing email', tags: 'Product dashboard, Design system, Landing page' },
+    },
+  },
+  {
+    key: 'child-reward',
+    href: 'portfolio/child-reward',
+    image: 'home/child-reward',
+    frame: 'cover',
+    content: {
+      pl: { meta: 'Smyk · 2020', title: 'Child Reward: aplikacja mobilna do obowiązków, rutyn i nagród dla dzieci', tags: 'iOS, Android · 1.2K+ pobrań · 4,4 w Google Play' },
+      en: { meta: 'Smyk · 2020', title: 'Child Reward: a mobile app for chores, routines and rewards for kids', tags: 'iOS, Android · 1.2K+ downloads · 4.4 on Google Play' },
+    },
+  },
+];
+
+/** Rząd „Więcej przykładów dla Tidio”. slug = case z cases.ts (bez slug: karta bez linku, case jeszcze nie istnieje) */
+export const tidioCases: { slug?: string; image: string; title: L10n }[] = [
+  { slug: 'lyro-knowledge', image: 'knowledge/after', title: { pl: 'Knowledge', en: 'Knowledge' } },
+  { image: 'home/behavior', title: { pl: 'Behavior, Procedures', en: 'Behavior, Procedures' } },
+  { slug: 'lyro-onboarding', image: 'onboarding/setup', title: { pl: 'Onboarding', en: 'Onboarding' } },
+  { slug: 'lyro-agent-profile', image: 'agent-profile/profile', title: { pl: 'Profile', en: 'Profile' } },
+  { slug: 'lyro-audiences', image: 'audiences/configure', title: { pl: 'Audiences', en: 'Audiences' } },
+];
+
+/** Karty z podpisem na gradiencie. wide = szeroka (2/3) */
+export type TileItem = { href?: string; image: string; wide?: boolean; pixelated?: boolean; content: L10n<{ meta: string; title: string }> };
+
+export const moreProjects: TileItem[] = [
+  { href: 'portfolio/cryptowallet', image: 'home/cryptowallet', wide: true, content: { pl: { meta: 'Lemon Demon, 2019', title: 'CryptoWallet' }, en: { meta: 'Lemon Demon, 2019', title: 'CryptoWallet' } } },
+  { href: 'portfolio/aurora-now', image: 'home/aurora', content: { pl: { meta: 'Projekt własny, 2026', title: 'Aurora Now' }, en: { meta: 'Side project, 2026', title: 'Aurora Now' } } },
+];
+
+export const archiveFacts: L10n<Fact[]> = {
+  pl: [
+    { title: '17 tytułów', text: "przez [X] lat tworzyłem sprite'y, grafiki i animacje do 17 gier" },
+    { title: '2 studia', text: 'gry robiliśmy w małych zespołach: grafik, game designer, programista' },
+    { title: 'J2ME, telefony komórkowe', text: 'ekrany od 128×128 do maks. 240×320 px' },
+  ],
+  en: [
+    { title: '17 titles', text: 'over [X] years I made sprites, graphics and animations for 17 games' },
+    { title: '2 studios', text: 'we made games in small teams: artist, game designer, programmer' },
+    { title: 'J2ME, mobile phones', text: 'screens from 128×128 up to 240×320 px' },
+  ],
+};
+
+export const archiveGames: TileItem[] = [
+  { image: 'home/games/mr-schizoo', pixelated: true, content: { pl: { meta: 'Gameleons', title: 'Mr Schizoo' }, en: { meta: 'Gameleons', title: 'Mr Schizoo' } } },
+  { image: 'home/games/viki-vans', wide: true, pixelated: true, content: { pl: { meta: 'Gameleons', title: 'Viki Vans' }, en: { meta: 'Gameleons', title: 'Viki Vans' } } },
+];

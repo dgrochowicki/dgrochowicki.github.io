@@ -99,7 +99,13 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
               <p class="statement">{b.text.split('\n').map((line, n) => <>{n > 0 && <br />}{line}</>)}</p>
             </div>
             <dl class="stats">
-              {b.stats.map((s) => <div><dt>{s.value}{s.star && <Fragment set:html={STAR} />}</dt><dd>{s.label}</dd></div>)}
+              {b.stats.map((s) => (
+                <div>
+                  <dt>{s.value}</dt>
+                  {s.stars && <dd class="stars" aria-label={`${s.value} / 5`}>{[1, 2, 3, 4, 5].map((n) => <span class:list={{ dim: n > s.stars! }} set:html={STAR} />)}</dd>}
+                  <dd>{s.label}</dd>
+                </div>
+              ))}
             </dl>
           </div>
         )}
@@ -195,8 +201,11 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
   .stats { margin: 0; display: grid; gap: 24px; }
   .stats dt { font-size: var(--h3); line-height: var(--h3-lh); font-weight: 600; color: var(--fg); }
   .stats dd { margin: 0; }
-  .stats dt { display: flex; align-items: center; gap: 8px; }
-  .stats .star { width: 24px; height: 24px; }
+  /* Gwiazdki pod oceną: 16 px, odstęp 4; niepełna wyblakła */
+  .stats .stars { display: flex; gap: 4px; margin: 4px 0; }
+  .stats .stars span { display: flex; }
+  .stats .star { width: 16px; height: 16px; }
+  .stats .dim .star { opacity: 0.3; }
   .star { color: var(--rating); flex: none; }
 
   /* Opinie: etykieta nad kartami, 4 kolumny (kolumna z danych), karty z obrysem */

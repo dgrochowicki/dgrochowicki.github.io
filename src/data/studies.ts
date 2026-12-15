@@ -32,7 +32,7 @@ export type Block = { divider?: boolean; /** Doklejony do poprzedniego bloku: be
   | { type: 'screens'; screens: string[]; tone?: 'tint' | 'soft'; align?: 'center' | 'start'; ratio?: 'wide' }
   | { type: 'decisions'; label: string; text?: string; items: Decision[] }
   | { type: 'gallery'; images: string[]; caption?: string }
-  | { type: 'effect'; label: string; text: string; stats: { value: string; label: string; star?: boolean }[] }
+  | { type: 'effect'; label: string; text: string; stats: { value: string; label: string; /** Liczba pełnych gwiazdek (z 5) pod wartością */ stars?: number }[] }
   | { type: 'lesson'; text: string }
   /** Opinie użytkowników (prawdziwe, ze sklepu): gwiazdki, cytat, autor, źródło i data */
   | { type: 'reviews'; label: string; items: Review[] }
@@ -122,8 +122,8 @@ export const studies: Study[] = [
             text: 'W sklepach od 2019.\nRozwijana do dziś',
             stats: [
               { value: '100K+ pobrań', label: 'w Google Play' },
-              { value: '4,5', label: 'Google Play (ok. 1,2K ocen)' },
-              { value: '4,7', label: 'App Store' },
+              { value: '4,5', label: 'Google Play (ok. 1,2K ocen)', stars: 4 },
+              { value: '4,7', label: 'App Store', stars: 5 },
               { value: '7 lat na rynku', label: 'rozwijana do dziś (wersja 6.x)' },
             ],
           },
@@ -197,8 +197,8 @@ export const studies: Study[] = [
             text: 'In the stores since 2019.\nStill being developed',
             stats: [
               { value: '100K+ downloads', label: 'on Google Play' },
-              { value: '4.5', label: 'Google Play (approx. 1.2K ratings)' },
-              { value: '4.7', label: 'App Store' },
+              { value: '4.5', label: 'Google Play (approx. 1.2K ratings)', stars: 4 },
+              { value: '4.7', label: 'App Store', stars: 5 },
               { value: '7 years on the market', label: 'still developed (version 6.x)' },
             ],
           },

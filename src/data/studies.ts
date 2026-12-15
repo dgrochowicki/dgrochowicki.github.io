@@ -15,9 +15,12 @@ import type { L10n } from '../lib/i18n';
  *  gallery    kilka obrazów w rzędzie + podpis
  *  effect     etykieta | duże zdanie | liczby
  *  lesson     wniosek (jak w case'ach Tidio)
- *  reviews    etykieta | karty z opiniami (pusta lista = sekcja ukryta)
+ *  reviews    etykieta, pod nią karty z opiniami w 4 kolumnach (pusta lista = sekcja ukryta)
  *  divider: linia nad blokiem; joined: doklejony do poprzedniego (np. Problem + Wyzwania)
  */
+/** Opinia ze sklepu, cytowana dosłownie. col = kolumna (1–4), w której stoi karta */
+export type Review = { author: string; stars: number; text: string; col: number };
+
 /** Decyzja: kadr z ekranami, opcjonalnie galeria pod nim (24 px), opcjonalnie tytuł | opis; half = dwie obok siebie */
 export type Decision = { title?: string; text?: string; screens?: string[]; gallery?: { images: string[]; caption?: string }; half?: boolean };
 
@@ -29,10 +32,10 @@ export type Block = { divider?: boolean; /** Doklejony do poprzedniego bloku: be
   | { type: 'screens'; screens: string[]; tone?: 'tint' | 'soft'; align?: 'center' | 'start'; ratio?: 'wide' }
   | { type: 'decisions'; label: string; text?: string; items: Decision[] }
   | { type: 'gallery'; images: string[]; caption?: string }
-  | { type: 'effect'; label: string; text: string; stats: { value: string; label: string }[] }
+  | { type: 'effect'; label: string; text: string; stats: { value: string; label: string; star?: boolean }[] }
   | { type: 'lesson'; text: string }
   /** Opinie użytkowników (prawdziwe, ze sklepu): gwiazdki, cytat, autor, źródło i data */
-  | { type: 'reviews'; label: string; items: { stars: number; text: string; author: string; source: string; date: string }[] }
+  | { type: 'reviews'; label: string; items: Review[] }
 );
 
 export type StudyContent = {
@@ -119,17 +122,18 @@ export const studies: Study[] = [
             text: 'W sklepach od 2019.\nRozwijana do dziś',
             stats: [
               { value: '100K+ pobrań', label: 'w Google Play' },
-              { value: '4,5', label: 'Google Play (ok. 1,2K ocen)' },
+              { value: '4,5', label: 'Google Play (ok. 1,2K ocen)', star: true },
               { value: '4,7', label: 'App Store' },
               { value: '7 lat na rynku', label: 'rozwijana do dziś (wersja 6.x)' },
             ],
           },
-          // Opinie z Google Play: PLACEHOLDERY do podglądu układu. Podmienić na prawdziwe przed merge do main (pusta lista = sekcja ukryta)
           { type: 'reviews', divider: true, label: 'Opinie', items: [
-            { stars: 5, text: '[PLACEHOLDER] Tu będzie treść opinii z Google Play, wklejona dosłownie. Krótsza albo dłuższa, karta dopasuje wysokość.', author: '[Autor]', source: 'Google Play', date: '[data]' },
-            { stars: 5, text: '[PLACEHOLDER] Druga opinia. Najlepiej 2–4 zdania, konkretne: co dziecko lub rodzic zyskał.', author: '[Autor]', source: 'Google Play', date: '[data]' },
-            { stars: 5, text: '[PLACEHOLDER] Trzecia opinia.', author: '[Autor]', source: 'Google Play', date: '[data]' },
-            { stars: 5, text: '[PLACEHOLDER] Czwarta opinia. Parzysta liczba wypełnia oba rzędy.', author: '[Autor]', source: 'Google Play', date: '[data]' },
+            // Prawdziwe opinie z Google Play (wybrane przez Dominika), cytowane dosłownie
+            { author: 'Kamil M.', stars: 5, col: 1, text: 'Bardzo ciekawy pomysł dla rodziców i dzieci. Apka ma bardzo fajny interfejs.' },
+            { author: 'Użytkownik Google', stars: 4, col: 1, text: 'I wonder if there are widgets with premium account. All other perks exept ads free are useless for me as I need only basics for my ADHD child, but widget with quick accepting done tasks would be perfect.' },
+            { author: 'Sebastian P.', stars: 4, col: 2, text: "I miss a couple of functions: setting repeating tasks for weekdays only, closing app by hitting back button. Other than that after a day of testing it seems ok. So far the child likes it, too. We'll see how long her motivation to collect points will last. Probably it depends on the reward system that I will set up, so there's my part to all of this, too." },
+            { author: 'Użytkownik Google', stars: 5, col: 3, text: 'Ciekawa aplikacja. Pomocna w organizacji czasu' },
+            { author: 'Użytkownik Google', stars: 5, col: 4, text: 'Great app!' },
           ] },
         ],
       },
@@ -192,16 +196,18 @@ export const studies: Study[] = [
             text: 'In the stores since 2019.\nStill being developed',
             stats: [
               { value: '100K+ downloads', label: 'on Google Play' },
-              { value: '4.5', label: 'Google Play (approx. 1.2K ratings)' },
+              { value: '4.5', label: 'Google Play (approx. 1.2K ratings)', star: true },
               { value: '4.7', label: 'App Store' },
               { value: '7 years on the market', label: 'still developed (version 6.x)' },
             ],
           },
           { type: 'reviews', divider: true, label: 'Reviews', items: [
-            { stars: 5, text: '[PLACEHOLDER] The Google Play review goes here, verbatim. Short or long, the card adapts.', author: '[Author]', source: 'Google Play', date: '[date]' },
-            { stars: 5, text: '[PLACEHOLDER] Second review. Ideally 2–4 specific sentences.', author: '[Author]', source: 'Google Play', date: '[date]' },
-            { stars: 5, text: '[PLACEHOLDER] Third review.', author: '[Author]', source: 'Google Play', date: '[date]' },
-            { stars: 5, text: '[PLACEHOLDER] Fourth review. An even number fills both rows.', author: '[Author]', source: 'Google Play', date: '[date]' },
+            // Prawdziwe opinie z Google Play (chosen by Dominik), quoted verbatim
+            { author: 'Kamil M.', stars: 5, col: 1, text: 'Bardzo ciekawy pomysł dla rodziców i dzieci. Apka ma bardzo fajny interfejs.' },
+            { author: 'A Google user', stars: 4, col: 1, text: 'I wonder if there are widgets with premium account. All other perks exept ads free are useless for me as I need only basics for my ADHD child, but widget with quick accepting done tasks would be perfect.' },
+            { author: 'Sebastian P.', stars: 4, col: 2, text: "I miss a couple of functions: setting repeating tasks for weekdays only, closing app by hitting back button. Other than that after a day of testing it seems ok. So far the child likes it, too. We'll see how long her motivation to collect points will last. Probably it depends on the reward system that I will set up, so there's my part to all of this, too." },
+            { author: 'A Google user', stars: 5, col: 3, text: 'Ciekawa aplikacja. Pomocna w organizacji czasu' },
+            { author: 'A Google user', stars: 5, col: 4, text: 'Great app!' },
           ] },
         ],
       },

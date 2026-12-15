@@ -18,6 +18,8 @@ const t = ui[lang];
 const c = item.content[lang];
 /** **tak** → pogrubienie; reszta jako tekst */
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/** Gwiazdka oceny (Phosphor Star, fill) */
+const STAR = '<svg class="star" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg>';
 const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 ---
 <Base lang={lang} title={c.title} alt={`portfolio/${item.slug}`} active="portfolio" description={c.summary}>
@@ -97,23 +99,27 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
               <p class="statement">{b.text.split('\n').map((line, n) => <>{n > 0 && <br />}{line}</>)}</p>
             </div>
             <dl class="stats">
-              {b.stats.map((s) => <div><dt>{s.value}</dt><dd>{s.label}</dd></div>)}
+              {b.stats.map((s) => <div><dt>{s.value}{s.star && <Fragment set:html={STAR} />}</dt><dd>{s.label}</dd></div>)}
             </dl>
           </div>
         )}
         {b.type === 'reviews' && b.items.length > 0 && (
-          <div class="row">
-            <h2 class="label">{b.label}</h2>
-            <ul class="content reviews">
-              {b.items.map((r) => (
-                <li>
-                  <span class="stars" aria-label={`${r.stars}/5`}>{'★'.repeat(r.stars)}</span>
-                  <p>{r.text}</p>
-                  <span class="by">{r.author} · {r.source} · {r.date}</span>
-                </li>
+          <Fragment>
+            <h2 class="label reviews-label">{b.label}</h2>
+            <div class="reviews">
+              {[1, 2, 3, 4].map((col) => (
+                <ul>
+                  {b.items.filter((r) => r.col === col).map((r) => (
+                    <li>
+                      <strong>{r.author}</strong>
+                      <span class="rating"><svg class="star" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg>{r.stars}/5</span>
+                      <p>{r.text}</p>
+                    </li>
+                  ))}
+                </ul>
               ))}
-            </ul>
-          </div>
+            </div>
+          </Fragment>
         )}
         {b.type === 'lesson' && (
           <div class="row">
@@ -126,7 +132,7 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
 
     <nav class="wrap next">
       <p class="eyebrow">{t.nextProject}</p>
-      <a class="t-h2" href={href(item.next.href, lang)}>{item.next.title}&nbsp;→</a>
+      <a class="t-h2" href={href(item.next.href, lang)}>{item.next.title}<svg class="arrow" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
     </nav>
   </article>
 </Base>
@@ -188,14 +194,22 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
   .stats { margin: 0; display: grid; gap: 24px; }
   .stats dt { font-size: var(--h3); line-height: var(--h3-lh); font-weight: 600; color: var(--fg); }
   .stats dd { margin: 0; }
+  .stats dt { display: flex; align-items: center; gap: 8px; }
+  .stats .star { width: 24px; height: 24px; }
+  .star { color: var(--rating); flex: none; }
 
-  /* Opinie: karty po 2 w wierszu */
-  .reviews { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .reviews li { display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: var(--radius); background: var(--bg-soft); }
-  .reviews p { margin: 0; }
-  .stars { color: var(--fg); letter-spacing: 0; }
-  .by { margin-top: auto; font: 400 var(--text-m)/var(--text-m-lh) var(--mono); letter-spacing: 0; color: var(--fg-2); }
-  @media (max-width: 760px) { .reviews { grid-template-columns: 1fr; } }
+  /* Opinie: etykieta nad kartami, 4 kolumny (kolumna z danych), karty z obrysem */
+  .reviews-label { margin-bottom: 24px; }
+  .reviews { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; align-items: start; }
+  .reviews ul { list-style: none; display: grid; gap: 24px; }
+  .reviews ul:empty { display: none; }
+  .reviews li { display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); }
+  .reviews strong { font-weight: 600; }
+  .rating { display: flex; align-items: center; gap: 4px; font-size: var(--text-m); line-height: var(--text-m-lh); color: var(--fg-2); }
+  .rating .star { width: 16px; height: 16px; }
+  .reviews p { margin: 0; font-size: var(--text-m); line-height: var(--text-m-lh); color: var(--fg-2); }
+  @media (max-width: 960px) { .reviews { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .reviews { grid-template-columns: 1fr; } }
 
   /* Następny projekt */
   .next { position: relative; padding-top: var(--space-section); padding-bottom: var(--space-section); }
@@ -204,7 +218,9 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
     width: calc(min(100%, var(--max) + 2 * var(--pad)) - 2 * var(--pad)); border-top: 1px solid var(--line);
   }
   .next .eyebrow { margin: 0 0 8px; }
-  .next a { display: inline-block; font-weight: 600; color: var(--fg); text-decoration: none; }
+  .next a { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--fg); text-decoration: none; }
+  .next .arrow { width: 32px; height: 32px; flex: none; transition: transform .2s; }
+  .next a:hover .arrow { transform: translateX(4px); }
   .next a:hover { color: var(--fg-2); }
 
   @media (max-width: 960px) {

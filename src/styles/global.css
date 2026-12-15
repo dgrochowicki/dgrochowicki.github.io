@@ -21,6 +21,7 @@
   --accent: #e4e0ff;
   --accent-fg: #040404;
   --link: #4f46e5;
+  --rating: #ffc400;                     /* gwiazdka oceny (opinie, wyniki w sklepach) */
 
   /* Typografia: 7 rozmiarów. h = nagłówki (600, -2%), text = treść (400) */
   --font: 'Geist Sans', system-ui, sans-serif;

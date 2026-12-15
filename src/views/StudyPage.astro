@@ -155,7 +155,7 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
   .statement { margin: 0; font-size: var(--h3); line-height: var(--h3-lh); font-weight: 600; color: var(--fg); }
 
   /* Kluczowe decyzje: obraz, pod nim tytuł | opis; half = dwie obok siebie */
-  .decisions-head { margin-bottom: 24px; }
+  .decisions-head { margin-bottom: 40px; } /* jak nagłówek sekcji → treść na głównej */
   .decisions { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-block) 24px; }
   .decisions li { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 12px; }
   .d-gallery { margin-top: 12px; } /* kadr → galeria 24 (12 + 12) */

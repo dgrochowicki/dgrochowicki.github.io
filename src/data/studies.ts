@@ -11,19 +11,22 @@ import type { L10n } from '../lib/i18n';
  *  statement  etykieta | jedno duże zdanie (h3)
  *  image      obraz na całą szerokość (opcjonalny podpis)
  *  screens    kadr z ekranami aplikacji (Screens.astro)
- *  decisions  etykieta, potem decyzje: obraz, pod nim tytuł | opis; half = dwie obok siebie
+ *  decisions  etykieta | wstęp, potem decyzje (typ Decision)
  *  gallery    kilka obrazów w rzędzie + podpis
  *  effect     etykieta | duże zdanie | liczby
  *  lesson     wniosek (jak w case'ach Tidio)
  *  divider: linia nad blokiem
  */
+/** Decyzja: kadr z ekranami, opcjonalnie galeria pod nim (24 px), opcjonalnie tytuł | opis; half = dwie obok siebie */
+export type Decision = { title?: string; text?: string; screens?: string[]; gallery?: { images: string[]; caption?: string }; half?: boolean };
+
 export type Block = { divider?: boolean } & (
   | { type: 'text'; label: string; lead?: string; text: string[] }
   | { type: 'items'; label: string; items: { title: string; text: string }[] }
   | { type: 'statement'; label: string; text: string }
   | { type: 'image'; image: string; caption?: string }
   | { type: 'screens'; screens: string[]; tone?: 'tint' | 'soft'; align?: 'center' | 'start'; ratio?: 'wide' }
-  | { type: 'decisions'; label: string; items: { title: string; text: string; screens: string[]; half?: boolean }[] }
+  | { type: 'decisions'; label: string; text?: string; items: Decision[] }
   | { type: 'gallery'; images: string[]; caption?: string }
   | { type: 'effect'; label: string; text: string; stats: { value: string; label: string }[] }
   | { type: 'lesson'; text: string }
@@ -96,15 +99,16 @@ export const studies: Study[] = [
             type: 'decisions',
             divider: true,
             label: 'Kluczowe decyzje',
+            text: 'Cztery decyzje, które zamieniły tabelkę dla dorosłych w aplikację dla całej rodziny. Każda skraca czas rodzica albo daje dziecku powód, żeby wrócić.',
             items: [
               { title: 'Dzień, nie tydzień.', text: 'Zamiast tabeli z siedmiu dni: dzieci z awatarami, liczbą gwiazdek i pierścieniem postępu, a pod spodem zadania na dziś. Rodzic w sekundę wie, co się dzieje, a dziecko widzi krótką listę, którą da się skończyć.', screens: [`${cr}/panel-home`, `${cr}/panel-tasks`] },
               { title: 'Zatwierdzenie jednym dotknięciem.', text: 'Kto, co i kiedy zrobił, z przyciskiem „Confirm”. Rodzic weryfikuje, ale nie liczy.', screens: [`${cr}/notification`], half: true },
               { title: 'Zadanie w trzech dotknięciach.', text: 'Kategoria z ikoną, gotowa nazwa, suwak gwiazdek. Bez pustego formularza na start.', screens: [`${cr}/add-task`], half: true },
               { title: 'Nagrody, nie wypłata.', text: 'W prototypie sekcja nazywała się „Payout”, czyli wypłata. Zastąpiłem ją nagrodami z celem w gwiazdkach i statystykami postępu. Dziecko wie, po co się stara, a rodzic widzi, czy jest lepiej niż miesiąc temu.', screens: [`${cr}/list-rewards`, `${cr}/stats`] },
+              { screens: [`${cr}/list-children`, `${cr}/add-child`, `${cr}/list-tasks`], gallery: { images: [`${cr}/avatars-2`, `${cr}/avatars-1`, `${cr}/icons`], caption: 'Avatary i ikony wykonane specjalnie do aplikacji' } },
             ],
           },
-          { type: 'screens', screens: [`${cr}/list-children`, `${cr}/add-child`, `${cr}/list-tasks`] },
-          { type: 'gallery', images: [`${cr}/avatars-2`, `${cr}/avatars-1`, `${cr}/icons`], caption: 'Avatary i ikony wykonane specjalnie do aplikacji' },
+
           {
             type: 'effect',
             divider: true,
@@ -161,15 +165,16 @@ export const studies: Study[] = [
             type: 'decisions',
             divider: true,
             label: 'Key decisions',
+            text: 'Four decisions that turned a table for adults into an app for the whole family. Each one saves the parent time or gives the child a reason to come back.',
             items: [
               { title: 'A day, not a week.', text: 'Instead of a seven-day table: kids with avatars, star counts and a progress ring, with today’s tasks below. The parent knows what’s going on in a second, and the child sees a short list they can finish.', screens: [`${cr}/panel-home`, `${cr}/panel-tasks`] },
               { title: 'Approval in one tap.', text: 'Who did what and when, with a “Confirm” button. The parent verifies, but doesn’t count.', screens: [`${cr}/notification`], half: true },
               { title: 'A task in three taps.', text: 'A category with an icon, a ready-made name, a star slider. No empty form to start with.', screens: [`${cr}/add-task`], half: true },
               { title: 'Rewards, not a payout.', text: 'In the prototype the section was called “Payout”. I replaced it with rewards that have a star goal, plus progress stats. The child knows what they’re working towards, and the parent sees whether it’s better than a month ago.', screens: [`${cr}/list-rewards`, `${cr}/stats`] },
+              { screens: [`${cr}/list-children`, `${cr}/add-child`, `${cr}/list-tasks`], gallery: { images: [`${cr}/avatars-2`, `${cr}/avatars-1`, `${cr}/icons`], caption: 'Avatars and icons made specifically for the app' } },
             ],
           },
-          { type: 'screens', screens: [`${cr}/list-children`, `${cr}/add-child`, `${cr}/list-tasks`] },
-          { type: 'gallery', images: [`${cr}/avatars-2`, `${cr}/avatars-1`, `${cr}/icons`], caption: 'Avatars and icons made specifically for the app' },
+
           {
             type: 'effect',
             divider: true,

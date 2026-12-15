@@ -25,14 +25,14 @@ const items = await Promise.all(screens.map(async (k) => {
 </div>
 
 <style>
-  /* Proporcje i rozmiary w % szerokości kadru: 1200 × 600 (pełny), 584 × 600 (połowa) */
+  /* Proporcje i rozmiary w % szerokości kadru: 1200 × 600 (pełny), 588 × 600 (połowa) */
   .screens { display: flex; justify-content: center; gap: 1.67%; padding-top: 3.33%; aspect-ratio: 2 / 1; overflow: hidden; border-radius: var(--radius); }
   .screens[data-ratio='wide'] { aspect-ratio: 1200 / 540; }
   .start { justify-content: flex-start; padding-left: 3.33%; }
   .tint { background: linear-gradient(180deg, var(--tint), color-mix(in srgb, var(--tint) 20%, transparent)); }
   .soft { background: var(--line); }
   .screen { flex: none; width: 24.17%; display: block; cursor: zoom-in; }
-  .half { aspect-ratio: 584 / 600; padding-top: 6.85%; }
-  .half .screen { width: 49.66%; }
+  .half { aspect-ratio: 588 / 600; padding-top: 6.8%; }
+  .half .screen { width: 49.3%; }
   .screen :global(img) { display: block; width: 100%; height: auto; border-radius: 5.5% / 2.55%; } /* = 16 px przy ekranie 290 px, skaluje się na mobile */
 </style>

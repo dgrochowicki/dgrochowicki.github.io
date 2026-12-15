@@ -7,6 +7,7 @@ import Base from '../layouts/Base.astro';
 import Figure from '../components/Figure.astro';
 import Facts from '../components/home/Facts.astro';
 import Screens from '../components/Screens.astro';
+import Gallery from '../components/Gallery.astro';
 import type { Study } from '../data/studies';
 import { hasImg } from '../lib/images';
 import { href, ui, type Lang } from '../lib/i18n';
@@ -64,15 +65,21 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
         {b.type === 'screens' && <Screens screens={b.screens} tone={b.tone} align={b.align} ratio={b.ratio} />}
         {b.type === 'decisions' && (
           <Fragment>
-            <h2 class="label decisions-label">{b.label}</h2>
+            <div class="row decisions-head">
+              <h2 class="label">{b.label}</h2>
+              {b.text && <p class="content">{b.text}</p>}
+            </div>
             <ol class="decisions">
               {b.items.map((d) => (
                 <li class:list={{ half: d.half }}>
-                  <Screens screens={d.screens} half={d.half} />
-                  <div class="row">
-                    <h3 class="label">{d.title}</h3>
-                    <p class="content">{d.text}</p>
-                  </div>
+                  {d.screens && <Screens screens={d.screens} half={d.half} />}
+                  {d.gallery && <div><Gallery images={d.gallery.images} caption={d.gallery.caption} /></div>}
+                  {d.title && (
+                    <div class="row">
+                      <h3 class="label">{d.title}</h3>
+                      {d.text && <p class="content">{d.text}</p>}
+                    </div>
+                  )}
                 </li>
               ))}
             </ol>
@@ -80,10 +87,7 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
         )}
         {b.type === 'gallery' && (
           <Fragment>
-            <div class="gallery">
-              {b.images.map((src) => <div class="pic">{hasImg(src) ? <Figure src={src} frame={false} sizes="(max-width: 960px) 100vw, 400px" /> : <div class="ph">{src}</div>}</div>)}
-            </div>
-            {b.caption && <p class="caption">{b.caption}</p>}
+            <Gallery images={b.images} caption={b.caption} />
           </Fragment>
         )}
         {b.type === 'effect' && (
@@ -130,8 +134,6 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
   .pic :global(.fig a) { border-radius: var(--radius); overflow: hidden; }
   .ph { display: grid; place-items: center; aspect-ratio: 2 / 1; border-radius: var(--radius); background: var(--bg-soft); color: var(--fg-2); font: 400 var(--text-m)/var(--text-m-lh) var(--mono); letter-spacing: 0; }
 
-  .half .ph { aspect-ratio: 584 / 600; }
-  .gallery .ph { aspect-ratio: 387 / 260; }
 
   /* Bloki */
   .block { position: relative; padding-top: var(--space-section); padding-bottom: var(--space-section); }
@@ -142,25 +144,22 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
     content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
     width: calc(min(100%, var(--max) + 2 * var(--pad)) - 2 * var(--pad)); border-top: 1px solid var(--line);
   }
-  .content > p { margin: 0 0 24px; }
+  .content > p { margin: 0 0 12px; }
   .content > p:last-child { margin-bottom: 0; }
   .content :global(strong), .lead-line { font-weight: 600; }
-  .lead-line { margin-bottom: 12px !important; }
   .items { list-style: none; display: grid; gap: 24px; }
   .items strong { display: block; margin-bottom: 4px; }
   .items p { margin: 0; }
   .statement { margin: 0; font-size: var(--h3); line-height: var(--h3-lh); font-weight: 600; color: var(--fg); }
 
   /* Kluczowe decyzje: obraz, pod nim tytuł | opis; half = dwie obok siebie */
-  .decisions-label { margin-bottom: 24px; }
-  .decisions { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-block) 32px; }
+  .decisions-head { margin-bottom: 24px; }
+  .decisions { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-block) 24px; }
   .decisions li { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 24px; }
   .decisions li.half { grid-column: auto; }
   .decisions h3.label { margin: 0; }
   .decisions .content { margin: 0; }
 
-  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .caption { margin: 12px 0 0; }
 
   /* Efekt: zdanie | liczby */
   .effect { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -181,7 +180,6 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
   @media (max-width: 960px) {
     .decisions { grid-template-columns: 1fr; }
     .decisions li.half { grid-column: 1 / -1; }
-    .gallery { grid-template-columns: 1fr; }
     .effect { grid-template-columns: 1fr; }
   }
 </style>

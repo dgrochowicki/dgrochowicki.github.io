@@ -1,0 +1,17 @@
+---
+/** Kilka obrazów w rzędzie (np. avatary i ikony) z podpisem pod spodem (12 px) */
+import Figure from './Figure.astro';
+interface Props { images: string[]; caption?: string }
+const { images, caption } = Astro.props;
+---
+<div class="gallery">
+  {images.map((src) => <Figure src={src} frame={false} sizes="(max-width: 960px) 100vw, 400px" />)}
+</div>
+{caption && <p class="caption">{caption}</p>}
+
+<style>
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .gallery :global(.fig a) { border-radius: var(--radius); overflow: hidden; }
+  .caption { margin: 12px 0 0; }
+  @media (max-width: 960px) { .gallery { grid-template-columns: 1fr; } }
+</style>

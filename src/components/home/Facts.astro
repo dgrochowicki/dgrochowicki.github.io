@@ -4,13 +4,15 @@ import type { Fact } from '../../data/home';
 interface Props { items: Fact[] }
 const { items } = Astro.props;
 ---
-<ul class="facts" style={`--cols: ${items.length}`}>
+<ul class:list={['facts', `cols-${items.length}`]}>
   {items.map((f) => <li><strong>{f.title}</strong><span>{f.text}</span></li>)}
 </ul>
 <style>
-  .facts { list-style: none; display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 32px; }
+  .facts { list-style: none; display: grid; gap: 32px; }
+  .cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .cols-4 { grid-template-columns: repeat(4, 1fr); }
   li { display: flex; flex-direction: column; gap: 12px; }
-  strong { font-size: var(--text-m); line-height: var(--text-m-lh); font-weight: 600; padding-bottom: 12px; border-bottom: 1px solid var(--fg); }
+  strong { font-size: var(--text-m); line-height: var(--text-m-lh); font-weight: 600; padding-bottom: 12px; border-bottom: 1px solid currentColor; }
   span { font-size: var(--text-m); line-height: var(--text-m-lh); }
   @media (max-width: 960px) { .facts { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; } }
   @media (max-width: 600px) { .facts { grid-template-columns: 1fr; } }

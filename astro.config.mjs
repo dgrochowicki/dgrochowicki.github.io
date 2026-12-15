@@ -8,6 +8,7 @@ export default defineConfig({
   site: process.env.SITE_URL || undefined,
   base: process.env.BASE_PATH || '/',
   trailingSlash: 'ignore',
-  build: { format: 'directory' },
+  // inlineStylesheets: 'never': cały CSS w plikach, nic nie trafia do <style> w HTML
+  build: { format: 'directory', inlineStylesheets: 'never' },
   integrations: [noOrphans()],
 });

@@ -260,13 +260,13 @@ export const studies: Study[] = [
             type: 'decisions',
             divider: true,
             label: 'Kluczowe decyzje',
-            text: 'Sześć decyzji. Każda odpowiada na jedno wyzwanie.',
+            text: 'Mniej zgadywania na każdym etapie: od konfiguracji konta po sprawdzenie, co stało się z jedną wiadomością.',
             items: [
               { title: 'Konfiguracja jako lista kroków.', text: 'Każda organizacja przechodzi ręczną weryfikację. Zamiast blokady: pasek „Setup completed”, lista czterech kroków i przycisk „Do it” przy każdym brakującym. Użytkownik zawsze wie, co zostało.', screens: [`${co}/setup`], desktop: true },
               { title: 'Każda wiadomość ma historię.', text: 'Status na liście, a w szczegółach oś zdarzeń: przyjęta, dostarczona, otwarta, kliknięta.', screens: [`${co}/message-history`], desktop: true },
-              { title: 'Import bez zgadywania.', text: 'Dopasowanie kolumn z podglądem danych i stanem każdej kolumny: dopasowana, pominięta, niedopasowana.', screens: [`${co}/import`], desktop: true },
               { title: 'Pusty stan, który uczy.', text: 'Brak kluczy API to nie pusta tabela, tylko wyjaśnienie, do czego służą, i jeden przycisk.', screens: [`${co}/empty-api-keys`], desktop: true, half: true },
               { title: 'Liczby, które mówią, co zrobić.', text: 'Pięć wskaźników dostarczalności z kolorem statusu, a pod spodem rozbicie na konta wysyłkowe.', screens: [`${co}/statistics`], desktop: true, half: true },
+              { title: 'Import bez zgadywania.', text: 'Dopasowanie kolumn z podglądem danych i stanem każdej kolumny: dopasowana, pominięta, niedopasowana.', screens: [`${co}/import`], desktop: true },
             ],
           },
           {
@@ -330,13 +330,13 @@ export const studies: Study[] = [
             type: 'decisions',
             divider: true,
             label: 'Key decisions',
-            text: 'Six decisions. Each answers one challenge.',
+            text: 'Less guesswork at every step: from setting up an account to checking what happened to a single message.',
             items: [
               { title: 'Setup as a list of steps.', text: 'Every organisation goes through manual verification. Instead of a block: a “Setup completed” bar, a list of four steps and a “Do it” button next to each missing one. The user always knows what’s left.', screens: [`${co}/setup`], desktop: true },
               { title: 'Every message has a history.', text: 'Status in the list, and in the details a timeline of events: accepted, delivered, opened, clicked.', screens: [`${co}/message-history`], desktop: true },
-              { title: 'Import without guesswork.', text: 'Column matching with a data preview and the state of each column: matched, skipped, unmatched.', screens: [`${co}/import`], desktop: true },
               { title: 'An empty state that teaches.', text: 'No API keys isn’t an empty table, but an explanation of what they’re for, and one button.', screens: [`${co}/empty-api-keys`], desktop: true, half: true },
               { title: 'Numbers that tell you what to do.', text: 'Five deliverability metrics with a status colour, broken down by sending account below.', screens: [`${co}/statistics`], desktop: true, half: true },
+              { title: 'Import without guesswork.', text: 'Column matching with a data preview and the state of each column: matched, skipped, unmatched.', screens: [`${co}/import`], desktop: true },
             ],
           },
           {

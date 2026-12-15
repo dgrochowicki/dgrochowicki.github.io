@@ -122,8 +122,8 @@ export const studies: Study[] = [
             text: 'W sklepach od 2019.\nRozwijana do dziś',
             stats: [
               { value: '100K+ pobrań', label: 'w Google Play' },
-              { value: '4,5', label: 'Google Play (ok. 1,2K ocen)', star: true },
-              { value: '4,7', label: 'App Store', star: true },
+              { value: '4,5', label: 'Google Play (ok. 1,2K ocen)' },
+              { value: '4,7', label: 'App Store' },
               { value: '7 lat na rynku', label: 'rozwijana do dziś (wersja 6.x)' },
             ],
           },
@@ -196,8 +196,8 @@ export const studies: Study[] = [
             text: 'In the stores since 2019.\nStill being developed',
             stats: [
               { value: '100K+ downloads', label: 'on Google Play' },
-              { value: '4.5', label: 'Google Play (approx. 1.2K ratings)', star: true },
-              { value: '4.7', label: 'App Store', star: true },
+              { value: '4.5', label: 'Google Play (approx. 1.2K ratings)' },
+              { value: '4.7', label: 'App Store' },
               { value: '7 years on the market', label: 'still developed (version 6.x)' },
             ],
           },

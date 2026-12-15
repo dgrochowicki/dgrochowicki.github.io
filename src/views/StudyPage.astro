@@ -1,0 +1,182 @@
+---
+/**
+ * Case study w nowym szablonie (bloki z src/data/studies.ts). Układ wg Figmy (ramka „Child Reward”).
+ * Rząd: etykieta 224 px | treść. Bloki z etykietą mają odstęp 64 u góry i u dołu, obrazy bez własnego odstępu.
+ */
+import Base from '../layouts/Base.astro';
+import Figure from '../components/Figure.astro';
+import Facts from '../components/home/Facts.astro';
+import type { Study } from '../data/studies';
+import { hasImg } from '../lib/images';
+import { href, ui, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang; item: Study }
+const { lang, item } = Astro.props;
+const t = ui[lang];
+const c = item.content[lang];
+/** **tak** → pogrubienie; reszta jako tekst */
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+---
+<Base lang={lang} title={c.title} alt={`portfolio/${item.slug}`} active="portfolio" description={c.summary}>
+  <article class="study">
+    <header class="wrap hero">
+      <a class="back" href={href('portfolio', lang)}><span class="btn-s" aria-hidden="true">←</span>{t.navPortfolio}</a>
+      <p class="eyebrow">{c.label}</p>
+      <h1>{c.title}</h1>
+      <p class="lead">{c.summary}</p>
+    </header>
+
+    <div class="wrap">
+      <div class="meta"><Facts items={c.meta} /></div>
+      <div class="pic cover">
+        {hasImg(item.cover) ? <Figure src={item.cover} eager frame={false} /> : <div class="ph">{item.cover}</div>}
+      </div>
+    </div>
+
+    {c.blocks.map((b) => (
+      <section class:list={['wrap', 'block', `b-${b.type}`, { 'has-divider': b.divider }]}>
+        {b.type === 'text' && (
+          <div class="row">
+            <h2 class="label">{b.label}</h2>
+            <div class="content">
+              {b.lead && <p class="lead-line">{b.lead}</p>}
+              {b.text.map((p) => <p set:html={rich(p)} />)}
+            </div>
+          </div>
+        )}
+        {b.type === 'items' && (
+          <div class="row">
+            <h2 class="label">{b.label}</h2>
+            <ul class="content items">{b.items.map((x) => <li><strong>{x.title}</strong><p>{x.text}</p></li>)}</ul>
+          </div>
+        )}
+        {b.type === 'statement' && (
+          <div class="row">
+            <h2 class="label">{b.label}</h2>
+            <p class="content statement">{b.text}</p>
+          </div>
+        )}
+        {b.type === 'image' && (
+          <div class="pic">{hasImg(b.image) ? <Figure src={b.image} caption={b.caption} frame={false} /> : <div class="ph">{b.image}</div>}</div>
+        )}
+        {b.type === 'decisions' && (
+          <Fragment>
+            <h2 class="label decisions-label">{b.label}</h2>
+            <ol class="decisions">
+              {b.items.map((d) => (
+                <li class:list={{ half: d.half }}>
+                  <div class="pic">{hasImg(d.image) ? <Figure src={d.image} frame={false} sizes={d.half ? '(max-width: 960px) 100vw, 600px' : undefined} /> : <div class="ph">{d.image}</div>}</div>
+                  <div class="row">
+                    <h3 class="label">{d.title}</h3>
+                    <p class="content">{d.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </Fragment>
+        )}
+        {b.type === 'gallery' && (
+          <Fragment>
+            <div class="gallery">
+              {b.images.map((src) => <div class="pic">{hasImg(src) ? <Figure src={src} frame={false} sizes="(max-width: 960px) 100vw, 400px" /> : <div class="ph">{src}</div>}</div>)}
+            </div>
+            {b.caption && <p class="caption">{b.caption}</p>}
+          </Fragment>
+        )}
+        {b.type === 'effect' && (
+          <div class="row">
+            <h2 class="label">{b.label}</h2>
+            <div class="content effect">
+              <p class="statement">{b.text}</p>
+              <dl class="stats">
+                {b.stats.map((s) => <div><dt>{s.value}</dt><dd>{s.label}</dd></div>)}
+              </dl>
+            </div>
+          </div>
+        )}
+        {b.type === 'lesson' && (
+          <div class="row">
+            <h2 class="label">{t.lesson}</h2>
+            <p class="content statement">{b.text}</p>
+          </div>
+        )}
+      </section>
+    ))}
+
+    <nav class="wrap next">
+      <p class="eyebrow">{t.nextProject}</p>
+      <a class="t-h2" href={href(item.next.href, lang)}>{item.next.title}&nbsp;→</a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  /* Hero: powrót, eyebrow, tytuł, lead */
+  .hero { padding-top: var(--space-block); }
+  .back { display: inline-flex; align-items: center; gap: 8px; font-size: var(--text-m); line-height: var(--text-m-lh); font-weight: 600; color: var(--fg-1); text-decoration: none; }
+  .back:hover .btn-s { color: var(--fg-1); background: var(--bg-soft); }
+  .hero .eyebrow { margin: var(--space-section) 0 24px; }
+  .hero h1 { max-width: 1000px; }
+  .hero .lead { margin: 24px 0 0; max-width: 800px; }
+  .meta { padding: var(--space-section) 0; }
+
+  /* Obrazy: zaokrąglony kadr; placeholder, dopóki nie ma pliku */
+  .pic :global(.fig a) { border-radius: var(--radius); overflow: hidden; }
+  .ph { display: grid; place-items: center; aspect-ratio: 2 / 1; border-radius: var(--radius); background: var(--bg-soft); color: var(--fg-2); font: 400 var(--text-m)/var(--text-m-lh) var(--mono); letter-spacing: 0; }
+
+  .half .ph { aspect-ratio: 584 / 600; }
+  .gallery .ph { aspect-ratio: 387 / 260; }
+
+  /* Bloki */
+  .block { position: relative; padding-top: var(--space-block); padding-bottom: var(--space-block); }
+  .b-image, .b-gallery { padding-top: 0; padding-bottom: 0; }
+  .b-gallery { padding-top: var(--space-block); padding-bottom: var(--space-block); }
+  .block .row { padding: 0; border-top: 0; }
+  .has-divider::before {
+    content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: calc(min(100%, var(--max) + 2 * var(--pad)) - 2 * var(--pad)); border-top: 1px solid var(--line);
+  }
+  .content > p { margin: 0 0 24px; }
+  .content > p:last-child { margin-bottom: 0; }
+  .content :global(strong), .lead-line { font-weight: 600; }
+  .lead-line { margin-bottom: 8px !important; }
+  .items { list-style: none; display: grid; gap: 24px; }
+  .items strong { display: block; margin-bottom: 8px; }
+  .items p { margin: 0; }
+  .statement { margin: 0; font-size: var(--h3); line-height: var(--h3-lh); font-weight: 600; color: var(--fg); }
+
+  /* Kluczowe decyzje: obraz, pod nim tytuł | opis; half = dwie obok siebie */
+  .decisions-label { margin-bottom: 24px; }
+  .decisions { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-block) 32px; }
+  .decisions li { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 24px; }
+  .decisions li.half { grid-column: auto; }
+  .decisions h3.label { margin: 0; }
+  .decisions .content { margin: 0; }
+
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .caption { margin: 8px 0 0; }
+
+  /* Efekt: zdanie | liczby */
+  .effect { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .stats { margin: 0; display: grid; gap: 24px; }
+  .stats dt { font-size: var(--h3); line-height: var(--h3-lh); font-weight: 600; color: var(--fg); }
+  .stats dd { margin: 0; }
+
+  /* Następny projekt */
+  .next { position: relative; padding-top: var(--space-section); padding-bottom: var(--space-section); }
+  .next::before {
+    content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: calc(min(100%, var(--max) + 2 * var(--pad)) - 2 * var(--pad)); border-top: 1px solid var(--line);
+  }
+  .next .eyebrow { margin: 0 0 8px; }
+  .next a { display: inline-block; font-weight: 600; color: var(--fg); text-decoration: none; }
+  .next a:hover { color: var(--fg-2); }
+
+  @media (max-width: 960px) {
+    .decisions { grid-template-columns: 1fr; }
+    .decisions li.half { grid-column: 1 / -1; }
+    .gallery { grid-template-columns: 1fr; }
+    .effect { grid-template-columns: 1fr; }
+  }
+</style>

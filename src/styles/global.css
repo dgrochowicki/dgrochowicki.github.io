@@ -140,6 +140,14 @@ ul, ol { margin: 0; padding: 0; }
   height: var(--control-h); padding: 0 20px; border-radius: 999px; border: 1px solid var(--line-control);
   font-weight: 600; font-size: var(--text-m); line-height: var(--text-m-lh); text-decoration: none; color: var(--fg-1); transition: .15s;
 }
+/* Mały przycisk (EN, motyw, powrót): jeden komponent w headerze, stopce i case study */
+.btn-s {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  min-width: var(--control-h-s); height: var(--control-h-s); padding: 0 8px; border: 1px solid var(--line); border-radius: 999px;
+  background: none; color: var(--fg-2); font: 500 var(--text-s)/var(--text-s-lh) var(--font); text-decoration: none; cursor: pointer; transition: .15s;
+}
+.btn-s:hover { color: var(--fg-1); background: var(--bg-soft); }
+.btn-s svg { width: 16px; height: 16px; }
 .btn.primary { background: var(--fg); border-color: var(--fg); color: color-mix(in srgb, var(--bg) 90%, transparent); }
 .btn:hover { transform: translateY(-1px); }
 /* Hover: secondary dostaje delikatne tło, primary lekko jaśnieje. Żaden nie zmienia się w drugi */

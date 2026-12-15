@@ -1,0 +1,187 @@
+import type { L10n } from '../lib/i18n';
+
+/**
+ * Case studies w nowym szablonie (redesign): strona składa się z bloków w dowolnej kolejności.
+ * Obrazy: klucze w src/img/ bez rozszerzenia. Brakujący obraz = szary placeholder z nazwą klucza.
+ * W tekstach **tak** daje pogrubienie.
+ *
+ * Bloki:
+ *  text       etykieta | (pogrubione zdanie) + akapity
+ *  items      etykieta | lista: tytuł + opis
+ *  statement  etykieta | jedno duże zdanie (h3)
+ *  image      obraz na całą szerokość (opcjonalny podpis)
+ *  decisions  etykieta, potem decyzje: obraz, pod nim tytuł | opis; half = dwie obok siebie
+ *  gallery    kilka obrazów w rzędzie + podpis
+ *  effect     etykieta | duże zdanie | liczby
+ *  lesson     wniosek (jak w case'ach Tidio)
+ *  divider: linia nad blokiem
+ */
+export type Block = { divider?: boolean } & (
+  | { type: 'text'; label: string; lead?: string; text: string[] }
+  | { type: 'items'; label: string; items: { title: string; text: string }[] }
+  | { type: 'statement'; label: string; text: string }
+  | { type: 'image'; image: string; caption?: string }
+  | { type: 'decisions'; label: string; items: { title: string; text: string; image: string; half?: boolean }[] }
+  | { type: 'gallery'; images: string[]; caption?: string }
+  | { type: 'effect'; label: string; text: string; stats: { value: string; label: string }[] }
+  | { type: 'lesson'; text: string }
+);
+
+export type StudyContent = {
+  /** Eyebrow nad tytułem (Geist Mono) */
+  label: string;
+  title: string;
+  summary: string;
+  /** Rząd pod leadem: tytuł z kreską + wartość */
+  meta: { title: string; text: string }[];
+  blocks: Block[];
+};
+export type Study = {
+  slug: string;
+  cover: string;
+  /** Następny projekt na dole strony */
+  next: { href: string; title: string };
+  content: L10n<StudyContent>;
+};
+
+const cr = 'studies/child-reward';
+
+export const studies: Study[] = [
+  {
+    slug: 'child-reward',
+    cover: `${cr}/cover`,
+    next: { href: 'portfolio/coresender', title: 'Coresender' },
+    content: {
+      pl: {
+        label: 'Mobile app · iOS i Android',
+        title: 'Child Reward: aplikacja mobilna do obowiązków, rutyn i nagród dla dzieci.',
+        summary: 'Aplikacja dla rodzin, w której dziecko zbiera gwiazdki za domowe zadania i wymienia je na nagrody. Odpowiadałem za projekt produktu, strukturę, przepływy, interfejs, identyfikację i ilustrowane postacie.',
+        meta: [
+          { title: 'Moja rola', text: 'Product / UI designer' },
+          { title: 'Zespół', text: 'Projektant, Developer' },
+          { title: 'Klient', text: 'Bartosz Smyk' },
+          { title: 'Data', text: '2019' },
+        ],
+        blocks: [
+          {
+            type: 'text',
+            label: 'Kontekst i background',
+            lead: 'Klient miał prototyp. Potrzebował produktu.',
+            text: ['Bartosz przyszedł z wireframe’ami i działającym MVP. Logika była gotowa: zadania, gwiazdki, nagrody. Brakowało projektu, który zamieni ją w aplikację gotową do sklepów.'],
+          },
+          { type: 'image', image: `${cr}/prototype` },
+          {
+            type: 'text',
+            label: 'Problem',
+            lead: 'Tabelka z naklejkami działa tydzień. Prototyp przeniósł ją do telefonu.',
+            text: [
+              'Rodzice motywują dzieci tabelkami i obietnicami nagród. Po kilku dniach wszystko zależy od tego, czy **rodzic pamięta, przypomina i liczy**. Dziecko nie widzi, ile mu brakuje do nagrody, więc **motywacja gaśnie**.',
+              'Klient miał już działający prototyp, który liczył gwiazdki, ale był narzędziem dla dorosłych: tabele z całego tygodnia, sumy i wykresy. Dziecko, które miało być głównym bohaterem, w aplikacji właściwie nie istniało.',
+            ],
+          },
+          {
+            type: 'items',
+            divider: true,
+            label: 'Wyzwania',
+            items: [
+              { title: 'Dwóch użytkowników', text: 'Rodzic chce kontroli i szybkości, dziecko zabawy i nagrody. Jeden produkt, często jeden telefon.' },
+              { title: 'Dziecko, które nie czyta', text: 'Najmłodsi mają 3–4 lata. Wszystko, co ważne, musi działać przez obraz, kolor i ikonę.' },
+              { title: 'Rodzic bez czasu', text: 'Jeśli zadanie dodaje się dłużej niż tabelkę na lodówce, rodzic wróci do tabelki.' },
+            ],
+          },
+          { type: 'statement', divider: true, label: 'Cel', text: 'Kilka sekund dziennie dla rodzica. Powód do powrotu dla dziecka. Bez zmiany logiki, która już działała.' },
+          {
+            type: 'decisions',
+            divider: true,
+            label: 'Kluczowe decyzje',
+            items: [
+              { title: 'Dzień, nie tydzień.', text: 'Zamiast tabeli z siedmiu dni: dzieci z awatarami, liczbą gwiazdek i pierścieniem postępu, a pod spodem zadania na dziś. Rodzic w sekundę wie, co się dzieje, a dziecko widzi krótką listę, którą da się skończyć.', image: `${cr}/decision-1` },
+              { title: 'Zatwierdzenie jednym dotknięciem.', text: 'Kto, co i kiedy zrobił, z przyciskiem „Confirm”. Rodzic weryfikuje, ale nie liczy.', image: `${cr}/decision-2`, half: true },
+              { title: 'Zadanie w trzech dotknięciach.', text: 'Kategoria z ikoną, gotowa nazwa, suwak gwiazdek. Bez pustego formularza na start.', image: `${cr}/decision-3`, half: true },
+              { title: 'Nagrody, nie wypłata.', text: 'W prototypie sekcja nazywała się „Payout”, czyli wypłata. Zastąpiłem ją nagrodami z celem w gwiazdkach i statystykami postępu. Dziecko wie, po co się stara, a rodzic widzi, czy jest lepiej niż miesiąc temu.', image: `${cr}/decision-4` },
+            ],
+          },
+          { type: 'image', image: `${cr}/decision-5` },
+          { type: 'gallery', images: [`${cr}/avatars-1`, `${cr}/avatars-2`, `${cr}/icons`], caption: 'Avatary i ikony wykonane specjalnie do aplikacji' },
+          {
+            type: 'effect',
+            divider: true,
+            label: 'Efekt',
+            text: 'W sklepach od 2019. Rozwijana do dziś',
+            stats: [
+              { value: '100K+ pobrań', label: 'w Google Play' },
+              { value: '4,5', label: 'Google Play (ok. 1,2K ocen)' },
+              { value: '4,7', label: 'App Store' },
+              { value: '7 lat na rynku', label: 'rozwijana do dziś (wersja 6.x)' },
+            ],
+          },
+        ],
+      },
+      en: {
+        label: 'Mobile app · iOS and Android',
+        title: 'Child Reward: a mobile app for kids’ chores, routines and rewards.',
+        summary: 'An app for families where kids collect stars for chores and exchange them for rewards. I was responsible for product design, structure, flows, interface, visual identity and the illustrated characters.',
+        meta: [
+          { title: 'My role', text: 'Product / UI designer' },
+          { title: 'Team', text: 'Designer, Developer' },
+          { title: 'Client', text: 'Bartosz Smyk' },
+          { title: 'Date', text: '2019' },
+        ],
+        blocks: [
+          {
+            type: 'text',
+            label: 'Context and background',
+            lead: 'The client had a prototype. He needed a product.',
+            text: ['Bartosz came with wireframes and a working MVP. The logic was ready: tasks, stars, rewards. What was missing was a design that would turn it into an app ready for the stores.'],
+          },
+          { type: 'image', image: `${cr}/prototype` },
+          {
+            type: 'text',
+            label: 'Problem',
+            lead: 'A sticker chart works for a week. The prototype moved it to the phone.',
+            text: [
+              'Parents motivate kids with charts and promised rewards. After a few days everything depends on whether the **parent remembers, reminds and counts**. The child can’t see how far they are from the reward, so **motivation fades**.',
+              'The client already had a working prototype that counted stars, but it was a tool for adults: weekly tables, totals and charts. The child, who was meant to be the main character, barely existed in the app.',
+            ],
+          },
+          {
+            type: 'items',
+            divider: true,
+            label: 'Challenges',
+            items: [
+              { title: 'Two users', text: 'The parent wants control and speed, the child wants fun and rewards. One product, often one phone.' },
+              { title: 'A child who can’t read', text: 'The youngest users are 3–4 years old. Everything important has to work through image, colour and icon.' },
+              { title: 'A parent with no time', text: 'If adding a task takes longer than updating the chart on the fridge, the parent goes back to the chart.' },
+            ],
+          },
+          { type: 'statement', divider: true, label: 'Goal', text: 'A few seconds a day for the parent. A reason to come back for the child. Without changing the logic that already worked.' },
+          {
+            type: 'decisions',
+            divider: true,
+            label: 'Key decisions',
+            items: [
+              { title: 'A day, not a week.', text: 'Instead of a seven-day table: kids with avatars, star counts and a progress ring, with today’s tasks below. The parent knows what’s going on in a second, and the child sees a short list they can finish.', image: `${cr}/decision-1` },
+              { title: 'Approval in one tap.', text: 'Who did what and when, with a “Confirm” button. The parent verifies, but doesn’t count.', image: `${cr}/decision-2`, half: true },
+              { title: 'A task in three taps.', text: 'A category with an icon, a ready-made name, a star slider. No empty form to start with.', image: `${cr}/decision-3`, half: true },
+              { title: 'Rewards, not a payout.', text: 'In the prototype the section was called “Payout”. I replaced it with rewards that have a star goal, plus progress stats. The child knows what they’re working towards, and the parent sees whether it’s better than a month ago.', image: `${cr}/decision-4` },
+            ],
+          },
+          { type: 'image', image: `${cr}/decision-5` },
+          { type: 'gallery', images: [`${cr}/avatars-1`, `${cr}/avatars-2`, `${cr}/icons`], caption: 'Avatars and icons made specifically for the app' },
+          {
+            type: 'effect',
+            divider: true,
+            label: 'Outcome',
+            text: 'In the stores since 2019. Still being developed',
+            stats: [
+              { value: '100K+ downloads', label: 'on Google Play' },
+              { value: '4.5', label: 'Google Play (approx. 1.2K ratings)' },
+              { value: '4.7', label: 'App Store' },
+              { value: '7 years on the market', label: 'still developed (version 6.x)' },
+            ],
+          },
+        ],
+      },
+    },
+  },
+];

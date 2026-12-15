@@ -1,5 +1,7 @@
 ---
 import CasePage from '../../views/CasePage.astro';
+import StudyPage from '../../views/StudyPage.astro';
+import { studies } from '../../data/studies';
 import ProjectPage from '../../views/ProjectPage.astro';
 import EssayPage from '../../views/EssayPage.astro';
 import { essay } from '../../data/essay';
@@ -9,10 +11,12 @@ import { projects } from '../../data/projects';
 export function getStaticPaths() {
   return [
     ...cases.map((item) => ({ params: { slug: item.slug }, props: { kind: 'case' as const, item } })),
-    ...projects.map((item) => ({ params: { slug: item.slug }, props: { kind: 'project' as const, item } })),
+    ...studies.map((item) => ({ params: { slug: item.slug }, props: { kind: 'study' as const, item } })),
+    // Projekt z nowym case study (studies.ts) nie dostaje już starej strony galerii
+    ...projects.filter((p) => !studies.some((s) => s.slug === p.slug)).map((item) => ({ params: { slug: item.slug }, props: { kind: 'project' as const, item } })),
     { params: { slug: essay.slug }, props: { kind: 'essay' as const, item: essay } },
   ];
 }
 const { kind, item } = Astro.props as any;
 ---
-{kind === 'case' ? <CasePage lang="pl" item={item} /> : kind === 'essay' ? <EssayPage lang="pl" /> : <ProjectPage lang="pl" item={item} />}
+{kind === 'study' ? <StudyPage lang="pl" item={item} /> : kind === 'case' ? <CasePage lang="pl" item={item} /> : kind === 'essay' ? <EssayPage lang="pl" /> : <ProjectPage lang="pl" item={item} />}

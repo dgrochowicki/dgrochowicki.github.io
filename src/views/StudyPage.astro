@@ -129,6 +129,8 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
   .hero h1 { max-width: 1000px; }
   .hero .lead { margin: 24px 0 0; max-width: 800px; }
   .meta { padding: var(--space-section) 0; }
+  /* Meta ma krótkie wartości: na mobile zawsze po 2 w wierszu */
+  @media (max-width: 600px) { .meta :global(.facts) { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; } }
 
   /* Obrazy: zaokrąglony kadr; placeholder, dopóki nie ma pliku */
   .pic :global(.fig a) { border-radius: var(--radius); overflow: hidden; }

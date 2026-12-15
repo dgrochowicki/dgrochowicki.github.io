@@ -88,7 +88,7 @@ const [lyro, ...rest] = featured;
         <h2>{s.archive.title}</h2>
         <div class="head-row"><p>{s.archive.text}</p></div>
       </header>
-      <Facts items={archiveFacts[lang]} />
+      <div class="archive-facts"><Facts items={archiveFacts[lang]} /></div>
       <div class="tiles games">{archiveGames.map((g) => <Tile item={g} lang={lang} />)}</div>
     </div>
   </section>
@@ -152,6 +152,8 @@ const [lyro, ...rest] = featured;
 
   /* Kafle 2:1 (więcej projektów) i 1:2 (gry) */
   .tiles { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+  /* Fakty w archiwum: dodatkowe 24 px nad i pod (razem z gap 40 daje 64) */
+  .archive-facts { padding: 24px 0; }
   .tiles.games { grid-template-columns: 1fr 2fr; margin-top: 40px; }
   @media (max-width: 960px) { .tiles, .tiles.games { grid-template-columns: 1fr; } }
 

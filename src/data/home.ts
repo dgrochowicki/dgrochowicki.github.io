@@ -13,7 +13,7 @@ export const hero: L10n<{ eyebrow: string; title: string[]; lead: string; primar
     lead: 'Łączę potrzeby użytkowników z tym, co da się realnie zbudować, od pierwszego researchu po gotowy interfejs.',
     primary: 'Moje projekty',
     secondary: 'LinkedIn',
-    portrait: 'Portret Dominika Grochowickiego ze znaków ASCII',
+    portrait: 'Portret Dominika Grochowickiego',
   },
   en: {
     eyebrow: 'Product Designer · UX/UI',
@@ -21,7 +21,7 @@ export const hero: L10n<{ eyebrow: string; title: string[]; lead: string; primar
     lead: 'I connect what users need with what can realistically be built, from early research to the shipped interface.',
     primary: 'My work',
     secondary: 'LinkedIn',
-    portrait: 'ASCII portrait of Dominik Grochowicki',
+    portrait: 'Portrait of Dominik Grochowicki',
   },
 };
 
@@ -108,8 +108,8 @@ export const featured: Featured[] = [
     image: 'home/child-reward',
     frame: 'cover',
     content: {
-      pl: { meta: 'Smyk · 2020', title: 'Child Reward: aplikacja mobilna do obowiązków, rutyn i nagród dla dzieci', tags: 'iOS, Android · 1.2K+ pobrań · 4,4 w Google Play' },
-      en: { meta: 'Smyk · 2020', title: 'Child Reward: a mobile app for chores, routines and rewards for kids', tags: 'iOS, Android · 1.2K+ downloads · 4.4 on Google Play' },
+      pl: { meta: 'Smyk · 2020', title: 'Child Reward: aplikacja mobilna do obowiązków, rutyn i nagród dla dzieci', tags: 'iOS, Android · 100K+ pobrań · 4,5 w Google Play · 4,7 w App Store' },
+      en: { meta: 'Smyk · 2020', title: 'Child Reward: a mobile app for chores, routines and rewards for kids', tags: 'iOS, Android · 100K+ downloads · 4.5 on Google Play · 4.7 on the App Store' },
     },
   },
 ];
@@ -133,12 +133,12 @@ export const moreProjects: TileItem[] = [
 
 export const archiveFacts: L10n<Fact[]> = {
   pl: [
-    { title: '17 tytułów', text: "przez [X] lat tworzyłem sprite'y, grafiki i animacje do 17 gier" },
+    { title: '17 tytułów', text: "przez 8 lat (2001–2009) tworzyłem sprite'y, grafiki i animacje do 17 gier" },
     { title: '2 studia', text: 'gry robiliśmy w małych zespołach: grafik, game designer, programista' },
     { title: 'J2ME, telefony komórkowe', text: 'ekrany od 128×128 do maks. 240×320 px' },
   ],
   en: [
-    { title: '17 titles', text: 'over [X] years I made sprites, graphics and animations for 17 games' },
+    { title: '17 titles', text: 'over 8 years (2001–2009) I made sprites, graphics and animations for 17 games' },
     { title: '2 studios', text: 'we made games in small teams: artist, game designer, programmer' },
     { title: 'J2ME, mobile phones', text: 'screens from 128×128 up to 240×320 px' },
   ],

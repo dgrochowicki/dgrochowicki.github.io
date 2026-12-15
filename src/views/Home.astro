@@ -5,6 +5,7 @@ import Contact from '../components/Contact.astro';
 import Facts from '../components/home/Facts.astro';
 import FeatureCard from '../components/home/FeatureCard.astro';
 import Tile from '../components/home/Tile.astro';
+import AsciiPortrait from '../components/home/AsciiPortrait.astro';
 import { principles } from '../data/about';
 import { hero, stats, sections, featured, tidioCases, moreProjects, archiveFacts, archiveGames } from '../data/home';
 import { href, type Lang } from '../lib/i18n';
@@ -30,9 +31,7 @@ const [lyro, ...rest] = featured;
           {site.linkedin && <a class="btn" href={site.linkedin} target="_blank" rel="noopener">{h.secondary}</a>}
         </div>
       </div>
-      <div class="portrait">
-        <Image src={img('home/hero-ascii')} alt={h.portrait} widths={[440, 590, 940]} sizes="(max-width: 960px) 440px, 590px" loading="eager" />
-      </div>
+      <div class="portrait"><AsciiPortrait label={h.portrait} /></div>
     </div>
   </section>
 
@@ -123,10 +122,6 @@ const [lyro, ...rest] = featured;
   .hero h1 { margin-top: 12px; }
   .lead { margin: 12px 0 0; color: var(--fg-2); max-width: 590px; }
   .hero .btns { margin-top: 24px; }
-  .portrait { aspect-ratio: 590 / 620; overflow: hidden; }
-  .portrait :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  /* Portret to czarne znaki na białym: w ciemnym motywie odwrócony, tło znika */
-  :global([data-theme='dark']) .portrait :global(img) { filter: invert(1); mix-blend-mode: screen; }
   @media (max-width: 960px) {
     .hero-grid { grid-template-columns: 1fr; }
     .portrait { order: -1; width: 100%; max-width: 440px; }

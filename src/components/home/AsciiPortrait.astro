@@ -1,0 +1,114 @@
+---
+/**
+ * Portret ze znaków ASCII rysowany na canvas (wg briefu i podglądu agenta).
+ * Źródło: src/img/home/portrait-avatar.png (przezroczyste tło, skala szarości).
+ * Wejście: znaki układają się z losowych symboli (~1,4 s, od góry). Kursor: w promieniu 70 px
+ * znaki się zmieniają i dostają kolor linku. Rysuje tylko, gdy coś się zmienia.
+ * prefers-reduced-motion: bez animacji i reakcji na kursor. Bez JS: statyczny obraz.
+ */
+import { Image } from 'astro:assets';
+import { img } from '../../lib/images';
+interface Props { label: string }
+const { label } = Astro.props;
+const src = img('home/portrait-avatar').src;
+---
+<div class="ascii" data-src={src}>
+  <canvas role="img" aria-label={label}></canvas>
+  <noscript><Image src={img('home/hero-ascii')} alt={label} widths={[440, 590, 940]} sizes="(max-width: 960px) 440px, 590px" /></noscript>
+</div>
+<script>
+  const RAMP = " .'`,:;-~=+*xoO#%&@";
+  const GLY = '01<>/\\|{}[]*+#@%&$';
+  const root = document.documentElement;
+  document.querySelectorAll<HTMLElement>('.ascii').forEach((box) => {
+    const cv = box.querySelector('canvas')!;
+    const x = cv.getContext('2d')!;
+    const im = new Image();
+    im.src = box.dataset.src!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W = 0, H = 0, cols = 0, rows = 0, cw = 0, ch = 0, t0 = 0, raf = 0;
+    let mx = -1e4, my = -1e4;
+    let lum: Float32Array | null = null, rnd = new Float32Array(0);
+
+    function sample() {
+      const o = document.createElement('canvas');
+      o.width = cols; o.height = rows;
+      const k = o.getContext('2d', { willReadFrequently: true })!;
+      // Kadr „cover”, przesunięty w poziomie do 35% (twarz jest po lewej stronie zdjęcia)
+      const ia = im.width / im.height, ta = W / H;
+      let sw = im.width, sh = im.height, sx = 0, sy = 0;
+      if (ia > ta) { sw = im.height * ta; sx = (im.width - sw) * 0.35; } else { sh = im.width / ta; sy = (im.height - sh) * 0.2; }
+      k.drawImage(im, sx, sy, sw, sh, 0, 0, cols, rows);
+      const d = k.getImageData(0, 0, cols, rows).data;
+      lum = new Float32Array(cols * rows);
+      for (let i = 0; i < lum.length; i++) {
+        let v = d[i * 4] / 255;
+        v = Math.min(1, Math.max(0, (v - 0.2) / 0.72));
+        lum[i] = d[i * 4 + 3] < 110 ? -1 : v * v * (3 - 2 * v);
+      }
+    }
+    function setup() {
+      const r = cv.getBoundingClientRect();
+      if (!r.width) return;
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      W = r.width; H = r.height;
+      cv.width = W * dpr; cv.height = H * dpr;
+      x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cols = Math.round(W / 5.6); cw = W / cols; ch = cw / 0.56; rows = Math.ceil(H / ch);
+      sample();
+      rnd = new Float32Array(cols * rows).map(Math.random);
+      t0 = reduce ? -1e9 : performance.now();
+      loop();
+    }
+    function draw(now: number) {
+      if (!lum) return false;
+      const p = Math.min(1, (now - t0) / 1400);
+      const cs = getComputedStyle(root);
+      const INK = cs.getPropertyValue('--fg').trim();
+      const MUT = cs.getPropertyValue('--fg-2').trim();
+      const ACC = cs.getPropertyValue('--link').trim();
+      const dark = root.dataset.theme === 'dark';
+      x.clearRect(0, 0, W, H);
+      x.font = `400 ${ch * 0.92}px 'Geist Mono', monospace`;
+      x.textBaseline = 'top';
+      let active = p < 1;
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const i = r * cols + c, v = lum[i];
+        if (v < 0) continue;
+        const fade = Math.min(1, (1 - r / rows) / 0.28); // dolne 28% rozpływa się w pojedyncze znaki
+        if (fade < 1 && rnd[i] > fade * 1.1) continue;
+        const k = Math.round((dark ? v : 1 - v) * fade * (RAMP.length - 1));
+        const px = c * cw, py = r * ch;
+        const dd = Math.hypot(px + cw / 2 - mx, py + ch / 2 - my);
+        const near = dd < 70 ? 1 - dd / 70 : 0;
+        if (k <= 0 && !near) continue;
+        let s = RAMP[k];
+        if (!(p >= 1 || rnd[i] < p * 1.25 - (r / rows) * 0.25)) { s = GLY[(Math.random() * GLY.length) | 0]; x.fillStyle = MUT; }
+        else if (near) { active = true; if (Math.random() < near * 0.6) s = GLY[(Math.random() * GLY.length) | 0]; x.fillStyle = near > 0.35 ? ACC : INK; }
+        else x.fillStyle = INK;
+        x.fillText(s, px, py);
+      }
+      return active;
+    }
+    function loop() {
+      cancelAnimationFrame(raf);
+      const f = (n: number) => { if (draw(n)) raf = requestAnimationFrame(f); };
+      raf = requestAnimationFrame(f);
+    }
+    if (!reduce) {
+      cv.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; loop(); });
+      cv.addEventListener('pointerleave', () => { mx = my = -1e4; loop(); });
+    }
+    im.onload = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(setup);
+    let rt = 0;
+    addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(() => lum && setup(), 150); });
+    // Zmiana motywu (przełącznik w stopce albo ustawienie systemu): przerysuj w nowych kolorach
+    new MutationObserver(() => loop()).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  });
+</script>
+<style>
+  .ascii { position: relative; aspect-ratio: 590 / 620; }
+  canvas { display: block; width: 100%; height: 100%; }
+  .ascii :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  :global([data-theme='dark']) .ascii :global(img) { filter: invert(1); mix-blend-mode: screen; }
+</style>

@@ -124,8 +124,13 @@ export const studies: Study[] = [
               { value: '7 lat na rynku', label: 'rozwijana do dziś (wersja 6.x)' },
             ],
           },
-          // Opinie z Google Play: wkleić prawdziwe (dopóki lista jest pusta, sekcja się nie pokazuje)
-          { type: 'reviews', divider: true, label: 'Opinie', items: [] },
+          // Opinie z Google Play: PLACEHOLDERY do podglądu układu. Podmienić na prawdziwe przed merge do main (pusta lista = sekcja ukryta)
+          { type: 'reviews', divider: true, label: 'Opinie', items: [
+            { stars: 5, text: '[PLACEHOLDER] Tu będzie treść opinii z Google Play, wklejona dosłownie. Krótsza albo dłuższa, karta dopasuje wysokość.', author: '[Autor]', source: 'Google Play', date: '[data]' },
+            { stars: 5, text: '[PLACEHOLDER] Druga opinia. Najlepiej 2–4 zdania, konkretne: co dziecko lub rodzic zyskał.', author: '[Autor]', source: 'Google Play', date: '[data]' },
+            { stars: 5, text: '[PLACEHOLDER] Trzecia opinia.', author: '[Autor]', source: 'Google Play', date: '[data]' },
+            { stars: 5, text: '[PLACEHOLDER] Czwarta opinia. Parzysta liczba wypełnia oba rzędy.', author: '[Autor]', source: 'Google Play', date: '[data]' },
+          ] },
         ],
       },
       en: {
@@ -192,7 +197,12 @@ export const studies: Study[] = [
               { value: '7 years on the market', label: 'still developed (version 6.x)' },
             ],
           },
-          { type: 'reviews', divider: true, label: 'Reviews', items: [] },
+          { type: 'reviews', divider: true, label: 'Reviews', items: [
+            { stars: 5, text: '[PLACEHOLDER] The Google Play review goes here, verbatim. Short or long, the card adapts.', author: '[Author]', source: 'Google Play', date: '[date]' },
+            { stars: 5, text: '[PLACEHOLDER] Second review. Ideally 2–4 specific sentences.', author: '[Author]', source: 'Google Play', date: '[date]' },
+            { stars: 5, text: '[PLACEHOLDER] Third review.', author: '[Author]', source: 'Google Play', date: '[date]' },
+            { stars: 5, text: '[PLACEHOLDER] Fourth review. An even number fills both rows.', author: '[Author]', source: 'Google Play', date: '[date]' },
+          ] },
         ],
       },
     },

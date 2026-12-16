@@ -94,11 +94,11 @@ const ogImage = new URL(asset('og.png'), siteUrl).href;
       </div>
     </footer>
 
-    <dialog id="lightbox" aria-label="Podgląd obrazu">
-      <button class="lb-close" aria-label={t.close}>×</button>
-      <button class="lb-nav lb-prev" aria-label={t.prev}>‹</button>
+    <dialog id="lightbox" aria-label="Podgląd obrazu" autofocus>
+      <button class="lb-close" type="button" aria-label={t.close}><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button>
+      <button class="lb-nav lb-prev" type="button" aria-label={t.prev}><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z"/></svg></button>
       <img alt="" />
-      <button class="lb-nav lb-next" aria-label={t.next}>›</button>
+      <button class="lb-nav lb-next" type="button" aria-label={t.next}><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button>
       <p class="lb-cap"></p>
     </dialog>
 
@@ -195,11 +195,14 @@ const ogImage = new URL(asset('og.png'), siteUrl).href;
   dialog img { max-width: 94vw; max-height: 86vh; width: auto; border-radius: 8px; cursor: zoom-out; }
   .lb-cap { position: fixed; bottom: 16px; left: 0; right: 0; text-align: center; color: rgb(255 255 255 / 0.7); font-size: var(--text-m); line-height: var(--text-m-lh); margin: 0; }
   .lb-close, .lb-nav {
-    position: fixed; background: rgba(255,255,255,.12); color: #fff; border: 0; cursor: pointer;
-    width: 44px; height: 44px; border-radius: 999px; font-size: var(--h4); line-height: var(--h4-lh);
+    position: fixed; display: grid; place-items: center; padding: 0; background: rgb(255 255 255 / 0.12); color: #fff; border: 0; cursor: pointer;
+    width: var(--control-h); height: var(--control-h); border-radius: 999px;
   }
+  .lb-close svg, .lb-nav svg { width: 16px; height: 16px; } /* Phosphor Bold (X, ArrowLeft/Right), jak w modalu gier */
+  .lb-close:hover, .lb-nav:hover { background: rgb(255 255 255 / 0.2); }
+  dialog:focus { outline: none; } /* fokus startowy na dialogu, nie na X */
   .lb-close { top: 16px; right: 16px; }
-  .lb-prev { left: 16px; top: 50%; }
-  .lb-next { right: 16px; top: 50%; }
+  .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+  .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
   dialog.single .lb-nav { display: none; }
 </style>

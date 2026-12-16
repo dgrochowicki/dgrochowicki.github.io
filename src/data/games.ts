@@ -128,7 +128,6 @@ export const games: Game[] = [
     ),
     anims: [
       { file: 'gill-walk', label: g('Gill, chód', 'Gill, walk') },
-      { file: 'gill-run', label: g('Gill, bieg', 'Gill, run') },
       { file: 'gill-sweep', label: g('Gill, zamiatanie', 'Gill, sweeping') },
       { file: 'gill-swing', label: g('Gill, cios miotłą', 'Gill, broom swing') },
       { file: 'gill-fall', label: g('Gill, upadek', 'Gill, fall') },

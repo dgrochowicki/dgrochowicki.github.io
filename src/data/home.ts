@@ -58,7 +58,7 @@ export const sections: L10n<{
     archive: {
       eyebrow: 'Archiwum · 2001–2009',
       title: 'Zaczynałem od pikseli.',
-      text: 'Przez 8 lat robiłem sprite’y, grafiki i animacje do 17 gier w Javie na telefony z klawiaturą, zanim pojawiły się smartfony. Ekrany miały od 128 do 240 pikseli szerokości, a cała gra musiała się zmieścić w pliku liczonym w kilobajtach. Każdy piksel był decyzją projektową.',
+      text: 'Przez 8 lat robiłem sprite’y, grafiki i animacje do 18 gier w Javie na telefony z klawiaturą, zanim pojawiły się smartfony. Ekrany miały od 128 do 240 pikseli szerokości, a cała gra musiała się zmieścić w pliku liczonym w kilobajtach. Każdy piksel był decyzją projektową.',
       scale: 'Wszystkie grafiki są powiększone. Oryginalne ekrany miały od 128 × 128 do 240 × 320 pikseli.',
       all: 'Wszystkie gry →',
     },
@@ -72,7 +72,7 @@ export const sections: L10n<{
     archive: {
       eyebrow: 'Archive · 2001–2009',
       title: 'I started with pixels.',
-      text: 'For 8 years I made sprites, graphics and animations for 17 Java games on keypad phones, before smartphones arrived. Screens were 128 to 240 pixels wide, and the whole game had to fit in a file measured in kilobytes. Every pixel was a design decision.',
+      text: 'For 8 years I made sprites, graphics and animations for 18 Java games on keypad phones, before smartphones arrived. Screens were 128 to 240 pixels wide, and the whole game had to fit in a file measured in kilobytes. Every pixel was a design decision.',
       scale: 'All graphics are enlarged. The original screens ranged from 128 × 128 to 240 × 320 pixels.',
       all: 'All games →',
     },
@@ -136,12 +136,12 @@ export const moreProjects: TileItem[] = [
 
 export const archiveFacts: L10n<Fact[]> = {
   pl: [
-    { title: '17 tytułów', text: "przez 8 lat (2001–2009) tworzyłem sprite'y, grafiki i animacje do 17 gier" },
+    { title: '18 tytułów', text: "przez 8 lat (2001–2009) tworzyłem sprite'y, grafiki i animacje do 18 gier" },
     { title: '2 studia', text: 'gry robiliśmy w małych zespołach: grafik, game designer, programista' },
     { title: 'J2ME, telefony komórkowe', text: 'ekrany od 128×128 do maks. 240×320 px' },
   ],
   en: [
-    { title: '17 titles', text: 'over 8 years (2001–2009) I made sprites, graphics and animations for 17 games' },
+    { title: '18 titles', text: 'over 8 years (2001–2009) I made sprites, graphics and animations for 18 games' },
     { title: '2 studios', text: 'we made games in small teams: artist, game designer, programmer' },
     { title: 'J2ME, mobile phones', text: 'screens from 128×128 up to 240×320 px' },
   ],

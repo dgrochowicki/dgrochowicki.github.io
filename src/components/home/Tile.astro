@@ -33,6 +33,7 @@ const src = img(item.image);
   /* Karty archiwum gier (4 w rzędzie): mniejszy tytuł, żeby długie nazwy z rokiem się mieściły */
   .small { padding: 24px; }
   .small strong { font-size: var(--text-l); line-height: var(--text-l-lh); }
+  .small::after { background: linear-gradient(180deg, transparent 40%, rgb(4 4 4 / 0.8)); } /* jasne ekrany gier: ciemniejszy gradient pod podpisem */
   a.tile:hover :global(img), a.tile:hover img, button.tile:hover img { transform: scale(1.02); }
   button.tile { width: 100%; border: 0; font: inherit; text-align: left; cursor: pointer; }
   @media (prefers-reduced-motion: reduce) { .tile :global(img), .tile img { transition: none; } }

@@ -54,7 +54,7 @@ const facts = (x: (typeof games)[number]) => [
               <h2>{withYear(x.title, x.slug)}</h2>
               {x.text && <p class="text">{x.text[lang]}</p>}
             </div>
-            <button class="close" type="button" data-close aria-label={L.close}><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
+            <button class="close" type="button" data-close aria-label={L.close}><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button>
           </header>
           <Facts items={facts(x)} />
           <div class="group">
@@ -65,8 +65,8 @@ const facts = (x: (typeof games)[number]) => [
               })}
             </div>
             <div class="nav" data-nav>
-              <button class="btn-s" type="button" data-step="-1" aria-label={L.prev}><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg></button>
-              <button class="btn-s" type="button" data-step="1" aria-label={L.next}><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button>
+              <button class="btn-s" type="button" data-step="-1" aria-label={L.prev}><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z"/></svg></button>
+              <button class="btn-s" type="button" data-step="1" aria-label={L.next}><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button>
             </div>
           </div>
           {x.anims && (

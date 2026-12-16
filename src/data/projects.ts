@@ -18,6 +18,22 @@ export const categories: Record<Category, L10n> = {
 
 export const projects: Project[] = [
   {
+    slug: 'aurora-now',
+    title: 'Aurora Now',
+    category: 'lab',
+    url: 'https://dgrochowicki.github.io/Aurora/',
+    content: {
+      pl: {
+        summary: 'Aplikacja do prognozowania zorzy polarnej.',
+        text: 'Projekt, który powstał z własnej potrzeby: aplikacja śledząca warunki do obserwacji zorzy z dowolnego miejsca na Ziemi: aktywność zorzy, magnetometr, indeks Kp, wiatr słoneczny, zachmurzenie i jasność nieba.',
+      },
+      en: {
+        summary: 'An app for forecasting the northern lights.',
+        text: 'A side project born out of a personal need: an app that tracks aurora viewing conditions from anywhere on Earth: aurora activity, magnetometer, Kp index, solar wind, cloud cover and sky brightness.',
+      },
+    },
+  },
+  {
     slug: 'coresender',
     title: 'Coresender',
     category: 'product',
@@ -59,22 +75,6 @@ export const projects: Project[] = [
       en: {
         summary: 'A service status page.',
         text: 'A status page: API, web app and SMTP server availability, uptime history, incidents and time-to-inbox for popular mailbox providers.',
-      },
-    },
-  },
-  {
-    slug: 'aurora-now',
-    title: 'Aurora Now',
-    category: 'lab',
-    url: 'https://dgrochowicki.github.io/Aurora/',
-    content: {
-      pl: {
-        summary: 'Aplikacja do prognozowania zorzy polarnej.',
-        text: 'Projekt, który powstał z własnej potrzeby: aplikacja śledząca warunki do obserwacji zorzy z dowolnego miejsca na Ziemi: aktywność zorzy, magnetometr, indeks Kp, wiatr słoneczny, zachmurzenie i jasność nieba.',
-      },
-      en: {
-        summary: 'An app for forecasting the northern lights.',
-        text: 'A side project born out of a personal need: an app that tracks aurora viewing conditions from anywhere on Earth: aurora activity, magnetometer, Kp index, solar wind, cloud cover and sky brightness.',
       },
     },
   },

@@ -146,10 +146,10 @@ const facts = (x: (typeof games)[number]) => [
   .close:hover { background: var(--bg-soft); }
   .close svg { width: 16px; height: 16px; }
   .group { display: flex; flex-direction: column; gap: 12px; }
-  /* Karuzela ekranów: karty 248 × 360, obraz wypełnia kartę */
+  /* Karuzela ekranów: wszystkie karty jednego rozmiaru 252 × 336 (3:4 jak ekran 240 × 320), ekran wypełnia kartę; 4 karty mieszczą się w panelu */
   .row { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .row::-webkit-scrollbar { display: none; }
-  .card { flex: 0 0 248px; height: 360px; border-radius: var(--radius-s); overflow: hidden; background: var(--bg-soft); scroll-snap-align: start; }
+  .card { flex: 0 0 252px; aspect-ratio: 3 / 4; border-radius: var(--radius-s); overflow: hidden; background: var(--bg-soft); scroll-snap-align: start; }
   .card img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
   .nav { display: flex; gap: 8px; }
   .nav[hidden] { display: none; }
@@ -161,6 +161,6 @@ const facts = (x: (typeof games)[number]) => [
   @media (max-width: 600px) {
     .panel { padding: 24px; }
     .panel h2 { font-size: var(--h3); line-height: var(--h3-lh); }
-    .card { flex-basis: 200px; height: 292px; }
+    .card { flex-basis: 192px; }
   }
 </style>

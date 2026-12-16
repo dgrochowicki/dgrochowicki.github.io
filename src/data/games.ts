@@ -202,7 +202,7 @@ export const games: Game[] = [
       'Gra w kości przy stole w pirackiej tawernie, z dialogami między rozgrywkami. W polskiej wersji wydana jako Piracka szulerka.',
       'A dice game at a table in a pirate tavern, with dialogue between rounds. Released in Polish as Piracka szulerka.',
     ) },
-  { slug: '4x4-extreme-rally-3d', title: '4x4 Extreme Rally 3D', client: 'Gameleons', genre: racing, screens: 4,
+  { slug: '4x4-extreme-rally-3d', title: '4x4 Extreme Rally 3D', client: 'Gameleons', year: '2007', genre: racing, screens: 4,
     text: g(
       'Gra 4x4 Extreme Rally z 2006 roku, wydana w nowej odsłonie 3D. Dziś to nic nadzwyczajnego, ale wówczas 3D na telefonie komórkowym to był ogromny skok technologiczny. To były czasy PlayStation 2, a my mieliśmy do dyspozycji ekran 176 × 208 pikseli.',
       '4x4 Extreme Rally from 2006, released as a new 3D edition. Nothing special today, but back then 3D on a mobile phone was a huge technological leap. This was the PlayStation 2 era, and we had a 176 × 208 pixel screen to work with.',

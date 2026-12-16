@@ -101,16 +101,11 @@ export const experience: L10n<Job[]> = {
       text: 'UI/UX, branding, identyfikacja wizualna i materiały do druku. Klienci m.in.: inProjects, Werin, Teonite, Browar Rockmill, Salvada, Enterprise Logistics.',
     },
     {
-      company: 'Omnicorp',
+      // Ta sama firma: Lemon Demon Sp. z o.o. zmieniła nazwę na Omnicorp, więc jeden ciągły okres
+      company: 'Omnicorp, Lemon Demon Sp. z o.o.',
       role: 'Product Designer / UI/UX Designer',
-      years: '2019-2021',
-      text: 'Kompletny panel użytkownika (UI/UX) dla Coresender, platformy do wysyłania i monitorowania maili transakcyjnych i marketingowych przez SMTP i API.',
-    },
-    {
-      company: 'Lemon Demon Sp. z o.o.',
-      role: 'Graphic Designer / UI/UX Designer',
-      years: '2012-2019',
-      text: 'Interfejsy platform gamingowych, tradingowych, płatniczych i loterii online, portfel kryptowalutowy, panele użytkownika. Strony www, landing pages, identyfikacje wizualne i materiały marketingowe.',
+      years: '2012-2021',
+      text: 'Kompletny panel użytkownika (UI/UX) dla Coresender, platformy do wysyłania i monitorowania maili transakcyjnych i marketingowych przez SMTP i API. Wcześniej interfejsy platform gamingowych, tradingowych, płatniczych i loterii online, portfel kryptowalutowy, panele użytkownika, a także strony www, landing pages, identyfikacje wizualne i materiały marketingowe.',
     },
     {
       company: 'Deepline s.c.',
@@ -149,16 +144,10 @@ export const experience: L10n<Job[]> = {
       text: 'UI/UX, branding, visual identity and print. Clients include inProjects, Werin, Teonite, Rockmill Brewery, Salvada and Enterprise Logistics.',
     },
     {
-      company: 'Omnicorp',
+      company: 'Omnicorp, Lemon Demon Sp. z o.o.',
       role: 'Product Designer / UI/UX Designer',
-      years: '2019-2021',
-      text: 'Designed the complete user dashboard (UI/UX) for Coresender, a platform for sending and monitoring transactional and marketing email via SMTP and API.',
-    },
-    {
-      company: 'Lemon Demon Sp. z o.o.',
-      role: 'Graphic Designer / UI/UX Designer',
-      years: '2012-2019',
-      text: 'Interfaces for gaming, trading, payment and online lottery platforms, a crypto wallet and user dashboards. Websites, landing pages, visual identities and marketing materials.',
+      years: '2012-2021',
+      text: 'Designed the complete user dashboard (UI/UX) for Coresender, a platform for sending and monitoring transactional and marketing email via SMTP and API. Before that, interfaces for gaming, trading, payment and online lottery platforms, a crypto wallet and user dashboards, plus websites, landing pages, visual identities and marketing materials.',
     },
     {
       company: 'Deepline s.c.',

@@ -135,6 +135,9 @@ const facts = (x: (typeof games)[number]) => [
   /* Panel gry (Figma: Modal _game details) */
   .panel { width: min(1200px, calc(100vw - 2 * var(--pad))); max-height: calc(100vh - 2 * var(--pad)); padding: var(--space-inset) 56px; border: 0; border-radius: var(--radius); background: var(--bg); color: var(--fg-1); }
   .panel:focus, .panel:focus-visible { outline: none; } /* fokus na samym panelu po otwarciu, nie na przycisku */
+  /* Strona pod otwartym modalem się nie przewija; przewijanie panelu nie przechodzi na stronę */
+  :global(html:has(dialog.panel[open])) { overflow: hidden; }
+  .panel { overscroll-behavior: contain; }
   .panel::backdrop { background: rgb(4 4 4 / 0.7); }
   .panel article { display: flex; flex-direction: column; gap: 40px; }
   .panel article[hidden] { display: none; }

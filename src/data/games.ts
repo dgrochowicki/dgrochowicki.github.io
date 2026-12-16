@@ -173,7 +173,10 @@ export const games: Game[] = [
     text: g(
       'Mroczny hack and slash: pradawne zło budzi się po tysiącu lat snu. Dwie postacie do wyboru, mistrz miecza i czarnoksiężnik, 12 poziomów (cmentarze, lochy, zamki, świątynie), 25 rodzajów przeciwników z bossami, czary i kombosy rozwijane w trzech stopniach oraz tryb wspólnej gry przez Bluetooth.',
       'A dark hack and slash: an ancient evil wakes from a thousand-year sleep. Two playable characters, a sword master and a warlock, 12 levels (cemeteries, dungeons, castles, temples), 25 enemy types including bosses, spells and combos with three power levels, and a Bluetooth co-op mode.',
-    ) },
+    ),
+    anims: [
+      { file: 'warlock-attack', label: g('Czarownik, atak', 'Warlock, attack') },
+    ] },
   { slug: 'rabbit', title: 'Rabbit: Terror of the Wood', genre: g('Zręcznościowa', 'Arcade'), screens: 4 },
   { slug: 'raptor', title: 'Raptor: Heavy Squad', genre: g('Strzelanka', 'Shooter'), screens: 3 },
   { slug: 'world-volleyball', title: 'World Volleyball', client: 'Gameleons', genre: sport, screens: 3 },

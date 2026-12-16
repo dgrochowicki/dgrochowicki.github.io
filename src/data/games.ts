@@ -54,8 +54,8 @@ export const games: Game[] = [
   { slug: 'raptor', title: 'Raptor: Heavy Squad', genre: g('Strzelanka', 'Shooter'), screens: 3 },
   { slug: '4x4-extreme-rally-3d', title: '4x4 Extreme Rally 3D', client: 'Gameleons', genre: racing, screens: 4,
     text: g(
-      'Ta sama gra co 4x4 Extreme Rally z 2006 roku, wydana w nowej odsłonie 3D.',
-      'The same game as 4x4 Extreme Rally from 2006, released as a new 3D edition.',
+      'Gra 4x4 Extreme Rally z 2006 roku, wydana w nowej odsłonie 3D. Dziś to nic nadzwyczajnego, ale wówczas 3D na telefonie komórkowym to był ogromny skok technologiczny.',
+      '4x4 Extreme Rally from 2006, released as a new 3D edition. Nothing special today, but back then 3D on a mobile phone was a huge technological leap.',
     ) },
   { slug: 'rabbit', title: 'Rabbit: Terror of the Wood', genre: g('Zręcznościowa', 'Arcade'), screens: 4 },
   { slug: 'pirates-den', title: "Pirates' Den", client: 'Gameleons', year: '2008', genre: g('Gry karciane i w kości', 'Card and dice games'), screens: 4 },

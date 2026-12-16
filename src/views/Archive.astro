@@ -177,7 +177,7 @@ const facts = (x: (typeof games)[number]) => [
   .label { margin: 0; font-size: var(--text-m); line-height: var(--text-m-lh); font-weight: 600; }
   /* Animacje postaci: GIF-y ×2 z podpisem */
   .anims { list-style: none; display: flex; flex-wrap: wrap; gap: 24px; }
-  .anims li { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .anims li { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 8px; } /* animacje stoją na wspólnej linii, podpisy w jednym rzędzie */
   .anims img { image-rendering: pixelated; }
   .anims span { font-size: var(--text-s); line-height: var(--text-s-lh); color: var(--fg-2); }
   .sprites { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }

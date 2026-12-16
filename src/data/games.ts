@@ -63,7 +63,7 @@ export const games: Game[] = [
       { file: 'minigun', label: g('Minigun', 'Minigun') },
       { file: 'plasma', label: g('Działo plazmowe', 'Plasma gun') },
     ] },
-  { slug: 'bubu-2', title: 'Bubu 2: Power Pants', year: '2005', genre: platform, screens: 5,
+  { slug: 'bubu-2', title: 'Bubu 2: Power Pants', year: '2005', genre: platform, screens: 6,
     anims: [
       { file: 'bubu-walk', label: g('Bubu, chód', 'Bubu, walk') },
       { file: 'bubu-shoot', label: g('Bubu, strzał', 'Bubu, shot') },

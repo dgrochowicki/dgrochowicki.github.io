@@ -29,7 +29,7 @@ const platform = g('Platformówka', 'Platformer');
 const sport = g('Sport', 'Sports');
 
 export const games: Game[] = [
-  { slug: '4x4-extreme-rally-world-tour', title: '4x4 Extreme Rally World Tour', client: 'Gameleons', year: '2008', genre: racing, screens: 12, cover: 6,
+  { slug: '4x4-extreme-rally-world-tour', title: '4x4 Extreme Rally World Tour', client: 'Gameleons', year: '2008', genre: racing, screens: 12, cover: 12,
     anims: ['ATC', 'Archon', 'Couguar', 'Niccora', 'Watanable'].map((n) => ({ file: n.toLowerCase(), label: g(n, n) })),
     text: g(
       'Nowa odsłona 4x4 Extreme Rally, tym razem rajd dookoła świata. Trasy po szutrze i asfalcie z przejazdami kolejowymi, wyścigi nocą w świetle reflektorów, wybór i tuning samochodów oraz nitro.',
@@ -64,7 +64,7 @@ export const games: Game[] = [
       { file: 'minigun', label: g('Minigun', 'Minigun') },
       { file: 'plasma', label: g('Działo plazmowe', 'Plasma gun') },
     ] },
-  { slug: 'world-volleyball', title: 'World Volleyball', client: 'Gameleons', year: '2005', genre: sport, screens: 12, cover: 7,
+  { slug: 'world-volleyball', title: 'World Volleyball', client: 'Gameleons', year: '2005', genre: sport, screens: 12, cover: 2,
     text: g(
       'Najpierw powstała jedna podstawowa gra, a potem pod szyldem polskich reprezentacji wypuściliśmy osobne wydania: Siatkarskie Złotka z siatkarkami i Siatkarskie Orły z siatkarzami. Żeby zmieścić więcej drużyn i oszczędzić pamięć telefonu, narysowaliśmy tylko kilka animacji ciała, a na nie nakładaliśmy różne głowy. Drużyny różniły się strojami i twarzami zawodników.',
       'First we made one base game, then released separate editions branded with the Polish national teams: Siatkarskie Złotka with the women’s team and Siatkarskie Orły with the men’s. To fit more teams and save phone memory, we drew only a few body animations and put different heads on them. Teams differed by kit and by the players’ faces.',
@@ -124,7 +124,7 @@ export const games: Game[] = [
       { file: 'cage', label: g('Uwolnienie przyjaciela', 'Freeing a friend') },
       { file: 'poof', label: g('Bonus', 'Pick-up') },
     ] },
-  { slug: 'rabbit', title: 'Rabbit: Terror of the Wood', client: 'Gameleons', year: '2004', genre: g('Zręcznościowa ze skradaniem', 'Stealth arcade'), screens: 5, cover: 3,
+  { slug: 'rabbit', title: 'Rabbit: Terror of the Wood', client: 'Gameleons', year: '2004', genre: g('Zręcznościowa ze skradaniem', 'Stealth arcade'), screens: 5, cover: 4,
     text: g(
       'Po polsku Zając Postrach Lasu. Zając, który żadnemu zwierzakowi nie przepuści, musi z zaskoczenia „wejść w interakcję” z każdym zwierzęciem na planszy: lisem, niedźwiedziem, dzikiem, kurą i psem. Podchodzi je od tyłu, chowa się w krzakach i pilnuje paska zapału, bo gdy dojdzie do 100, pada. Każde zwierzę zachowuje się inaczej: lis się rozgląda, dzik szarżuje, a kury uciekają do kurnika i alarmują inne.',
       'Released in Polish as Zając Postrach Lasu. A hare who won’t let any animal pass has to sneak up and “interact” with every animal on the level: fox, bear, boar, hen and dog. He approaches from behind, hides in bushes and watches his eagerness meter, because at 100 he collapses. Each animal behaves differently: the fox looks around, the boar charges, and hens run to the coop and alert the others.',
@@ -149,7 +149,7 @@ export const games: Game[] = [
       { file: 'soldier-shoot', label: g('Żołnierz, strzał', 'Soldier, shooting') },
       { file: 'soldier-bazooka', label: g('Żołnierz z bazooką', 'Bazooka soldier') },
     ] },
-  { slug: '4x4-extreme-rally', title: '4x4 Extreme Rally', client: 'Gameleons', year: '2006', genre: racing, screens: 4, cover: 2,
+  { slug: '4x4-extreme-rally', title: '4x4 Extreme Rally', client: 'Gameleons', year: '2006', genre: racing, screens: 4, cover: 3,
     text: g(
       'Gra rajdowa z trzema trybami rozgrywki i 27 trasami w trzech malowniczych sceneriach. Cztery samochody z tuningiem, nawierzchnie, które zmieniają prowadzenie auta, dynamiczna pogoda, animowane tła i cienie. W trybie Bluetooth można ścigać się ze znajomymi.',
       'A rally game with three game modes and 27 tracks across three scenic settings. Four tunable cars, track surfaces that change how the car handles, dynamic weather, animated backgrounds and shadows. Bluetooth mode lets you race your friends.',
@@ -215,7 +215,7 @@ export const games: Game[] = [
     anims: [
       { file: 'warlock-attack', label: g('Glapharoc, atak', 'Glapharoc, attack') },
     ] },
-  { slug: 'euro-football', title: 'Euro Football', client: 'Gameleons', year: '2008', genre: sport, screens: 4, cover: 3,
+  { slug: 'euro-football', title: 'Euro Football', client: 'Gameleons', year: '2008', genre: sport, screens: 4, cover: 2,
     text: g(
       'Szybka piłka nożna widziana z góry. Zawodnicy mają pasek siły: wślizgi, podania, strzały i bieg z piłką go zużywają i zwiększają ryzyko kontuzji, a siła wraca, gdy zawodnik nie ma piłki. Formację można zmienić w przerwie, a mocno kontuzjowani i wyrzuceni z boiska już nie wracają, więc drużyna gra w osłabieniu do końca meczu. 16 drużyn, trzy tryby gry i mecze z innym graczem przez Bluetooth.',
       'Fast top-down football. Players have a stamina bar: slide tackles, passes, shots and running with the ball drain it and raise the risk of injury, and it recovers when the player is off the ball. The formation can be changed at the break, and badly injured or sent-off players don’t come back, so the team plays a man down until the final whistle. 16 teams, three game modes and matches against another player over Bluetooth.',

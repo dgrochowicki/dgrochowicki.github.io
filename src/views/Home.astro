@@ -69,6 +69,7 @@ const s = sections[lang];
         <h2>{s.archive.title}</h2>
         <div class="head-row main"><p>{s.archive.text}</p></div>
       </header>
+      <p class="scale">{s.archive.scale}</p>
       <div class="tiles games">{archiveGames.map((g) => <Tile item={g} lang={lang} />)}</div>
       <a class="more after" href={href(lang === 'pl' ? 'archiwum' : 'archive', lang)}>{s.archive.all}</a>
     </div>
@@ -117,6 +118,7 @@ const s = sections[lang];
   .more { font-weight: 600; letter-spacing: var(--tracking); text-decoration: none; color: var(--fg-1); white-space: nowrap; }
   .more:hover { color: var(--fg-2); }
   .more.after { display: inline-block; margin-top: 40px; }
+  .scale { margin: 0 0 24px; color: var(--fg-2); font-size: var(--text-m); line-height: var(--text-m-lh); } /* informacja o powiększeniu grafik, tuż nad okładkami */
 
   /* Kafle 2:1 (więcej projektów) i 1:2 (gry) */
   .tiles { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }

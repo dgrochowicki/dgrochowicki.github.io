@@ -11,7 +11,7 @@ export type Project = { slug: string; title: string; category: Category; url?: s
 
 export const categories: Record<Category, L10n> = {
   product: { pl: 'Produkty / SaaS', en: 'Products / SaaS' },
-  fintech: { pl: 'Fintech / gaming', en: 'Fintech / gaming' },
+  fintech: { pl: 'Fintech / loterie', en: 'Fintech / lotteries' },
   web: { pl: 'Strony www', en: 'Websites' },
   games: { pl: 'Gry', en: 'Games' },
   lab: { pl: 'Projekty własne', en: 'Side projects' },

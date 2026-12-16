@@ -18,8 +18,8 @@ const { lang } = Astro.props;
 const pl = lang === 'pl';
 const a = sections[lang].archive;
 const L = pl
-  ? { note: 'Grafika, sprite’y i animacje: Dominik Grochowicki. Gry należą do wydawców, zrzuty pochodzą z archiwów w sieci.', close: 'Zamknij', prev: 'Poprzednie ekrany', next: 'Następne ekrany', sprites: 'Sprite’y', role: 'Rola', client: 'Klient', genre: 'Gatunek', platform: 'Platforma', roleDefault: 'Grafik gier, projektant UI' }
-  : { note: 'Graphics, sprites and animation: Dominik Grochowicki. The games belong to their publishers; screenshots come from archives online.', close: 'Close', prev: 'Previous screens', next: 'Next screens', sprites: 'Sprites', role: 'Role', client: 'Client', genre: 'Genre', platform: 'Platform', roleDefault: 'Game artist, UI designer' };
+  ? { note: 'Grafika, sprite’y i animacje: Dominik Grochowicki. Gry należą do wydawców, zrzuty pochodzą z archiwów w sieci.', close: 'Zamknij', prev: 'Poprzednie ekrany', next: 'Następne ekrany', sprites: 'Sprite’y', anims: 'Animacje', role: 'Rola', client: 'Klient', genre: 'Gatunek', platform: 'Platforma', roleDefault: 'Grafik gier, projektant UI' }
+  : { note: 'Graphics, sprites and animation: Dominik Grochowicki. The games belong to their publishers; screenshots come from archives online.', close: 'Close', prev: 'Previous screens', next: 'Next screens', sprites: 'Sprites', anims: 'Animation', role: 'Role', client: 'Client', genre: 'Genre', platform: 'Platform', roleDefault: 'Game artist, UI designer' };
 const src = (slug: string, n: number) => img(`games/${slug}/${String(n).padStart(2, '0')}`);
 const metaLine = (x: (typeof games)[number]) => [x.client, x.year, x.genre?.[lang]].filter(Boolean).join(' · ');
 const facts = (x: (typeof games)[number]) => [
@@ -68,6 +68,17 @@ const facts = (x: (typeof games)[number]) => [
               <button class="btn-s" type="button" data-step="1" aria-label={L.next}><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button>
             </div>
           </div>
+          {x.anims && (
+            <div class="group">
+              <h3 class="label">{L.anims}</h3>
+              <ul class="anims">
+                {x.anims.map((an) => {
+                  const m = img(`games/${x.slug}/anim/${an.file}`);
+                  return <li><img src={m.src} width={m.width * 2} height={m.height * 2} alt="" loading="lazy" /><span>{an.label[lang]}</span></li>;
+                })}
+              </ul>
+            </div>
+          )}
           {sprites.length > 0 && (
             <div class="group">
               <h3 class="label">{L.sprites}</h3>
@@ -159,6 +170,11 @@ const facts = (x: (typeof games)[number]) => [
   .nav .btn-s { padding: 0 16px; border-color: var(--line-control); }
   .nav .btn-s:disabled { opacity: 0.3; pointer-events: none; }
   .label { margin: 0; padding-bottom: 12px; border-bottom: 1px solid currentColor; font-size: var(--text-m); line-height: var(--text-m-lh); font-weight: 600; }
+  /* Animacje postaci: GIF-y ×2 z podpisem */
+  .anims { list-style: none; display: flex; flex-wrap: wrap; gap: 24px; }
+  .anims li { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .anims img { image-rendering: pixelated; }
+  .anims span { font-size: var(--text-s); line-height: var(--text-s-lh); color: var(--fg-2); }
   .sprites { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
   .sprites img { max-width: 100%; height: auto; image-rendering: pixelated; }
   @media (max-width: 600px) {

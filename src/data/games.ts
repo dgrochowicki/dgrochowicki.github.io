@@ -6,6 +6,7 @@ import type { L10n } from '../lib/i18n';
  * screens = liczba plików; 01 to obraz karty (kolejność kart = kolejność na liście).
  * Pola client, year, genre, role, platform i text są opcjonalne: puste się nie pokazują (role i platform mają domyślne). Opis (text) można dopisać później.
  * Sprite’y: src/img/games/<slug>/sprites/01.png… (w naturalnym rozmiarze, wykrywane automatycznie).
+ * Animacje: src/img/games/<slug>/anim/<file>.gif (przezroczyste, wycięte z arkuszy klatek), lista z podpisami w polu anims.
  */
 export type Game = {
   slug: string;
@@ -17,6 +18,7 @@ export type Game = {
   genre?: L10n;
   text?: L10n;
   screens: number;
+  anims?: { file: string; label: L10n }[];
 };
 
 const g = (pl: string, en: string): L10n => ({ pl, en });
@@ -26,7 +28,18 @@ const sport = g('Sport', 'Sports');
 
 export const games: Game[] = [
   { slug: '4x4-extreme-rally', title: '4x4 Extreme Rally', client: 'Gameleons', year: '2006', genre: racing, screens: 3 },
-  { slug: 'viki-vans', title: 'Viki Vans: Codename Prometheus', client: 'Gameleons', year: '2006', genre: g('Platformówka akcji', 'Action platformer'), screens: 1 },
+  { slug: 'viki-vans', title: 'Viki Vans: Codename Prometheus', client: 'Gameleons', year: '2006', genre: g('Platformówka akcji', 'Action platformer'), screens: 1,
+    anims: [
+      { file: 'run', label: g('Bieg', 'Run') },
+      { file: 'jump', label: g('Skok', 'Jump') },
+      { file: 'climb', label: g('Wspinaczka', 'Climb') },
+      { file: 'crawl', label: g('Czołganie', 'Crawl') },
+      { file: 'shoot', label: g('Strzał', 'Shoot') },
+      { file: 'shoot-crouch', label: g('Strzał z kucania', 'Crouch shot') },
+      { file: 'throw', label: g('Rzut granatem', 'Grenade throw') },
+      { file: 'throw-crouch', label: g('Rzut z kucania', 'Crouch throw') },
+      { file: 'death', label: g('Śmierć', 'Death') },
+    ] },
   { slug: 'mr-schizoo-2', title: 'Mr Schizoo 2', client: 'Gameleons', year: '2006', genre: platform, screens: 5 },
   { slug: 'piracka-szulerka', title: 'Piracka szulerka', genre: g('Gra w kości', 'Dice game'), screens: 3 },
   { slug: 'world-volleyball', title: 'World Volleyball', client: 'Gameleons', genre: sport, screens: 3 },

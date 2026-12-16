@@ -2,7 +2,7 @@ import type { ImageMetadata } from 'astro';
 
 // Wszystkie obrazy z src/img/ są wyszukiwane po ścieżce BEZ rozszerzenia,
 // więc np. src/img/tidio/hero.png możesz podmienić na hero.jpg / hero.webp.
-const files = import.meta.glob<{ default: ImageMetadata }>('/src/img/**/*.{png,jpg,jpeg,webp,avif}', {
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/img/**/*.{png,jpg,jpeg,webp,avif,gif}', {
   eager: true,
 });
 

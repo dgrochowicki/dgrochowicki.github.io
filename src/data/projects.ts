@@ -54,11 +54,11 @@ export const projects: Project[] = [
     category: 'product',
     content: {
       pl: {
-        summary: 'Fake SMTP dla zespołów deweloperskich.',
+        summary: 'Testowy serwer SMTP dla zespołów deweloperskich.',
         text: 'Usługa do testowania, podglądu i udostępniania maili wysyłanych ze środowisk developerskich i stagingowych. Interfejs aplikacji w wersji jasnej i ciemnej, kolory i typografia.',
       },
       en: {
-        summary: 'A fake SMTP service for development teams.',
+        summary: 'An SMTP testing service for development teams.',
         text: 'A service to test, view and share emails sent from development and staging environments. App UI in light and dark mode, colour and type system.',
       },
     },

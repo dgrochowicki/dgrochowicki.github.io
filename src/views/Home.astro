@@ -58,7 +58,7 @@ const s = sections[lang];
         <div class="head-row"><p>{s.more.text}</p></div>
       </header>
       <div class="tiles">{moreProjects.map((p) => <Tile item={p} lang={lang} />)}</div>
-      <a class="more after" href={`${href('portfolio', lang)}#projects`}>{s.more.all}</a>
+      <a class="more after" href={`${href('portfolio', lang)}#projects`}>{s.more.all}<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
     </div>
   </section>
 
@@ -71,7 +71,7 @@ const s = sections[lang];
       </header>
       <p class="scale"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Zm-12-80V80a12,12,0,0,1,24,0v52a12,12,0,0,1-24,0Zm28,40a16,16,0,1,1-16-16A16,16,0,0,1,144,172Z"/></svg><span>{s.archive.scale}</span></p>
       <div class="tiles games">{archiveGames.map((g) => <Tile item={g} lang={lang} />)}</div>
-      <a class="more after" href={href(lang === 'pl' ? 'archiwum' : 'archive', lang)}>{s.archive.all}</a>
+      <a class="more after" href={href(lang === 'pl' ? 'archiwum' : 'archive', lang)}>{s.archive.all}<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
     </div>
   </section>
 
@@ -117,7 +117,9 @@ const s = sections[lang];
   .head-row.main { color: var(--fg-1); } /* opis archiwum: tekst główny (jak w Figmie) */
   .more { font-weight: 600; letter-spacing: var(--tracking); text-decoration: none; color: var(--fg-1); white-space: nowrap; }
   .more:hover { color: var(--fg-2); }
-  .more.after { display: inline-block; margin-top: 40px; }
+  .more.after { display: inline-flex; align-items: center; gap: 8px; margin-top: 40px; }
+  .more svg { width: 16px; height: 16px; transition: transform .2s ease; } /* Phosphor ArrowRight Bold zamiast znaku → */
+  .more:hover svg { transform: translateX(4px); }
   .scale { display: flex; align-items: center; gap: 8px; margin: 0 0 24px; color: var(--fg-2); font-size: var(--text-m); line-height: var(--text-m-lh); } /* informacja o powiększeniu grafik, tuż nad okładkami */
   .scale svg { flex: none; width: 16px; height: 16px; }
 

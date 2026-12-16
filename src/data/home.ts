@@ -52,29 +52,29 @@ export const sections: L10n<{
   contact: { eyebrow: string };
 }> = {
   pl: {
-    featured: { title: 'Wybrane projekty', text: 'Trzy wybrane produkty, przy których odpowiadałem za całość: od struktury po interfejs.', all: 'Całe portfolio →' },
+    featured: { title: 'Wybrane projekty', text: 'Trzy wybrane produkty, przy których odpowiadałem za całość: od struktury po interfejs.', all: 'Całe portfolio' },
     tidioMore: 'Więcej przykładów dla Tidio',
-    more: { title: 'Więcej projektów', text: 'Fintech, SaaS, projekty własne', all: 'Całe portfolio →' },
+    more: { title: 'Więcej projektów', text: 'Fintech, SaaS, projekty własne', all: 'Całe portfolio' },
     archive: {
       eyebrow: 'Archiwum · 2001–2009',
       title: 'Zaczynałem od pikseli.',
       text: 'Przez 8 lat robiłem sprite’y, grafiki i animacje do 18 gier w Javie na telefony z klawiaturą, zanim pojawiły się smartfony. Ekrany miały od 128 do 240 pikseli szerokości, a cała gra musiała się zmieścić w pliku liczonym w kilobajtach. Każdy piksel był decyzją projektową.',
       scale: 'Wszystkie grafiki są powiększone. Oryginalne ekrany miały od 128 × 128 do 240 × 320 pikseli.',
-      all: 'Wszystkie gry →',
+      all: 'Wszystkie gry',
     },
     principles: { title: 'Czego możesz się spodziewać', text: 'Zasady, które wyniosłem z projektowania złożonych produktów.' },
     contact: { eyebrow: 'Kontakt' },
   },
   en: {
-    featured: { title: 'Selected work', text: 'Three products where I owned the whole thing: from structure to interface.', all: 'Full portfolio →' },
+    featured: { title: 'Selected work', text: 'Three products where I owned the whole thing: from structure to interface.', all: 'Full portfolio' },
     tidioMore: 'More from Tidio',
-    more: { title: 'More projects', text: 'Fintech, SaaS, side projects', all: 'Full portfolio →' },
+    more: { title: 'More projects', text: 'Fintech, SaaS, side projects', all: 'Full portfolio' },
     archive: {
       eyebrow: 'Archive · 2001–2009',
       title: 'I started with pixels.',
       text: 'For 8 years I made sprites, graphics and animations for 18 Java games on keypad phones, before smartphones arrived. Screens were 128 to 240 pixels wide, and the whole game had to fit in a file measured in kilobytes. Every pixel was a design decision.',
       scale: 'All graphics are enlarged. The original screens ranged from 128 × 128 to 240 × 320 pixels.',
-      all: 'All games →',
+      all: 'All games',
     },
     principles: { title: 'What to expect', text: 'Principles I took from designing complex products.' },
     contact: { eyebrow: 'Contact' },

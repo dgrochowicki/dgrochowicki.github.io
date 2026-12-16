@@ -8,6 +8,9 @@ import Figure from '../components/Figure.astro';
 import Facts from '../components/home/Facts.astro';
 import Screens from '../components/Screens.astro';
 import Gallery from '../components/Gallery.astro';
+import TidioCases from '../components/home/TidioCases.astro';
+import LyroIA from '../components/lyro/LyroIA.astro';
+import SuggestionsDemo from '../components/lyro/SuggestionsDemo.astro';
 import type { Study } from '../data/studies';
 import { hasImg } from '../lib/images';
 import { nextCase } from '../lib/caseOrder';
@@ -36,7 +39,7 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
     <div class="wrap">
       <div class="meta"><Facts items={c.meta} /></div>
       <div class="pic cover">
-        {hasImg(item.cover) ? <Figure src={item.cover} eager frame={false} /> : <div class="ph">{item.cover}</div>}
+        {item.coverScreens ? <Screens screens={[item.cover]} desktop /> : hasImg(item.cover) ? <Figure src={item.cover} eager frame={false} /> : <div class="ph">{item.cover}</div>}
       </div>
     </div>
 
@@ -77,10 +80,12 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
               {b.items.map((d) => (
                 <li class:list={{ half: d.half }}>
                   {d.screens && <Screens screens={d.screens} half={d.half} desktop={d.desktop} />}
+                  {d.widget === 'demo' && <SuggestionsDemo lang={lang} />}
+                  {d.widget === 'ia' && <LyroIA lang={lang} />}
                   {d.gallery && <div class="d-gallery"><Gallery images={d.gallery.images} caption={d.gallery.caption} /></div>}
                   {d.title && (
                     <div class="row">
-                      <h3 class="label">{d.title}</h3>
+                      <h3 class="label">{d.tag && <span class="d-tag">{d.tag}</span>}{d.title}</h3>
                       {d.text && <p class="content">{d.text}</p>}
                     </div>
                   )}
@@ -129,6 +134,15 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
             </div>
           </Fragment>
         )}
+        {b.type === 'cases' && (
+          <Fragment>
+            <div class="row cases-head">
+              <h2 class="label">{b.label}</h2>
+              {b.text && <p class="content">{b.text}</p>}
+            </div>
+            <TidioCases lang={lang} exclude={item.slug} />
+          </Fragment>
+        )}
         {b.type === 'lesson' && (
           <div class="row">
             <h2 class="label">{t.lesson}</h2>
@@ -149,6 +163,7 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
   /* Kolor projektu (tło kadrów z ekranami), po slugu */
   [data-study='child-reward'] { --tint: #fce6b9; }
   [data-study='coresender'] { --tint: #dee2e5; }
+  [data-study='lyro'] { --tint: #e0e7ff; }
 
   /* Hero: powrót, eyebrow, tytuł, lead */
   .hero { padding-top: var(--space-block); }
@@ -194,6 +209,9 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
   .decisions li.half { grid-column: auto; }
   .decisions h3.label { margin: 0; }
   .decisions .content { margin: 0; }
+  /* Etykieta etapu nad tytułem decyzji */
+  .d-tag { display: block; margin-bottom: 4px; font: 400 var(--text-m)/var(--text-m-lh) var(--mono); letter-spacing: 0; color: var(--fg-2); }
+  .cases-head { margin-bottom: 40px; }
 
 
   /* Efekt: po lewej etykieta i zdanie (12), po prawej liczby; dwie równe kolumny */

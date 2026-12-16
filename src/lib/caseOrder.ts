@@ -3,14 +3,20 @@ import { studies } from '../data/studies';
 import type { Lang } from './i18n';
 
 /**
- * Kolejność wszystkich case study (jak na stronie głównej): Tidio, Coresender, Child Reward, potem od początku.
- * „Następny case study” na dole każdego case'u prowadzi do kolejnego z tej listy.
+ * Kolejność case study. Duże projekty idą w pętli: Lyro → Coresender → Child Reward → Lyro.
+ * Mniejsze case'y Tidio idą po kolei, a po ostatnim przechodzimy do Coresendera.
  */
-export const caseOrder = [...cases.map((c) => c.slug), 'coresender', 'child-reward'];
+const main = ['lyro', 'coresender', 'child-reward'];
+const tidio = cases.map((c) => c.slug);
+export const caseOrder = [...main, ...tidio];
 
 export function nextCase(slug: string, lang: Lang): { slug: string; title: string; name: string } {
-  const i = caseOrder.indexOf(slug);
-  const nextSlug = caseOrder[(i + 1) % caseOrder.length];
+  let nextSlug: string;
+  if (main.includes(slug)) nextSlug = main[(main.indexOf(slug) + 1) % main.length];
+  else {
+    const i = tidio.indexOf(slug);
+    nextSlug = i >= 0 && i < tidio.length - 1 ? tidio[i + 1] : 'coresender';
+  }
   const study = studies.find((s) => s.slug === nextSlug);
   if (study) return { slug: nextSlug, title: study.content[lang].title, name: study.name };
   const c = cases.find((x) => x.slug === nextSlug)!;

@@ -54,16 +54,14 @@ const cats = (Object.keys(categories) as Category[]).filter((c) => list.some((p)
 
   <section class="section" id="projects">
     <div class="wrap">
-      <header class="head">
+      <header class="head has-filters">
         <h2>{L.more}</h2>
-        <div class="head-row">
-          <p>{L.moreText}</p>
-          <div class="filters" role="group">
-            <button class="tag active" data-filter="all">{t.all}</button>
-            {cats.map((c) => <button class="tag" data-filter={c}>{categories[c][lang]}</button>)}
-          </div>
-        </div>
+        <p>{L.moreText}</p>
       </header>
+      <div class="filters" role="group">
+        <button class="tag active" data-filter="all">{t.all}</button>
+        {cats.map((c) => <button class="tag" data-filter={c}>{categories[c][lang]}</button>)}
+      </div>
       <div class="grid3 projects collapsed">
         {list.map((p, n) => <div class:list={['pitem', { extra: n >= SHOW }]} data-cat={p.category}><ProjectCard item={p} lang={lang} /></div>)}
       </div>
@@ -96,10 +94,9 @@ const cats = (Object.keys(categories) as Category[]).filter((c) => list.some((p)
   .hero h1 { margin-top: 12px; }
   .lead { margin: 12px 0 0; color: var(--fg-1); max-width: 590px; }
 
-  /* Nagłówek sekcji jak na głównej: tytuł, pod nim opis (i filtry po prawej) */
+  /* Nagłówek sekcji jak na głównej: tytuł, pod nim opis; filtry w osobnym wierszu pod nagłówkiem */
   .head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 40px; }
   .head p { margin: 0; max-width: 800px; color: var(--fg-2); }
-  .head-row { display: flex; justify-content: space-between; align-items: start; gap: 16px 24px; flex-wrap: wrap; }
 
   .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 24px; }
   @media (max-width: 960px) { .grid3 { grid-template-columns: 1fr 1fr; } }
@@ -110,7 +107,8 @@ const cats = (Object.keys(categories) as Category[]).filter((c) => list.some((p)
   .more { display: flex; justify-content: center; margin-top: 40px; }
   .more .btn { background: transparent; color: var(--fg-1); font-family: inherit; cursor: pointer; }
   .more .btn:hover { background: var(--fg); color: var(--bg); }
-  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 40px; }
+  .has-filters { margin-bottom: 24px; } /* opis → filtry 24, filtry → karty 40 */
   .filters button { border: 1px solid transparent; cursor: pointer; font: inherit; font-size: var(--text-m); line-height: var(--text-m-lh); color: var(--fg-1); }
   .filters button.active { background: var(--fg); color: var(--bg); }
 </style>

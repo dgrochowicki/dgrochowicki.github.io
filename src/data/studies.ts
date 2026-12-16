@@ -16,13 +16,14 @@ import type { L10n } from '../lib/i18n';
  *  effect     etykieta | duże zdanie | liczby
  *  lesson     wniosek (jak w case'ach Tidio)
  *  reviews    etykieta, pod nią karty z opiniami w 4 kolumnach (pusta lista = sekcja ukryta)
+ *  cases      etykieta | opis, pod spodem rząd case'ów Tidio
  *  divider: linia nad blokiem; joined: doklejony do poprzedniego (np. Problem + Wyzwania)
  */
 /** Opinia ze sklepu, cytowana dosłownie. col = kolumna (1–4), w której stoi karta */
 export type Review = { author: string; stars: number; text: string; col: number };
 
 /** Decyzja: kadr z ekranami, opcjonalnie galeria pod nim (24 px), opcjonalnie tytuł | opis; half = dwie obok siebie */
-export type Decision = { title?: string; text?: string; screens?: string[]; /** Zrzuty panelu (desktop) zamiast ekranów telefonu */ desktop?: boolean; gallery?: { images: string[]; caption?: string }; half?: boolean };
+export type Decision = { /** Mała etykieta nad tytułem (np. „Etap 1 · LLM”) */ tag?: string; title?: string; text?: string; /** Moduł interaktywny zamiast obrazu */ widget?: 'demo' | 'ia'; screens?: string[]; /** Zrzuty panelu (desktop) zamiast ekranów telefonu */ desktop?: boolean; gallery?: { images: string[]; caption?: string }; half?: boolean };
 
 export type Block = { divider?: boolean; /** Doklejony do poprzedniego bloku: bez linii, odstęp 64 zamiast 80 + 80 */ joined?: boolean } & (
   | { type: 'text'; label: string; lead?: string; text: string[] }
@@ -36,6 +37,8 @@ export type Block = { divider?: boolean; /** Doklejony do poprzedniego bloku: be
   | { type: 'lesson'; text: string }
   /** Opinie użytkowników (prawdziwe, ze sklepu): gwiazdki, cytat, autor, źródło i data */
   | { type: 'reviews'; label: string; items: Review[] }
+  /** Rząd case'ów Tidio (jak na głównej) */
+  | { type: 'cases'; label: string; text?: string }
 );
 
 export type StudyContent = {
@@ -50,6 +53,8 @@ export type StudyContent = {
 export type Study = {
   slug: string;
   cover: string;
+  /** Okładka jako zrzut panelu w kadrze (Screens desktop) zamiast gotowej grafiki */
+  coverScreens?: boolean;
   /** Krótka nazwa (np. w „Następny case study”) */
   name: string;
   content: L10n<StudyContent>;
@@ -57,8 +62,193 @@ export type Study = {
 
 const cr = 'studies/child-reward';
 const co = 'studies/coresender';
+const ly = 'studies/lyro';
 
 export const studies: Study[] = [
+  {
+    slug: 'lyro',
+    cover: `${ly}/hub`,
+    coverScreens: true,
+    name: 'Lyro AI Agent',
+    content: {
+      pl: {
+        label: 'SaaS B2B · AI',
+        title: 'Lyro. Agent AI od pierwszej wersji do platformy.',
+        summary: 'Lyro zaczynał jako agent, który odpowiada na pytania z bazy wiedzy. Dziś to platforma: wiedza, zachowanie, kanały i dane. Projektowałem go od pierwszej wersji przez ponad trzy lata.',
+        meta: [
+          { title: 'Rola', text: 'Product designer, UX/UI' },
+          { title: 'Zespół', text: 'PM, EM, QA, 3 BE, do 4 FE' },
+          { title: 'Klient', text: 'Tidio' },
+          { title: 'Data', text: '2023–2026' },
+        ],
+        blocks: [
+          {
+            type: 'text',
+            label: 'Kontekst i background',
+            lead: 'Pierwszy agent AI w Tidio.',
+            text: [
+              'Tidio to platforma do obsługi klienta, z której korzysta ponad 300 tys. firm. Lyro był pierwszym konwersacyjnym agentem AI w firmie i najszybciej rosnącym produktem w jej historii. Rozmawia z klientami w imieniu firmy: odpowiada na podstawie dodanej wiedzy i instrukcji, a gdy trzeba, oddaje rozmowę ludziom.',
+              'Projektowałem go od pierwszej wersji: strukturę produktu, kolejne funkcje i dane, które mówią, co poprawić.',
+            ],
+          },
+          {
+            type: 'text',
+            divider: true,
+            label: 'Problem',
+            lead: 'Agent rósł szybciej niż jego model.',
+            text: ['Modele językowe zmieniały się co kilka miesięcy, a klienci co tydzień zgłaszali nowe potrzeby. Każda funkcja dokładała własne miejsce w produkcie. Trzeba było **dokładać możliwości bez dokładania chaosu** i co jakiś czas przebudować model, a nie tylko ekrany.'],
+          },
+          {
+            type: 'items',
+            joined: true,
+            label: 'Wyzwania',
+            items: [
+              { title: 'Zaufanie', text: 'Klienci bali się, że AI powie coś niewłaściwego ich klientom. Zanim agent zacznie rozmawiać, trzeba pokazać, jak odpowie.' },
+              { title: 'Granice wiedzy', text: 'Agent mówi w imieniu firmy. Musi wiedzieć, czego nie wie, i komu co może powiedzieć.' },
+              { title: 'Ludzie w pętli', text: 'Kiedy agent oddaje rozmowę konsultantowi i co robi, gdy nikogo nie ma.' },
+              { title: 'Tempo zmian', text: 'Rozwiązania sprzed roku zaczynały przeszkadzać, bo modele potrafiły już więcej.' },
+            ],
+          },
+          { type: 'statement', divider: true, label: 'Cel', text: 'Agent, któremu firma ufa i którego rozumie: wie, co umie, jak się zachowuje i co poprawić.' },
+          {
+            type: 'decisions',
+            divider: true,
+            label: 'Ewolucja',
+            text: 'Cztery etapy, które zmieniały kształt produktu. Napędzali je klienci, nowe możliwości modeli i nowe kanały.',
+            items: [
+              { tag: 'Etap 1 · LLM', title: 'Odpowiedzi z wiedzy.', text: 'Lyro odpowiada na podstawie Q&A, stron i plików. Od początku z Playgroundem, w którym można sprawdzić agenta, zanim porozmawia z pierwszym klientem.', screens: [`${ly}/data-sources`], desktop: true },
+              { tag: 'Etap 2 · Klienci', title: 'Zachowanie i ludzie.', text: 'Guidance i Handoff: klienci chcieli kontrolować nie tylko to, co agent wie, ale też jak się zachowuje i kiedy oddaje rozmowę ludziom. Obok powstał Copilot, który podpowiada odpowiedzi konsultantom w inboxie.', screens: [`${ly}/inbox`], desktop: true },
+              { tag: 'Etap 3 · Klienci', title: 'Procedury.', text: 'Procedures krok po kroku i Audiences wspólne dla całego agenta.', screens: [`${ly}/procedures`], desktop: true, half: true },
+              { tag: 'Etap 3 · Kanały', title: 'Pięć kanałów.', text: 'Wyjście poza live chat: Messenger, Instagram, WhatsApp i e-mail.', screens: [`${ly}/channel-email`], desktop: true, half: true },
+              { tag: 'Etap 4 · Dane', title: 'Agent, który mówi, co poprawić.', text: 'Hub i analityka pokazują skuteczność agenta i podpowiadają kolejny krok: które pytania zostały bez odpowiedzi i co poprawić w wiedzy.', screens: [`${ly}/analytics`], desktop: true },
+            ],
+          },
+          {
+            type: 'decisions',
+            divider: true,
+            label: 'Kluczowe decyzje',
+            text: 'Pięć decyzji, które najbardziej zmieniły Lyro. Pełne historie są w osobnych case studies.',
+            items: [
+              { title: 'Jedna wiedza, różni odbiorcy.', text: 'Zamiast osobnych baz wiedzy dla różnych klientów: Audiences, grupy budowane z kanałów i warunków. Baza zostaje jedna, a grupy tylko zawężają, kto widzi dane źródło. Później ten sam mechanizm trafił do Guidance, Procedures i Actions.', screens: ['audiences/add-audience'], desktop: true },
+              { title: '„Oddaj człowiekowi” to nie jeden przycisk.', text: 'Prośba o człowieka o 3 w nocy to inna sytuacja niż w godzinach pracy. Handoff ma dwie warstwy: domyślne zachowanie zależne od tego, czy zespół jest online, i sytuacje szczególne opisane zwykłym językiem.', screens: ['agent-profile/handoff-full'], desktop: true },
+              { title: 'Pytania bez odpowiedzi uczą agenta.', text: 'Zamiast traktować je jako porażkę, zrobiliśmy z nich Suggestions: miejsce do uzupełniania wiedzy, z grupowaniem powtarzających się pytań. Agent sam pokazuje, czego mu brakuje.', widget: 'demo' },
+              { title: 'Agent przedstawia się jak nowa osoba w zespole.', text: 'Onboarding w pierwszej osobie: „I’m joining your team. Set me up in a few minutes.”', screens: ['onboarding/setup'], desktop: true, half: true },
+              { title: 'Profil zamiast Configure.', text: 'Tożsamość, sposób mówienia i współpraca z ludźmi w jednym miejscu, z podglądem rozmowy. Koncepcja, niewdrożona przed moim odejściem.', screens: ['agent-profile/profile'], desktop: true, half: true },
+              { title: 'Upraszczać model, nie interfejs.', text: 'Gdy użytkownik widzi pięć rzeczy tam, gdzie jest jedna, poprawki w UI nie pomogą. Przełącz etapy i zobacz, jak zmieniała się nawigacja.', widget: 'ia' },
+            ],
+          },
+          {
+            type: 'text',
+            divider: true,
+            label: 'Lyro dziś',
+            text: ['Proactive roles, które same zaczynają rozmowę, Suggestions z pytaniami bez odpowiedzi i Ask, agent, który pomaga zarządzać wiedzą Lyro.'],
+          },
+          { type: 'gallery', images: [`${ly}/proactive-roles`, `${ly}/suggestions`, `${ly}/ask`] },
+          {
+            type: 'effect',
+            divider: true,
+            label: 'Efekt',
+            text: 'Od pierwszej wersji\ndo platformy agenta.',
+            stats: [
+              { value: '0→1', label: 'od pierwszej wersji, ponad 3 lata' },
+              { value: '5', label: 'kanałów: live chat, Messenger, Instagram, WhatsApp, e-mail' },
+              { value: '3', label: 'produkty AI od zera: Lyro, Copilot, Ask' },
+              { value: '300K+', label: 'firm korzysta z Tidio' },
+            ],
+          },
+          { type: 'cases', divider: true, label: 'Więcej z Lyro', text: 'Szczegółowe case studies poszczególnych części agenta.' },
+        ],
+      },
+      en: {
+        label: 'B2B SaaS · AI',
+        title: 'Lyro. An AI agent from its first version to a platform.',
+        summary: 'Lyro started as an agent that answers questions from a knowledge base. Today it is a platform: knowledge, behaviour, channels and data. I designed it from the first version for over three years.',
+        meta: [
+          { title: 'Role', text: 'Product designer, UX/UI' },
+          { title: 'Team', text: 'PM, EM, QA, 3 BE, up to 4 FE' },
+          { title: 'Client', text: 'Tidio' },
+          { title: 'Date', text: '2023–2026' },
+        ],
+        blocks: [
+          {
+            type: 'text',
+            label: 'Context and background',
+            lead: "Tidio's first AI agent.",
+            text: [
+              "Tidio is a customer service platform used by 300K+ businesses. Lyro was the company's first conversational AI agent and the fastest-growing product in its history. It talks to customers on behalf of a business: it answers from the knowledge and instructions it was given and, when needed, hands the conversation over to people.",
+              'I designed it from the first version: the product structure, the features that followed and the data that shows what to improve.',
+            ],
+          },
+          {
+            type: 'text',
+            divider: true,
+            label: 'Problem',
+            lead: 'The agent grew faster than its model.',
+            text: ['Language models changed every few months, and customers reported new needs every week. Each feature added its own place in the product. We had to **add capabilities without adding chaos**, and every so often rebuild the model, not just the screens.'],
+          },
+          {
+            type: 'items',
+            joined: true,
+            label: 'Challenges',
+            items: [
+              { title: 'Trust', text: 'Customers were afraid the AI would say something wrong to their customers. Before the agent talks to anyone, you have to show how it will answer.' },
+              { title: 'Knowledge boundaries', text: 'The agent speaks for the business. It has to know what it does not know, and what it can say to whom.' },
+              { title: 'People in the loop', text: 'When the agent hands a conversation to a human agent, and what it does when nobody is there.' },
+              { title: 'Pace of change', text: 'Solutions from a year ago started getting in the way, because the models could already do more.' },
+            ],
+          },
+          { type: 'statement', divider: true, label: 'Goal', text: 'An agent a business trusts and understands: it knows what it can do, how it behaves and what to improve.' },
+          {
+            type: 'decisions',
+            divider: true,
+            label: 'Evolution',
+            text: 'Four stages that changed the shape of the product, driven by customers, new model capabilities and new channels.',
+            items: [
+              { tag: 'Stage 1 · LLM', title: 'Answers from knowledge.', text: 'Lyro answers from Q&A, web pages and files. From the start with a Playground to test the agent before it talks to the first customer.', screens: [`${ly}/data-sources`], desktop: true },
+              { tag: 'Stage 2 · Customers', title: 'Behaviour and people.', text: 'Guidance and Handoff: customers wanted to control not only what the agent knows, but also how it behaves and when it hands over to people. Alongside came Copilot, which suggests replies to human agents in the inbox.', screens: [`${ly}/inbox`], desktop: true },
+              { tag: 'Stage 3 · Customers', title: 'Procedures.', text: 'Step-by-step Procedures and Audiences shared across the whole agent.', screens: [`${ly}/procedures`], desktop: true, half: true },
+              { tag: 'Stage 3 · Channels', title: 'Five channels.', text: 'Beyond live chat: Messenger, Instagram, WhatsApp and email.', screens: [`${ly}/channel-email`], desktop: true, half: true },
+              { tag: 'Stage 4 · Data', title: 'An agent that tells you what to improve.', text: 'The Hub and analytics show how the agent performs and suggest the next step: which questions went unanswered and what to improve in the knowledge.', screens: [`${ly}/analytics`], desktop: true },
+            ],
+          },
+          {
+            type: 'decisions',
+            divider: true,
+            label: 'Key decisions',
+            text: 'Five decisions that changed Lyro the most. The full stories are in separate case studies.',
+            items: [
+              { title: 'One knowledge base, different audiences.', text: 'Instead of separate knowledge bases for different customers: Audiences, groups built from channels and conditions. The knowledge stays in one place, and groups only narrow down who sees a source. The same mechanism later went into Guidance, Procedures and Actions.', screens: ['audiences/add-audience'], desktop: true },
+              { title: '“Hand over to a human” is not one button.', text: 'Asking for a human at 3 a.m. is a different situation than during working hours. Handoff has two layers: a default that depends on whether the team is online, and special situations described in plain language.', screens: ['agent-profile/handoff-full'], desktop: true },
+              { title: 'Unanswered questions teach the agent.', text: 'Instead of treating them as failures, we turned them into Suggestions: a place to fill knowledge gaps, with repeated questions grouped together. The agent shows what it is missing.', widget: 'demo' },
+              { title: 'The agent introduces itself like a new teammate.', text: 'Onboarding in the first person: “I’m joining your team. Set me up in a few minutes.”', screens: ['onboarding/setup'], desktop: true, half: true },
+              { title: 'A profile instead of Configure.', text: 'Identity, tone of voice and how it works with people in one place, with a conversation preview. A concept, not shipped before I left.', screens: ['agent-profile/profile'], desktop: true, half: true },
+              { title: 'Simplify the model, not the interface.', text: 'When users see five things where there is one, UI fixes will not help. Switch the stages to see how the navigation changed.', widget: 'ia' },
+            ],
+          },
+          {
+            type: 'text',
+            divider: true,
+            label: 'Lyro today',
+            text: ['Proactive roles that start conversations on their own, Suggestions with unanswered questions, and Ask, an agent that helps manage Lyro’s knowledge.'],
+          },
+          { type: 'gallery', images: [`${ly}/proactive-roles`, `${ly}/suggestions`, `${ly}/ask`] },
+          {
+            type: 'effect',
+            divider: true,
+            label: 'Outcome',
+            text: 'From the first version\nto an agent platform.',
+            stats: [
+              { value: '0→1', label: 'from the first version, over 3 years' },
+              { value: '5', label: 'channels: live chat, Messenger, Instagram, WhatsApp, email' },
+              { value: '3', label: 'AI products from scratch: Lyro, Copilot, Ask' },
+              { value: '300K+', label: 'businesses use Tidio' },
+            ],
+          },
+          { type: 'cases', divider: true, label: 'More from Lyro', text: 'Detailed case studies of individual parts of the agent.' },
+        ],
+      },
+    },
+  },
   {
     slug: 'child-reward',
     cover: `${cr}/cover`,

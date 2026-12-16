@@ -1,5 +1,4 @@
 import type { L10n } from '../lib/i18n';
-import { yearOf, genreOf } from './games';
 
 /**
  * Strona główna (redesign, wg Figmy „Ideas” → Main).
@@ -126,13 +125,8 @@ export const tidioCases: { slug?: string; image: string; title: L10n }[] = [
   { slug: 'lyro-audiences', image: 'audiences/configure', title: { pl: 'Audiences', en: 'Audiences' } },
 ];
 
-/** Karty z podpisem na gradiencie. wide = szeroka (2/3) */
-export type TileItem = { href?: string; /** Link do archiwum gier; wartość = slug gry (otwiera jej panel), pusty tekst = samo archiwum */ archive?: string; image: string; wide?: boolean; pixelated?: boolean; content: L10n<{ meta: string; title: string; /** Rok pod tytułem (karty gier) */ year?: string }> };
-
-export const moreProjects: TileItem[] = [
-  { href: 'portfolio/aurora-now', image: 'home/aurora', wide: true, content: { pl: { meta: 'Projekt własny, 2026', title: 'Aurora Now' }, en: { meta: 'Side project, 2026', title: 'Aurora Now' } } },
-  { href: 'portfolio/cryptowallet', image: 'home/cryptowallet', content: { pl: { meta: 'Lemon Demon, 2019', title: 'CryptoWallet' }, en: { meta: 'Lemon Demon, 2019', title: 'CryptoWallet' } } },
-];
+/** Projekty w sekcji „Więcej projektów” na głównej (slugi z projects.ts): fintech, SaaS, projekt własny */
+export const moreProjects = ['aurora-now', 'cryptowallet', 'sendria'];
 
 export const archiveFacts: L10n<Fact[]> = {
   pl: [
@@ -147,7 +141,3 @@ export const archiveFacts: L10n<Fact[]> = {
   ],
 };
 
-export const archiveGames: TileItem[] = [
-  { archive: 'mr-schizoo-2', image: 'home/games/mr-schizoo', pixelated: true, content: { pl: { meta: genreOf('mr-schizoo-2', 'pl'), title: 'Mr Schizoo 2', year: yearOf('mr-schizoo-2') }, en: { meta: genreOf('mr-schizoo-2', 'en'), title: 'Mr Schizoo 2', year: yearOf('mr-schizoo-2') } } },
-  { archive: 'viki-vans', image: 'home/games/viki-vans', wide: true, pixelated: true, content: { pl: { meta: genreOf('viki-vans', 'pl'), title: 'Viki Vans', year: yearOf('viki-vans') }, en: { meta: genreOf('viki-vans', 'en'), title: 'Viki Vans', year: yearOf('viki-vans') } } },
-];

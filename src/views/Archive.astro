@@ -6,11 +6,11 @@
 import Base from '../layouts/Base.astro';
 import Contact from '../components/Contact.astro';
 import StudyHero from '../components/study/StudyHero.astro';
-import Tile from '../components/home/Tile.astro';
+import GameCard from '../components/GameCard.astro';
 import Facts from '../components/home/Facts.astro';
 import { games, withYear } from '../data/games';
 import { sections, archiveFacts } from '../data/home';
-import { img, folder, hasImg } from '../lib/images';
+import { img, folder } from '../lib/images';
 import type { Lang } from '../lib/i18n';
 
 interface Props { lang: Lang }
@@ -21,8 +21,6 @@ const L = pl
   ? { note: 'Grafika, sprite’y i animacje: Dominik Grochowicki. Gry należą do wydawców, zrzuty pochodzą z archiwów w sieci.', close: 'Zamknij', prev: 'Poprzednie ekrany', next: 'Następne ekrany', sprites: 'Sprite’y', ui: 'Projekty interfejsu', anims: 'Animacje', role: 'Rola', client: 'Klient', genre: 'Gatunek', platform: 'Platforma', roleDefault: 'Grafik gier, projektant UI' }
   : { note: 'Graphics, sprites and animation: Dominik Grochowicki. The games belong to their publishers; screenshots come from archives online.', close: 'Close', prev: 'Previous screens', next: 'Next screens', sprites: 'Sprites', ui: 'UI specs', anims: 'Animation', role: 'Role', client: 'Client', genre: 'Genre', platform: 'Platform', roleDefault: 'Game artist, UI designer' };
 const src = (slug: string, n: number) => img(`games/${slug}/${String(n).padStart(2, '0')}`);
-/** Na karcie tylko gatunek; klient i reszta są w panelu gry */
-const metaLine = (x: (typeof games)[number]) => x.genre?.[lang] ?? '';
 const facts = (x: (typeof games)[number]) => [
   { title: L.role, text: x.role?.[lang] ?? L.roleDefault },
   x.client && { title: L.client, text: x.client },
@@ -35,10 +33,10 @@ const facts = (x: (typeof games)[number]) => [
 
   <section class="wrap games">
     <p class="scale"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Zm-12-80V80a12,12,0,0,1,24,0v52a12,12,0,0,1-24,0Zm28,40a16,16,0,1,1-16-16A16,16,0,0,1,144,172Z"/></svg><span>{a.scale}</span></p>
-    <ul class="cards">
+    <ul class="cards cards-4">
       {games.map((x) => (
         <li>
-          <Tile lang={lang} game={x.slug} item={{ image: hasImg(`games/${x.slug}/cover`) ? `games/${x.slug}/cover` : `games/${x.slug}/${String(x.cover ?? 1).padStart(2, '0')}`, pixelated: true, content: { pl: { meta: metaLine(x) || '\u00a0', title: x.title, year: x.year }, en: { meta: metaLine(x) || '\u00a0', title: x.title, year: x.year } } }} />
+          <GameCard slug={x.slug} lang={lang} />
         </li>
       ))}
     </ul>
@@ -150,13 +148,10 @@ const facts = (x: (typeof games)[number]) => [
 <style>
   .games { padding-bottom: var(--space-section); }
   /* Karty jak na głównej: pierwszy rząd wąska + szeroka (1 : 2), dalej po 3 */
-  .cards { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .cards { list-style: none; } /* siatka: .cards-4 (global.css) */
   .scale { display: flex; align-items: center; gap: 8px; margin: 0 0 24px; color: var(--fg-2); font-size: var(--text-m); line-height: var(--text-m-lh); }
   .scale svg { flex: none; width: 16px; height: 16px; }
   .note { margin: 40px 0 0; color: var(--fg-2); font-size: var(--text-m); line-height: var(--text-m-lh); }
-  @media (max-width: 1100px) { .cards { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 860px) { .cards { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
 
   /* Panel gry (Figma: Modal _game details) */
   /* Okno ma wysokość treści; przewija się cała warstwa nad stroną (bez paska w samym oknie). Klik obok okna zamyka. */

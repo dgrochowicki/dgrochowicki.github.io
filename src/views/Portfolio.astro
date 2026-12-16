@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import FeaturedWork from '../components/home/FeaturedWork.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Contact from '../components/Contact.astro';
+import ArchiveTeaser from '../components/ArchiveTeaser.astro';
 import { projects, categories, type Category } from '../data/projects';
 import { featured } from '../data/home';
 import { ui, type Lang } from '../lib/i18n';
@@ -14,21 +15,22 @@ const pl = lang === 'pl';
 const L = pl
   ? {
       title: 'Projekty z ponad 20 lat pracy.',
-      lead: 'Produkty AI i SaaS, aplikacje mobilne, fintech, strony www i gry. Na początku pełne case studies, niżej pozostałe projekty.',
+      lead: 'Produkty AI i SaaS, aplikacje mobilne, fintech, strony www i gry. Na początku pełne case studies, niżej pozostałe projekty i archiwum gier.',
       cases: 'Case studies',
       casesText: 'Projekty, przy których odpowiadałem za całość: od struktury po interfejs.',
       more: 'Więcej projektów',
-      moreText: 'Produkty SaaS, fintech, strony www, gry i projekty własne.',
+      moreText: 'Produkty SaaS, fintech, strony www i projekty własne.',
     }
   : {
       title: 'Work from over 20 years of design.',
-      lead: 'AI and SaaS products, mobile apps, fintech, websites and games. Full case studies first, other projects below.',
+      lead: 'AI and SaaS products, mobile apps, fintech, websites and games. Full case studies first, then other projects and the games archive.',
       cases: 'Case studies',
       casesText: 'Projects where I owned the whole thing: from structure to interface.',
       more: 'More projects',
-      moreText: 'SaaS products, fintech, websites, games and side projects.',
+      moreText: 'SaaS products, fintech, websites and side projects.',
     };
 // Projekty z dużych kart (Coresender, Child Reward) są wyżej, tu ich nie powtarzamy
+// Gry nie są w siatce: mają własne archiwum (zapowiedź na dole strony)
 const list = projects.filter((p) => !featured.some((f) => f.href === `portfolio/${p.slug}`));
 const SHOW = 6;
 const cats = (Object.keys(categories) as Category[]).filter((c) => list.some((p) => p.category === c));
@@ -62,13 +64,17 @@ const cats = (Object.keys(categories) as Category[]).filter((c) => list.some((p)
         <button class="tag active" data-filter="all">{t.all}</button>
         {cats.map((c) => <button class="tag" data-filter={c}>{categories[c][lang]}</button>)}
       </div>
-      <div class="grid3 projects collapsed">
+      <div class="cards-3 projects collapsed">
         {list.map((p, n) => <div class:list={['pitem', { extra: n >= SHOW }]} data-cat={p.category}><ProjectCard item={p} lang={lang} /></div>)}
       </div>
       {list.length > SHOW && (
         <div class="more"><button class="btn" type="button" data-more>{t.showMore} ({list.length - SHOW})</button></div>
       )}
     </div>
+  </section>
+
+  <section class="section" id="games">
+    <div class="wrap"><ArchiveTeaser lang={lang} /></div>
   </section>
 
   <Contact lang={lang} />
@@ -98,9 +104,6 @@ const cats = (Object.keys(categories) as Category[]).filter((c) => list.some((p)
   .head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 40px; }
   .head p { margin: 0; max-width: 800px; color: var(--fg-2); }
 
-  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 24px; }
-  @media (max-width: 960px) { .grid3 { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 600px) { .grid3 { grid-template-columns: 1fr; } }
 
   .projects.collapsed .extra { display: none; }
   .pitem[hidden] { display: none; }

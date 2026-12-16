@@ -1,0 +1,14 @@
+---
+/** Karta gry: ekran z gry 3:4 w ostrych pikselach, gatunek, tytuł, rok (wspólny wzorzec Card).
+ *  link: true = link do panelu gry w archiwum (strona główna, portfolio); inaczej przycisk otwierający panel (archiwum). */
+import Card from './Card.astro';
+import { img } from '../lib/images';
+import { href, type Lang } from '../lib/i18n';
+import { games, gameCover } from '../data/games';
+
+interface Props { slug: string; lang: Lang; link?: boolean }
+const { slug, lang, link = false } = Astro.props;
+const x = games.find((g) => g.slug === slug)!;
+const url = href(lang === 'pl' ? 'archiwum' : 'archive', lang) + `#${slug}`;
+---
+<Card image={img(gameCover(x))} meta={x.genre?.[lang] ?? ''} title={x.title} sub={x.year} ratio="portrait" pixelated href={link ? url : undefined} game={link ? undefined : slug} />

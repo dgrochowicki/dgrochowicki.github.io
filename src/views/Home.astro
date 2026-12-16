@@ -4,10 +4,12 @@ import Base from '../layouts/Base.astro';
 import Contact from '../components/Contact.astro';
 import Facts from '../components/home/Facts.astro';
 import FeaturedWork from '../components/home/FeaturedWork.astro';
-import Tile from '../components/home/Tile.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ArchiveTeaser from '../components/ArchiveTeaser.astro';
 import AsciiPortrait from '../components/home/AsciiPortrait.astro';
 import { principles } from '../data/about';
-import { hero, stats, sections, moreProjects, archiveGames } from '../data/home';
+import { hero, stats, sections, moreProjects } from '../data/home';
+import { projects } from '../data/projects';
 import { href, type Lang } from '../lib/i18n';
 import { site } from '../data/site';
 import { img } from '../lib/images';
@@ -57,21 +59,14 @@ const s = sections[lang];
         <h2>{s.more.title}</h2>
         <div class="head-row"><p>{s.more.text}</p></div>
       </header>
-      <div class="tiles">{moreProjects.map((p) => <Tile item={p} lang={lang} />)}</div>
+      <div class="cards-3">{moreProjects.map((slug) => <ProjectCard item={projects.find((p) => p.slug === slug)!} lang={lang} />)}</div>
       <a class="more after" href={`${href('portfolio', lang)}#projects`}>{s.more.all}<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
     </div>
   </section>
 
   <section class="section no-divider">
     <div class="wrap">
-      <header class="head">
-        <p class="eyebrow">{s.archive.eyebrow}</p>
-        <h2>{s.archive.title}</h2>
-        <div class="head-row main"><p>{s.archive.text}</p></div>
-      </header>
-      <p class="scale"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Zm-12-80V80a12,12,0,0,1,24,0v52a12,12,0,0,1-24,0Zm28,40a16,16,0,1,1-16-16A16,16,0,0,1,144,172Z"/></svg><span>{s.archive.scale}</span></p>
-      <div class="tiles games">{archiveGames.map((g) => <Tile item={g} lang={lang} />)}</div>
-      <a class="more after" href={href(lang === 'pl' ? 'archiwum' : 'archive', lang)}>{s.archive.all}<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+      <ArchiveTeaser lang={lang} />
     </div>
   </section>
 
@@ -114,20 +109,13 @@ const s = sections[lang];
   .head .eyebrow { margin-bottom: 16px; }
   .head-row { display: flex; justify-content: space-between; align-items: start; gap: 8px 24px; flex-wrap: wrap; color: var(--fg-2); }
   .head-row p { margin: 0; max-width: 800px; }
-  .head-row.main { color: var(--fg-1); } /* opis archiwum: tekst główny (jak w Figmie) */
   .more { font-weight: 600; letter-spacing: var(--tracking); text-decoration: none; color: var(--fg-1); white-space: nowrap; }
   .more:hover { color: var(--fg-2); }
   .more.after { display: inline-flex; align-items: center; gap: 8px; margin-top: 40px; }
   .more svg { width: 16px; height: 16px; transition: transform .2s ease; } /* Phosphor ArrowRight Bold zamiast znaku → */
   .more:hover svg { transform: translateX(4px); }
   @media (prefers-reduced-motion: reduce) { .more svg { transition: none; } }
-  .scale { display: flex; align-items: center; gap: 8px; margin: 0 0 24px; color: var(--fg-2); font-size: var(--text-m); line-height: var(--text-m-lh); } /* informacja o powiększeniu grafik, tuż nad okładkami */
-  .scale svg { flex: none; width: 16px; height: 16px; }
 
-  /* Kafle 2:1 (więcej projektów) i 1:2 (gry) */
-  .tiles { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
-  .tiles.games { grid-template-columns: 1fr 2fr; }
-  @media (max-width: 960px) { .tiles, .tiles.games { grid-template-columns: 1fr; } }
 
   /* Zasady: 3 × 2 */
   .principles { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }

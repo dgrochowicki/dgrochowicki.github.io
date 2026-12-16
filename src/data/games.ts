@@ -1,4 +1,5 @@
 import type { L10n } from '../lib/i18n';
+import { hasImg } from '../lib/images';
 
 /**
  * Archiwum gier na telefony (J2ME), strona /archiwum/ i /en/archive/.
@@ -35,7 +36,7 @@ export const games: Game[] = [
       'Nowa odsłona 4x4 Extreme Rally, tym razem rajd dookoła świata. Trasy po szutrze i asfalcie z przejazdami kolejowymi, wyścigi nocą w świetle reflektorów, wybór i tuning samochodów oraz nitro.',
       'A new instalment of 4x4 Extreme Rally, this time a rally around the world. Gravel and tarmac tracks with railway crossings, night races lit by headlights, car selection and tuning, and nitro.',
     ) },
-  { slug: 'viki-vans', title: 'Viki Vans: Codename Prometheus', client: 'Gameleons', year: '2006', genre: g('Platformówka akcji', 'Action platformer'), screens: 5,
+  { slug: 'viki-vans', title: 'Viki Vans: Codename Prometheus', client: 'Gameleons', year: '2006', genre: g('Platformówka akcji', 'Action platformer'), screens: 5, cover: 2,
     text: g(
       'Viki Vans to gra akcji osadzona w świecie Xyber Mech. Wciel się w Viki Vans, wojowniczkę, która szuka prawdy i wolności. Poprowadź ją przez ruiny opuszczonego miasta i skomplikowany system podziemnych tuneli do tajnych archiwów Dominium. Przeniknij niezauważona do kompleksu i odkryj prawdę, która wstrząśnie cywilizacją. Spraw, by Dominium pożałowało, że cię skrzywdziło.',
       'Viki Vans is an action game set in the Xyber Mech World. Become Viki Vans, a warrior in search of truth and freedom. Guide her through the ruins of a deserted city and its complicated system of underground tunnels towards the secret archives of the Dominium. Infiltrate the complex unseen to find the truth which will shake civilization. Make the Dominium regret they ever wronged you.',
@@ -233,3 +234,9 @@ export const genreOf = (slug: string, lang: 'pl' | 'en') => games.find((x) => x.
 
 /** Sam rok gry (podpis kart: gatunek, tytuł, rok w osobnych liniach). */
 export const yearOf = (slug: string) => games.find((x) => x.slug === slug)?.year;
+
+/** Klucz obrazu okładki karty: plik cover.* albo ekran z gry o numerze cover (domyślnie 01). */
+export const gameCover = (x: Game) => (hasImg(`games/${x.slug}/cover`) ? `games/${x.slug}/cover` : `games/${x.slug}/${String(x.cover ?? 1).padStart(2, '0')}`);
+
+/** Gry pokazywane w zapowiedzi archiwum (strona główna, portfolio): pierwsze cztery z listy. */
+export const teaserGames = games.slice(0, 4).map((x) => x.slug);

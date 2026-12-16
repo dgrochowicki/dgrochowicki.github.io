@@ -23,6 +23,7 @@ const sport = g('Sport', 'Sports');
 
 export const games: Game[] = [
   { slug: '4x4-extreme-rally', title: '4x4 Extreme Rally', studio: 'Gameleons', year: '2006', genre: racing, screens: 3 },
+  { slug: 'viki-vans', title: 'Viki Vans: Codename Prometheus', studio: 'Gameleons', year: '2006', genre: g('Platformówka akcji', 'Action platformer'), screens: 1 },
   { slug: 'mr-schizoo-2', title: 'Mr Schizoo 2', studio: 'Gameleons', year: '2006', genre: platform, screens: 5 },
   { slug: 'piracka-szulerka', title: 'Piracka szulerka', genre: g('Gra w kości', 'Dice game'), screens: 3 },
   { slug: 'world-volleyball', title: 'World Volleyball', studio: 'Gameleons', genre: sport, screens: 3 },

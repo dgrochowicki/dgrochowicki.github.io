@@ -146,5 +146,5 @@ export const archiveFacts: L10n<Fact[]> = {
 
 export const archiveGames: TileItem[] = [
   { archive: 'mr-schizoo', image: 'home/games/mr-schizoo', pixelated: true, content: { pl: { meta: 'Gameleons', title: 'Mr Schizoo' }, en: { meta: 'Gameleons', title: 'Mr Schizoo' } } },
-  { archive: '', image: 'home/games/viki-vans', wide: true, pixelated: true, content: { pl: { meta: 'Gameleons', title: 'Viki Vans' }, en: { meta: 'Gameleons', title: 'Viki Vans' } } },
+  { archive: 'viki-vans', image: 'home/games/viki-vans', wide: true, pixelated: true, content: { pl: { meta: 'Gameleons', title: 'Viki Vans' }, en: { meta: 'Gameleons', title: 'Viki Vans' } } },
 ];

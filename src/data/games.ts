@@ -7,6 +7,7 @@ import type { L10n } from '../lib/i18n';
  * screens = liczba plików; 01 to obraz karty, chyba że jest cover.jpg/png (wtedy okładka idzie na kartę, a do karuzeli tylko ekrany).
  * Pola client, year, genre, role, platform i text są opcjonalne: puste się nie pokazują (role i platform mają domyślne). Opis (text) można dopisać później.
  * Sprite’y: src/img/games/<slug>/sprites/01.png… (w naturalnym rozmiarze, wykrywane automatycznie).
+ * Projekty interfejsu: src/img/games/<slug>/ui/01.jpg… (osobna grupa pod sprite’ami, wykrywane automatycznie).
  * Animacje: src/img/games/<slug>/anim/<file>.gif (przezroczyste, wycięte z arkuszy klatek), lista z podpisami w polu anims.
  */
 export type Game = {

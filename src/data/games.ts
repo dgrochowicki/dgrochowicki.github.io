@@ -63,6 +63,18 @@ export const games: Game[] = [
       { file: 'minigun', label: g('Minigun', 'Minigun') },
       { file: 'plasma', label: g('Działo plazmowe', 'Plasma gun') },
     ] },
+  { slug: 'world-volleyball', title: 'World Volleyball', client: 'Gameleons', year: '2005', genre: sport, screens: 12,
+    text: g(
+      'Najpierw powstała jedna podstawowa gra, a potem pod szyldem polskich reprezentacji wypuściliśmy osobne wydania: Siatkarskie Złotka z siatkarkami i Siatkarskie Orły z siatkarzami. Żeby zmieścić więcej drużyn i oszczędzić pamięć telefonu, narysowaliśmy tylko kilka animacji ciała, a na nie nakładaliśmy różne głowy. Drużyny różniły się strojami i twarzami zawodników.',
+      'First we made one base game, then released separate editions branded with the Polish national teams: Siatkarskie Złotka with the women’s team and Siatkarskie Orły with the men’s. To fit more teams and save phone memory, we drew only a few body animations and put different heads on them. Teams differed by kit and by the players’ faces.',
+    ),
+    anims: [
+      { file: 'head-swap', label: g('Jedno ciało, różne głowy', 'One body, different heads') },
+      { file: 'bump', label: g('Odbicie', 'Bump') },
+      { file: 'dive', label: g('Rzut obronny', 'Dive') },
+      { file: 'ready', label: g('Siatkarka', 'Player') },
+      { file: 'ball', label: g('Piłka', 'Ball') },
+    ] },
   { slug: 'bubu-2', title: 'Bubu 2: Power Pants', year: '2005', genre: platform, screens: 6,
     anims: [
       { file: 'bubu-walk', label: g('Bubu, chód', 'Bubu, walk') },
@@ -179,7 +191,6 @@ export const games: Game[] = [
     ] },
   { slug: 'rabbit', title: 'Rabbit: Terror of the Wood', genre: g('Zręcznościowa', 'Arcade'), screens: 4 },
   { slug: 'raptor', title: 'Raptor: Heavy Squad', genre: g('Strzelanka', 'Shooter'), screens: 3 },
-  { slug: 'world-volleyball', title: 'World Volleyball', client: 'Gameleons', genre: sport, screens: 3 },
   { slug: 'euro-football', title: 'Euro Football', genre: sport, screens: 3 },
 ];
 

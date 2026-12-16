@@ -1,0 +1,124 @@
+---
+/**
+ * Archiwum gier: hero z faktami, mozaika ekranów (bez wygładzania), panel gry po kliknięciu
+ * (wszystkie ekrany w skali ×2, dane i opcjonalny opis; strzałki ← → między grami, Esc zamyka).
+ */
+import Base from '../layouts/Base.astro';
+import Contact from '../components/Contact.astro';
+import StudyHero from '../components/study/StudyHero.astro';
+import { games, mosaic } from '../data/games';
+import { sections, archiveFacts } from '../data/home';
+import { img } from '../lib/images';
+import type { Lang } from '../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const pl = lang === 'pl';
+const a = sections[lang].archive;
+const L = pl
+  ? { hint: 'Kliknij ekran, żeby zobaczyć wszystkie zrzuty gry.', note: 'Grafika, sprite’y i animacje: Dominik Grochowicki. Gry należą do wydawców, zrzuty pochodzą z archiwów w sieci.', close: 'Zamknij', prev: 'Poprzednia gra', next: 'Następna gra' }
+  : { hint: 'Click a screen to see all screenshots of the game.', note: 'Graphics, sprites and animation: Dominik Grochowicki. The games belong to their publishers; screenshots come from archives online.', close: 'Close', prev: 'Previous game', next: 'Next game' };
+const src = (slug: string, n: number) => img(`games/${slug}/${String(n).padStart(2, '0')}`);
+const byslug = Object.fromEntries(games.map((x) => [x.slug, x]));
+const metaLine = (x: (typeof games)[number]) => [x.studio, x.year, x.genre?.[lang]].filter(Boolean).join(' · ');
+---
+<Base lang={lang} title={a.title.replace(/\.$/, '')} alt={pl ? 'archive' : 'archiwum'} active="portfolio" description={a.text}>
+  <StudyHero lang={lang} label={a.eyebrow} title={a.title} summary={a.text} meta={archiveFacts[lang]} />
+
+  <section class="wrap games">
+    <p class="hint">{L.hint}</p>
+    <ul class="mosaic">
+      {mosaic.map(({ slug, n }) => {
+        const m = src(slug, n);
+        return (
+          <li>
+            <button class="tile" type="button" data-game={slug} aria-label={byslug[slug].title}>
+              <img src={m.src} width={m.width} height={m.height} alt="" loading="lazy" />
+              <span class="cap">{byslug[slug].title}</span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+    <p class="note">{L.note}</p>
+  </section>
+
+  <dialog class="panel" aria-label={a.title}>
+    <div class="bar">
+      <button class="btn-s" type="button" data-prev aria-label={L.prev}>←</button>
+      <button class="btn-s" type="button" data-next aria-label={L.next}>→</button>
+      <button class="btn-s close" type="button" data-close aria-label={L.close}>✕</button>
+    </div>
+    {games.map((x) => (
+      <article data-panel={x.slug} hidden>
+        <h2>{x.title}</h2>
+        {metaLine(x) && <p class="meta">{metaLine(x)}</p>}
+        {x.text && <p class="text">{x.text[lang]}</p>}
+        <div class="shots">
+          {Array.from({ length: x.screens }, (_, i) => {
+            const m = src(x.slug, i + 1);
+            return <img src={m.src} width={m.width * 2} height={m.height * 2} alt={`${x.title}, ${i + 1}`} loading="lazy" />;
+          })}
+        </div>
+      </article>
+    ))}
+  </dialog>
+
+  <Contact lang={lang} />
+</Base>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.panel')!;
+  const panels = [...dlg.querySelectorAll<HTMLElement>('[data-panel]')];
+  let i = 0;
+  const show = (n: number) => {
+    i = (n + panels.length) % panels.length;
+    panels.forEach((p, k) => (p.hidden = k !== i));
+    dlg.scrollTop = 0;
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-game]').forEach((b) =>
+    b.addEventListener('click', () => {
+      show(panels.findIndex((p) => p.dataset.panel === b.dataset.game));
+      dlg.showModal();
+    }),
+  );
+  dlg.querySelector('[data-prev]')!.addEventListener('click', () => show(i - 1));
+  dlg.querySelector('[data-next]')!.addEventListener('click', () => show(i + 1));
+  dlg.querySelector('[data-close]')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  document.addEventListener('keydown', (e) => {
+    if (!dlg.open) return;
+    if (e.key === 'ArrowLeft') show(i - 1);
+    if (e.key === 'ArrowRight') show(i + 1);
+  });
+</script>
+
+<style>
+  .games { padding-bottom: var(--space-section); }
+  .hint { margin: 0 0 24px; color: var(--fg-2); font-size: var(--text-m); line-height: var(--text-m-lh); }
+
+  /* Mozaika: kolumny o różnych wysokościach kafli (ekrany mają różne proporcje) */
+  .mosaic { list-style: none; columns: 5; column-gap: 24px; }
+  .mosaic li { break-inside: avoid; margin-bottom: 24px; }
+  .tile { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: var(--radius-s); overflow: hidden; background: var(--bg-soft); cursor: zoom-in; }
+  .tile img { display: block; width: 100%; height: auto; image-rendering: pixelated; transition: transform .6s ease; }
+  .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 24px 12px 8px; background: linear-gradient(180deg, transparent, rgb(4 4 4 / 0.7)); color: rgb(255 255 255 / 0.9); font-size: var(--text-s); line-height: var(--text-s-lh); font-weight: 600; text-align: left; opacity: 0; transition: opacity .2s; }
+  .tile:hover .cap, .tile:focus-visible .cap { opacity: 1; }
+  .tile:hover img { transform: scale(1.04); }
+  .note { margin: 40px 0 0; color: var(--fg-2); font-size: var(--text-m); line-height: var(--text-m-lh); }
+  @media (max-width: 960px) { .mosaic { columns: 3; } }
+  @media (max-width: 600px) { .mosaic { columns: 2; column-gap: 12px; } .mosaic li { margin-bottom: 12px; } }
+
+  /* Panel gry */
+  .panel { width: min(1200px, calc(100vw - 2 * var(--pad))); max-height: calc(100vh - 2 * var(--pad)); padding: var(--space-inset); border: 0; border-radius: var(--radius); background: var(--bg); color: var(--fg-1); }
+  .panel::backdrop { background: rgb(4 4 4 / 0.7); }
+  .bar { position: sticky; top: 0; display: flex; justify-content: flex-end; gap: 8px; }
+  .close { margin-left: 16px; }
+  .panel h2 { margin: 0; font-size: var(--h3); line-height: var(--h3-lh); color: var(--fg); }
+  .panel .meta { margin: 8px 0 0; font-family: var(--mono); font-size: var(--text-m); line-height: var(--text-m-lh); letter-spacing: 0; color: var(--fg-2); }
+  .panel .text { margin: 24px 0 0; max-width: 800px; }
+  .shots { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 40px; }
+  .shots img { max-width: 100%; height: auto; image-rendering: pixelated; border-radius: var(--radius-s); }
+  @media (max-width: 600px) { .panel { padding: 24px; } }
+  @media (prefers-reduced-motion: reduce) { .tile img { transition: none; } }
+</style>

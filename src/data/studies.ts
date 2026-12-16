@@ -154,7 +154,7 @@ export const studies: Study[] = [
             text: 'Od pierwszej wersji\ndo platformy agenta.',
             stats: [
               { value: '0→1', label: 'od pierwszej wersji, ponad 3 lata' },
-              { value: '75%', label: 'rozmów Lyro rozwiązuje średnio bez udziału konsultanta (dane Tidio)' },
+              { value: '72%', label: 'rozmów Lyro rozwiązuje bez udziału konsultanta (dane Tidio, stan na koniec 2026)' },
               { value: 'Nr 1', label: 'w G2 AI CX Agent Evaluations 2026, 92% zgodności z politykami firmy' },
               { value: '300K+', label: 'firm korzysta z Tidio' },
             ],
@@ -242,7 +242,7 @@ export const studies: Study[] = [
             text: 'From the first version\nto an agent platform.',
             stats: [
               { value: '0→1', label: 'from the first version, over 3 years' },
-              { value: '75%', label: 'of conversations Lyro resolves on average without an agent (Tidio data)' },
+              { value: '72%', label: 'of conversations Lyro resolves without an agent (Tidio data, as of late 2026)' },
               { value: 'No. 1', label: 'in G2 AI CX Agent Evaluations 2026, 92% policy compliance' },
               { value: '300K+', label: 'businesses use Tidio' },
             ],

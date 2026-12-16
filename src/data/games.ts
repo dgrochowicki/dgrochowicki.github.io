@@ -103,6 +103,10 @@ export const games: Game[] = [
       { file: 'clock', label: g('Budzik', 'Alarm clock') },
     ] },
   { slug: 'race-2-kill', title: 'Race 2 Kill', year: '2005', genre: g('Wyścigi z bronią', 'Combat racing'), screens: 5,
+    text: g(
+      'Wyścigi widziane z góry, w których liczy się nie tylko prędkość. Trasy w różnych sceneriach, od pustyni po las, samochody z parametrami do wyboru, mistrzostwa oraz bonusy i broń rozrzucone po torze, którymi można wyeliminować rywali.',
+      'A top-down racer where speed is not the only thing that counts. Tracks in different settings, from desert to forest, cars with stats to choose from, a championship mode, and power-ups and weapons scattered along the track to take out your rivals.',
+    ),
     anims: [
       { file: 'car1', label: g('Czerwone auto', 'Red car') },
       { file: 'car2', label: g('Niebieskie auto', 'Blue car') },

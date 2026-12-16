@@ -1,5 +1,5 @@
 import type { L10n } from '../lib/i18n';
-import { withYear } from './games';
+import { withYear, genreOf } from './games';
 
 /**
  * Strona główna (redesign, wg Figmy „Ideas” → Main).
@@ -148,6 +148,6 @@ export const archiveFacts: L10n<Fact[]> = {
 };
 
 export const archiveGames: TileItem[] = [
-  { archive: 'mr-schizoo-2', image: 'home/games/mr-schizoo', pixelated: true, content: { pl: { meta: 'Gameleons', title: withYear('Mr Schizoo 2', 'mr-schizoo-2') }, en: { meta: 'Gameleons', title: withYear('Mr Schizoo 2', 'mr-schizoo-2') } } },
-  { archive: 'viki-vans', image: 'home/games/viki-vans', wide: true, pixelated: true, content: { pl: { meta: 'Gameleons', title: withYear('Viki Vans', 'viki-vans') }, en: { meta: 'Gameleons', title: withYear('Viki Vans', 'viki-vans') } } },
+  { archive: 'mr-schizoo-2', image: 'home/games/mr-schizoo', pixelated: true, content: { pl: { meta: genreOf('mr-schizoo-2', 'pl'), title: withYear('Mr Schizoo 2', 'mr-schizoo-2') }, en: { meta: genreOf('mr-schizoo-2', 'en'), title: withYear('Mr Schizoo 2', 'mr-schizoo-2') } } },
+  { archive: 'viki-vans', image: 'home/games/viki-vans', wide: true, pixelated: true, content: { pl: { meta: genreOf('viki-vans', 'pl'), title: withYear('Viki Vans', 'viki-vans') }, en: { meta: genreOf('viki-vans', 'en'), title: withYear('Viki Vans', 'viki-vans') } } },
 ];

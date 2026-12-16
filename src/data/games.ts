@@ -169,6 +169,11 @@ export const games: Game[] = [
       'Gra 4x4 Extreme Rally z 2006 roku, wydana w nowej odsłonie 3D. Dziś to nic nadzwyczajnego, ale wówczas 3D na telefonie komórkowym to był ogromny skok technologiczny. To były czasy PlayStation 2, a my mieliśmy do dyspozycji ekran 176 × 208 pikseli.',
       '4x4 Extreme Rally from 2006, released as a new 3D edition. Nothing special today, but back then 3D on a mobile phone was a huge technological leap. This was the PlayStation 2 era, and we had a 176 × 208 pixel screen to work with.',
     ) },
+  { slug: 'swords-of-fury', title: 'Swords of Fury', client: 'Gameleons', year: '2006', genre: g('Hack and slash', 'Hack and slash'), screens: 3,
+    text: g(
+      'Mroczny hack and slash: pradawne zło budzi się po tysiącu lat snu. Dwie postacie do wyboru, mistrz miecza i czarnoksiężnik, 12 poziomów (cmentarze, lochy, zamki, świątynie), 25 rodzajów przeciwników z bossami, czary i kombosy rozwijane w trzech stopniach oraz tryb dla dwóch graczy przez Bluetooth.',
+      'A dark hack and slash: an ancient evil wakes from a thousand-year sleep. Two playable characters, a sword master and a warlock, 12 levels (cemeteries, dungeons, castles, temples), 25 enemy types including bosses, spells and combos with three power levels, and a two-player Bluetooth mode.',
+    ) },
   { slug: 'rabbit', title: 'Rabbit: Terror of the Wood', genre: g('Zręcznościowa', 'Arcade'), screens: 4 },
   { slug: 'raptor', title: 'Raptor: Heavy Squad', genre: g('Strzelanka', 'Shooter'), screens: 3 },
   { slug: 'world-volleyball', title: 'World Volleyball', client: 'Gameleons', genre: sport, screens: 3 },

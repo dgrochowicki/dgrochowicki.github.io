@@ -146,6 +146,6 @@ export const archiveFacts: L10n<Fact[]> = {
 };
 
 export const archiveGames: TileItem[] = [
-  { archive: 'mr-schizoo', image: 'home/games/mr-schizoo', pixelated: true, content: { pl: { meta: 'Cubenz New Media', title: withYear('Mr Schizoo', 'mr-schizoo') }, en: { meta: 'Cubenz New Media', title: withYear('Mr Schizoo', 'mr-schizoo') } } },
+  { archive: 'mr-schizoo-2', image: 'home/games/mr-schizoo', pixelated: true, content: { pl: { meta: 'Gameleons', title: withYear('Mr Schizoo 2', 'mr-schizoo-2') }, en: { meta: 'Gameleons', title: withYear('Mr Schizoo 2', 'mr-schizoo-2') } } },
   { archive: 'viki-vans', image: 'home/games/viki-vans', wide: true, pixelated: true, content: { pl: { meta: 'Gameleons', title: withYear('Viki Vans', 'viki-vans') }, en: { meta: 'Gameleons', title: withYear('Viki Vans', 'viki-vans') } } },
 ];

@@ -57,7 +57,7 @@ export const sections: L10n<{
     archive: {
       eyebrow: 'Archiwum',
       title: 'Zaczynałem od pikseli.',
-      text: 'Przez 8 lat robiłem sprite’y, grafiki i animacje do 17 gier w Javie na telefony z klawiaturą, zanim pojawiły się smartfony. Ekrany miały od 128 do 240 pikseli szerokości, więc każdy piksel był decyzją projektową.',
+      text: 'Przez 8 lat robiłem sprite’y, grafiki i animacje do 17 gier w Javie na telefony z klawiaturą, zanim pojawiły się smartfony. Ekrany miały od 128 do 240 pikseli szerokości, a cała gra musiała się zmieścić w pliku liczonym w kilobajtach. Każdy piksel był decyzją projektową.',
       all: 'Wszystkie gry →',
     },
     principles: { title: 'Czego możesz się spodziewać', text: 'Zasady, które wyniosłem z projektowania złożonych produktów.' },
@@ -70,7 +70,7 @@ export const sections: L10n<{
     archive: {
       eyebrow: 'Archive',
       title: 'I started with pixels.',
-      text: 'For 8 years I made sprites, graphics and animations for 17 Java games on keypad phones, before smartphones arrived. Screens were 128 to 240 pixels wide, so every pixel was a design decision.',
+      text: 'For 8 years I made sprites, graphics and animations for 17 Java games on keypad phones, before smartphones arrived. Screens were 128 to 240 pixels wide, and the whole game had to fit in a file measured in kilobytes. Every pixel was a design decision.',
       all: 'All games →',
     },
     principles: { title: 'What to expect', text: 'Principles I took from designing complex products.' },

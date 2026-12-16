@@ -23,14 +23,14 @@ import type { L10n } from '../lib/i18n';
 export type Review = { author: string; stars: number; text: string; col: number };
 
 /** Decyzja: kadr z ekranami, opcjonalnie galeria pod nim (24 px), opcjonalnie tytuł | opis; half = dwie obok siebie */
-export type Decision = { /** Mała etykieta nad tytułem (np. „Etap 1 · LLM”) */ tag?: string; title?: string; text?: string; /** Moduł interaktywny zamiast obrazu */ widget?: 'demo' | 'ia'; screens?: string[]; /** Zrzuty panelu (desktop) zamiast ekranów telefonu */ desktop?: boolean; gallery?: { images: string[]; caption?: string }; half?: boolean };
+export type Decision = { /** Przesuwany rząd ekranów (Screens scroll) */ scroll?: boolean; /** Mała etykieta nad tytułem (np. „Etap 1 · LLM”) */ tag?: string; title?: string; text?: string; /** Moduł interaktywny zamiast obrazu */ widget?: 'demo' | 'ia'; screens?: string[]; /** Zrzuty panelu (desktop) zamiast ekranów telefonu */ desktop?: boolean; gallery?: { images: string[]; caption?: string }; half?: boolean };
 
 export type Block = { divider?: boolean; /** Doklejony do poprzedniego bloku: bez linii, odstęp 64 zamiast 80 + 80 */ joined?: boolean } & (
   | { type: 'text'; label: string; lead?: string; text: string[] }
   | { type: 'items'; label: string; items: { title: string; text: string }[] }
   | { type: 'statement'; label: string; text: string }
   | { type: 'image'; image: string; caption?: string }
-  | { type: 'screens'; screens: string[]; tone?: 'tint' | 'soft'; align?: 'center' | 'start'; ratio?: 'wide'; desktop?: boolean; bleed?: boolean }
+  | { type: 'screens'; screens: string[]; tone?: 'tint' | 'soft'; align?: 'center' | 'start'; ratio?: 'wide'; desktop?: boolean; bleed?: boolean; scroll?: boolean }
   | { type: 'decisions'; label: string; text?: string; items: Decision[] }
   | { type: 'gallery'; images: string[]; caption?: string }
   | { type: 'effect'; label: string; text: string; stats: { value: string; label: string; /** Liczba pełnych gwiazdek (z 5) pod wartością */ stars?: number }[] }
@@ -579,7 +579,7 @@ export const studies: Study[] = [
             lead: 'Projekt z własnej potrzeby.',
             text: ['Zorzę w Polsce widać rzadko i krótko. Żeby jej nie przegapić, sprawdzałem kilka źródeł naraz: model NOAA, indeks Kp, wiatr słoneczny, prognozę chmur i fazę Księżyca. Żadna aplikacja nie odpowiadała prosto na pytanie, które naprawdę zadaję: czy dziś, stąd, warto wyjść.'],
           },
-          { type: 'screens', screens: [`${au}/home`, `${au}/tiles`, `${au}/magnetometer`, `${au}/places`] },
+          { type: 'screens', screens: [`${au}/home`, `${au}/tiles`, `${au}/magnetometer`, `${au}/places`], scroll: true },
           {
             type: 'text',
             label: 'Problem',
@@ -605,7 +605,7 @@ export const studies: Study[] = [
             items: [
               { title: 'Zdanie zamiast liczby.', text: 'Góra ekranu to jedno zdanie o aktywności, szansie i warunkach. Pod nim 12 najbliższych godzin, a niżej kafelki z danymi dla tych, którzy chcą wiedzieć więcej.', screens: [`${au}/home`], half: true },
               { title: 'Kolor mówi, czy sprzyja.', text: 'Cztery poziomy: szary nie sprzyja, biały neutralnie, fiolet sprzyja, zieleń mocno sprzyja. Kolor wspiera opis, a nie go zastępuje.', screens: [`${au}/tiles`], half: true },
-              { title: 'Wykresy do czytania palcem.', text: 'Skala dopasowana do danych zamiast pustej osi, średnia z 5 minut zamiast szumu i podgląd wartości po przesunięciu palcem.', screens: [`${au}/scale-before`, `${au}/scale-after`, `${au}/scrub`, `${au}/magnetometer`] },
+              { title: 'Wykresy do czytania palcem.', text: 'Skala dopasowana do danych zamiast pustej osi, średnia z 5 minut zamiast szumu i podgląd wartości po przesunięciu palcem.', screens: [`${au}/scale-before`, `${au}/scale-after`, `${au}/scrub`, `${au}/magnetometer`], scroll: true },
               { title: 'Mapa pokazuje samą aktywność.', text: 'Kolor mapy to model NOAA, bez chmur i Księżyca. Linijka pod legendą mówi, jaka jest szansa w wybranym miejscu i co ją obniża.', screens: [`${au}/map`], half: true },
               { title: 'Miejsca jak karty.', text: 'Każde zapisane miejsce ma godzinę, szansę teraz i zachmurzenie, a przy szansie od 10% zieloną poświatę.', screens: [`${au}/places`], half: true },
             ],
@@ -641,7 +641,7 @@ export const studies: Study[] = [
             lead: 'Built out of my own need.',
             text: ['In Poland the aurora is rare and short. Not to miss it, I checked several sources at once: the NOAA model, the Kp index, solar wind, cloud forecasts and the Moon phase. No app answered the question I actually ask: is it worth going out tonight, from here.'],
           },
-          { type: 'screens', screens: [`${au}/home`, `${au}/tiles`, `${au}/magnetometer`, `${au}/places`] },
+          { type: 'screens', screens: [`${au}/home`, `${au}/tiles`, `${au}/magnetometer`, `${au}/places`], scroll: true },
           {
             type: 'text',
             label: 'Problem',
@@ -667,7 +667,7 @@ export const studies: Study[] = [
             items: [
               { title: 'A sentence instead of a number.', text: 'The top of the screen is one sentence about activity, chance and conditions. Below it the next 12 hours, and further down tiles with data for those who want to know more.', screens: [`${au}/home`], half: true },
               { title: 'Colour says whether it helps.', text: 'Four levels: grey does not help, white is neutral, violet helps, green helps a lot. Colour supports the label rather than replacing it.', screens: [`${au}/tiles`], half: true },
-              { title: 'Charts you read with a finger.', text: 'A scale fitted to the data instead of an empty axis, a 5-minute average instead of noise, and the value under your finger as you scrub.', screens: [`${au}/scale-before`, `${au}/scale-after`, `${au}/scrub`, `${au}/magnetometer`] },
+              { title: 'Charts you read with a finger.', text: 'A scale fitted to the data instead of an empty axis, a 5-minute average instead of noise, and the value under your finger as you scrub.', screens: [`${au}/scale-before`, `${au}/scale-after`, `${au}/scrub`, `${au}/magnetometer`], scroll: true },
               { title: 'The map shows activity only.', text: 'The map colour is the NOAA model, without clouds or the Moon. A line under the legend says what the chance is at the chosen place and what lowers it.', screens: [`${au}/map`], half: true },
               { title: 'Places as cards.', text: 'Each saved place shows local time, the chance now and cloud cover, with a green glow when the chance is 10% or more.', screens: [`${au}/places`], half: true },
             ],

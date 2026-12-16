@@ -58,7 +58,7 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
         {b.type === 'image' && (
           <div class="pic">{hasImg(b.image) ? <Figure src={b.image} caption={b.caption} frame={false} /> : <div class="ph">{b.image}</div>}</div>
         )}
-        {b.type === 'screens' && <Screens screens={b.screens} tone={b.tone} align={b.align} ratio={b.ratio} desktop={b.desktop} bleed={b.bleed} />}
+        {b.type === 'screens' && <Screens screens={b.screens} tone={b.tone} align={b.align} ratio={b.ratio} desktop={b.desktop} bleed={b.bleed} scroll={b.scroll} />}
         {b.type === 'decisions' && (
           <Fragment>
             <div class="row decisions-head">
@@ -68,7 +68,7 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
             <ol class="decisions">
               {b.items.map((d) => (
                 <li class:list={{ half: d.half }}>
-                  {d.screens && <Screens screens={d.screens} half={d.half} desktop={d.desktop} />}
+                  {d.screens && <Screens screens={d.screens} half={d.half} desktop={d.desktop} scroll={d.scroll} />}
                   {d.widget === 'demo' && <SuggestionsDemo lang={lang} />}
                   {d.widget === 'ia' && <LyroIA lang={lang} />}
                   {d.gallery && <div class="d-gallery"><Gallery images={d.gallery.images} caption={d.gallery.caption} /></div>}

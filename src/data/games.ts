@@ -148,15 +148,28 @@ export const games: Game[] = [
       { file: 'boom', label: g('Wybuch', 'Explosion') },
       { file: 'explosion', label: g('Trafienie', 'Hit') },
     ] },
+  { slug: 'pirates', title: 'Pirates', year: '2005', genre: g('Strategia handlowa', 'Trading strategy'), screens: 8,
+    text: g(
+      'Żegluga i handel między karaibskimi miastami. Statki kupuje się w dokach, towary na targu, a po drodze jest jeszcze tawerna. Każda lokacja ma własną ilustrację, a statki cztery klasy, każdą w ośmiu kierunkach.',
+      'Sailing and trading between Caribbean towns. Ships are bought at the docks, goods at the market, and there is a tavern along the way. Every location has its own illustration, and the ships come in four classes, each in eight directions.',
+    ),
+    anims: [
+      { file: 'smoke', label: g('Wystrzał', 'Cannon smoke') },
+      { file: 'splash', label: g('Plusk', 'Splash') },
+      { file: 'fire', label: g('Ogień', 'Fire') },
+    ] },
+  { slug: 'pirates-den', title: "Pirates' Den", client: 'Gameleons', year: '2008', genre: g('Gra w kości', 'Dice game'), screens: 5,
+    text: g(
+      'Gra w kości przy stole w pirackiej tawernie, z dialogami między rozgrywkami. W polskiej wersji wydana jako Piracka szulerka.',
+      'A dice game at a table in a pirate tavern, with dialogue between rounds. Released in Polish as Piracka szulerka.',
+    ) },
   { slug: '4x4-extreme-rally-3d', title: '4x4 Extreme Rally 3D', client: 'Gameleons', genre: racing, screens: 4,
     text: g(
       'Gra 4x4 Extreme Rally z 2006 roku, wydana w nowej odsłonie 3D. Dziś to nic nadzwyczajnego, ale wówczas 3D na telefonie komórkowym to był ogromny skok technologiczny. To były czasy PlayStation 2, a my mieliśmy do dyspozycji ekran 176 × 208 pikseli.',
       '4x4 Extreme Rally from 2006, released as a new 3D edition. Nothing special today, but back then 3D on a mobile phone was a huge technological leap. This was the PlayStation 2 era, and we had a 176 × 208 pixel screen to work with.',
     ) },
-  { slug: 'pirates-den', title: "Pirates' Den", client: 'Gameleons', year: '2008', genre: g('Gry karciane i w kości', 'Card and dice games'), screens: 4 },
   { slug: 'rabbit', title: 'Rabbit: Terror of the Wood', genre: g('Zręcznościowa', 'Arcade'), screens: 4 },
   { slug: 'raptor', title: 'Raptor: Heavy Squad', genre: g('Strzelanka', 'Shooter'), screens: 3 },
-  { slug: 'piracka-szulerka', title: 'Piracka szulerka', genre: g('Gra w kości', 'Dice game'), screens: 3 },
   { slug: 'world-volleyball', title: 'World Volleyball', client: 'Gameleons', genre: sport, screens: 3 },
   { slug: 'euro-football', title: 'Euro Football', genre: sport, screens: 3 },
 ];

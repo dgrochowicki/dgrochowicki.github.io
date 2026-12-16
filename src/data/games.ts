@@ -93,6 +93,7 @@ export const games: Game[] = [
       { file: 'gill-run', label: g('Gill, bieg', 'Gill, run') },
       { file: 'gill-sweep', label: g('Gill, zamiatanie', 'Gill, sweeping') },
       { file: 'gill-swing', label: g('Gill, cios miotłą', 'Gill, broom swing') },
+      { file: 'gill-fall', label: g('Gill, upadek', 'Gill, fall') },
       { file: 'thug-walk', label: g('Chuligan, chód', 'Thug, walk') },
       { file: 'thug-attack', label: g('Chuligan, atak', 'Thug, attack') },
       { file: 'clock', label: g('Budzik', 'Alarm clock') },

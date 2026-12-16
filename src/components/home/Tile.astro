@@ -4,13 +4,13 @@ import { Image } from 'astro:assets';
 import type { TileItem } from '../../data/home';
 import { img } from '../../lib/images';
 import { href, type Lang } from '../../lib/i18n';
-interface Props { item: TileItem; lang: Lang }
-const { item, lang } = Astro.props;
+interface Props { item: TileItem; lang: Lang; /** Slug gry: karta jako przycisk otwierający panel gry (archiwum) */ game?: string }
+const { item, lang, game } = Astro.props;
 const c = item.content[lang];
-const Tag = item.href ? 'a' : 'div';
+const Tag = game ? 'button' : item.href ? 'a' : 'div';
 const src = img(item.image);
 ---
-<Tag class:list={['tile', { wide: item.wide, pixelated: item.pixelated }]} href={item.href ? href(item.href, lang) : undefined}>
+<Tag class:list={['tile', { wide: item.wide, pixelated: item.pixelated }]} href={!game && item.href ? href(item.href, lang) : undefined} type={game ? 'button' : undefined} data-game={game}>
   {item.pixelated
     ? <img src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />
     : <Image src={src} alt="" widths={[400, 800, 1200]} sizes="(max-width: 960px) 100vw, 800px" loading="lazy" />}
@@ -27,6 +27,7 @@ const src = img(item.image);
   .cap { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 4px; }
   .meta { font-family: var(--mono); font-size: var(--text-m); line-height: var(--text-m-lh); color: rgb(255 255 255 / 0.8); letter-spacing: 0; }
   strong { font-size: var(--h4); line-height: var(--h4-lh); font-weight: 600; letter-spacing: var(--tracking); color: rgb(255 255 255 / 0.9); }
-  a.tile:hover :global(img), a.tile:hover img { transform: scale(1.02); }
+  a.tile:hover :global(img), a.tile:hover img, button.tile:hover img { transform: scale(1.02); }
+  button.tile { width: 100%; border: 0; font: inherit; text-align: left; cursor: pointer; }
   @media (prefers-reduced-motion: reduce) { .tile :global(img), .tile img { transition: none; } }
 </style>

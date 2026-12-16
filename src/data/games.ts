@@ -102,6 +102,15 @@ export const games: Game[] = [
       { file: 'thug-attack', label: g('Chuligan, atak', 'Thug, attack') },
       { file: 'clock', label: g('Budzik', 'Alarm clock') },
     ] },
+  { slug: 'race-2-kill', title: 'Race 2 Kill', year: '2005', genre: g('Wyścigi z bronią', 'Combat racing'), screens: 5,
+    anims: [
+      { file: 'car1', label: g('Czerwone auto', 'Red car') },
+      { file: 'car2', label: g('Niebieskie auto', 'Blue car') },
+      { file: 'car3', label: g('Żółte auto', 'Yellow car') },
+      { file: 'car4', label: g('Zielone auto', 'Green car') },
+      { file: 'boom', label: g('Wybuch', 'Explosion') },
+      { file: 'explosion', label: g('Trafienie', 'Hit') },
+    ] },
   { slug: '4x4-extreme-rally-3d', title: '4x4 Extreme Rally 3D', client: 'Gameleons', genre: racing, screens: 4,
     text: g(
       'Gra 4x4 Extreme Rally z 2006 roku, wydana w nowej odsłonie 3D. Dziś to nic nadzwyczajnego, ale wówczas 3D na telefonie komórkowym to był ogromny skok technologiczny. To były czasy PlayStation 2, a my mieliśmy do dyspozycji ekran 176 × 208 pikseli.',

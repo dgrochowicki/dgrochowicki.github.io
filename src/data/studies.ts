@@ -66,6 +66,7 @@ const cr = 'studies/child-reward';
 const co = 'studies/coresender';
 const ly = 'studies/lyro';
 const au = 'studies/aurora';
+const se = 'studies/sendria';
 
 export const studies: Study[] = [
   {
@@ -707,6 +708,158 @@ export const studies: Study[] = [
               { value: '402 px', label: 'base screen; also works as an iPhone home screen app' },
               { value: '0', label: 'frameworks: a static app with model tests' },
             ],
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'sendria',
+    cover: `${se}/light`,
+    coverScreens: true,
+    name: 'Sendria',
+    content: {
+      pl: {
+        label: 'Narzędzie deweloperskie · Web',
+        title: 'Sendria. Testowy serwer SMTP, z którego wygodnie się korzysta.',
+        summary: 'Sendria łapie maile wysyłane przez aplikację w trakcie developmentu i pokazuje je w przeglądarce. Napisał ją backendowiec z naszego zespołu, a ja zaproponowałem, że zaprojektuję jej interfejs.',
+        meta: [
+          { title: 'Rola', text: 'UX/UI designer' },
+          { title: 'Zespół', text: 'UX/UI designer, FE, BE' },
+          { title: 'Klient', text: 'Omnicorp' },
+          { title: 'Data', text: '2021' },
+        ],
+        blocks: [
+          {
+            type: 'text',
+            label: 'Kontekst i background',
+            lead: 'Narzędzie, którego zespół używał codziennie.',
+            text: ['Sendria (wcześniej MailTrap) to open source’owy serwer SMTP do testów, napisany przez Marcina Sztolcmana. Aplikacja wysyła maile jak zwykle, ale zamiast do skrzynek trafiają one do Sendrii i można je obejrzeć w przeglądarce. W Omnicorp testowaliśmy na niej maile Coresendera ze środowisk testowych. Narzędzie działało dobrze, ale jego interfejs był surowy, więc zaproponowałem redesign.'],
+          },
+          {
+            type: 'decisions',
+            divider: true,
+            label: 'Przed',
+            text: 'Wersja z 2020 roku. Tekst jest rozmyty, bo zrzuty pokazują prawdziwe adresy.',
+            items: [
+              { title: 'Wszystko w jednej tabeli.', text: 'Odbiorca, nadawca koperty, nadawca, temat i data w pięciu kolumnach. Długie adresy zawijały się w dwie linie, a podgląd maila był doklejony pod listą.', screens: [`${se}/before-list`], desktop: true, half: true },
+              { title: 'Źródło jako surowy tekst.', text: 'Nagłówki i treść w jednym bloku czcionki o stałej szerokości. Żeby znaleźć jeden nagłówek, trzeba było czytać całość.', screens: [`${se}/before-source`], desktop: true, half: true },
+            ],
+          },
+          {
+            type: 'text',
+            divider: true,
+            label: 'Problem',
+            lead: 'Działało, ale trudno się z tego korzystało.',
+            text: ['Lista i podgląd dzieliły jeden ekran w pionie, więc każdy z nich był za mały. **Żeby znaleźć mail i sprawdzić, jak wygląda, trzeba było przewijać dwa obszary naraz.**'],
+          },
+          {
+            type: 'items',
+            joined: true,
+            label: 'Wyzwania',
+            items: [
+              { title: 'Dane techniczne zostają', text: 'Nagłówki SMTP, nadawca koperty i źródło maila są dla developera najważniejsze. Nie można ich schować, trzeba je uporządkować.' },
+              { title: 'Otwarte cały dzień', text: 'Narzędzie działa obok edytora przez cały dzień pracy, często w ciemnym motywie.' },
+            ],
+          },
+          { type: 'statement', divider: true, label: 'Cel', text: 'Znaleźć mail i sprawdzić, jak wygląda, bez przewijania tabeli.' },
+          {
+            type: 'decisions',
+            divider: true,
+            label: 'Kluczowe decyzje',
+            text: 'Te same dane i funkcje, nowy porządek.',
+            items: [
+              { title: 'Lista i podgląd obok siebie.', text: 'Po lewej lista: nadawca, odbiorca, temat i czas. Po prawej cały mail. Nieprzeczytane mają kropkę, wybrany ma tło. Szukanie, czyszczenie listy, pobieranie i usuwanie zostały tam, gdzie się ich szuka.', screens: [`${se}/light`], desktop: true },
+              { title: 'Podgląd na trzech urządzeniach.', text: 'Nad podglądem HTML przełącznik: telefon, tablet, desktop. Responsywność maila widać bez wysyłania go na telefon.', screens: [`${se}/dark`], desktop: true },
+              { title: 'Źródło, które da się czytać.', text: 'Zakładka Source koloruje nagłówki według grup: podstawowe, SMTP i MIME. Treść zostaje czarna.', screens: [`${se}/source-light`], desktop: true, half: true },
+              { title: 'Ciemny motyw.', text: 'Pełna wersja ciemna, bo narzędzie jest otwarte obok edytora cały dzień.', screens: [`${se}/source-dark`], desktop: true, half: true },
+            ],
+          },
+          {
+            type: 'text',
+            divider: true,
+            label: 'Kolory i typografia',
+            text: ['Inter w dwóch grubościach i pięciu rozmiarach. Turkus jako kolor akcji i zaznaczenia, fiolet i złoto do rozróżniania grup nagłówków w źródle, skala szarości na tekst i tła.'],
+          },
+          { type: 'image', image: `${se}/design-system` },
+          {
+            type: 'text',
+            divider: true,
+            label: 'Status',
+            lead: 'Projekt nie został wdrożony.',
+            text: ['Projekt powstał w maju 2021 roku i nie wyszedł poza fazę designu.'],
+          },
+        ],
+      },
+      en: {
+        label: 'Developer tool · Web',
+        title: 'Sendria. A test SMTP server that is easy to use.',
+        summary: 'Sendria catches emails sent by an app during development and shows them in the browser. A backend developer on our team wrote it, and I offered to design its interface.',
+        meta: [
+          { title: 'Role', text: 'UX/UI designer' },
+          { title: 'Team', text: 'UX/UI designer, FE, BE' },
+          { title: 'Client', text: 'Omnicorp' },
+          { title: 'Date', text: '2021' },
+        ],
+        blocks: [
+          {
+            type: 'text',
+            label: 'Context and background',
+            lead: 'A tool the team used every day.',
+            text: ['Sendria (formerly MailTrap) is an open source SMTP server for testing, written by Marcin Sztolcman. The app sends emails as usual, but instead of reaching inboxes they land in Sendria and can be viewed in the browser. At Omnicorp we used it to test Coresender emails from test environments. The tool worked well, but its interface was bare, so I proposed a redesign.'],
+          },
+          {
+            type: 'decisions',
+            divider: true,
+            label: 'Before',
+            text: 'The 2020 version. The text is blurred because the screenshots show real addresses.',
+            items: [
+              { title: 'Everything in one table.', text: 'Recipient, envelope sender, sender, subject and date in five columns. Long addresses wrapped onto two lines, and the email preview was attached below the list.', screens: [`${se}/before-list`], desktop: true, half: true },
+              { title: 'Source as raw text.', text: 'Headers and body in one block of monospace text. To find one header you had to read the whole thing.', screens: [`${se}/before-source`], desktop: true, half: true },
+            ],
+          },
+          {
+            type: 'text',
+            divider: true,
+            label: 'Problem',
+            lead: 'It worked, but it was hard to use.',
+            text: ['The list and the preview shared one screen vertically, so each was too small. **To find an email and check how it looks, you had to scroll two areas at once.**'],
+          },
+          {
+            type: 'items',
+            joined: true,
+            label: 'Challenges',
+            items: [
+              { title: 'Technical data stays', text: 'SMTP headers, the envelope sender and the email source matter most to a developer. They cannot be hidden, only put in order.' },
+              { title: 'Open all day', text: 'The tool runs next to the code editor all day, often in a dark theme.' },
+            ],
+          },
+          { type: 'statement', divider: true, label: 'Goal', text: 'Find an email and check how it looks, without scrolling a table.' },
+          {
+            type: 'decisions',
+            divider: true,
+            label: 'Key decisions',
+            text: 'The same data and features, in a new order.',
+            items: [
+              { title: 'List and preview side by side.', text: 'The list on the left: sender, recipient, subject and time. The whole email on the right. Unread emails have a dot, the selected one has a background. Search, clearing the list, download and delete stayed where people look for them.', screens: [`${se}/light`], desktop: true },
+              { title: 'Preview on three devices.', text: 'A switcher above the HTML preview: phone, tablet, desktop. You can see how the email responds without sending it to your phone.', screens: [`${se}/dark`], desktop: true },
+              { title: 'A source you can read.', text: 'The Source tab colours headers by group: basic, SMTP and MIME. The body stays black.', screens: [`${se}/source-light`], desktop: true, half: true },
+              { title: 'Dark theme.', text: 'A full dark version, because the tool is open next to the editor all day.', screens: [`${se}/source-dark`], desktop: true, half: true },
+            ],
+          },
+          {
+            type: 'text',
+            divider: true,
+            label: 'Colour and type',
+            text: ['Inter in two weights and five sizes. Teal for actions and selection, purple and gold to tell header groups apart in the source, a grey scale for text and backgrounds.'],
+          },
+          { type: 'image', image: `${se}/design-system` },
+          {
+            type: 'text',
+            divider: true,
+            label: 'Status',
+            lead: 'The design was not built.',
+            text: ['The design was made in May 2021 and never went beyond the design phase.'],
           },
         ],
       },

@@ -3,10 +3,10 @@ import { studies } from '../data/studies';
 import type { Lang } from './i18n';
 
 /**
- * Kolejność case study. Duże projekty idą w pętli: Lyro → Coresender → Child Reward → Aurora Now → Lyro.
+ * Kolejność case study. Duże projekty idą w pętli: Lyro → Coresender → Child Reward → Aurora Now → Sendria → Lyro.
  * Mniejsze case'y Tidio idą po kolei, a po ostatnim przechodzimy do Coresendera.
  */
-const main = ['lyro', 'coresender', 'child-reward', 'aurora-now'];
+const main = ['lyro', 'coresender', 'child-reward', 'aurora-now', 'sendria'];
 const tidio = cases.map((c) => c.slug);
 export const caseOrder = [...main, ...tidio];
 

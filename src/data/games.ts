@@ -87,6 +87,16 @@ export const games: Game[] = [
       { file: 'guard-walk', label: g('Strażnik, chód', 'Guard, walk') },
       { file: 'guard-fall', label: g('Strażnik, upadek', 'Guard, fall') },
     ] },
+  { slug: 'gill-wymiatacz', title: 'Gill Wymiatacz', year: '2005', genre: g('Zręcznościowa', 'Arcade'), screens: 5,
+    anims: [
+      { file: 'gill-walk', label: g('Gill, chód', 'Gill, walk') },
+      { file: 'gill-run', label: g('Gill, bieg', 'Gill, run') },
+      { file: 'gill-sweep', label: g('Gill, zamiatanie', 'Gill, sweeping') },
+      { file: 'gill-swing', label: g('Gill, cios miotłą', 'Gill, broom swing') },
+      { file: 'thug-walk', label: g('Chuligan, chód', 'Thug, walk') },
+      { file: 'thug-attack', label: g('Chuligan, atak', 'Thug, attack') },
+      { file: 'clock', label: g('Budzik', 'Alarm clock') },
+    ] },
   { slug: '4x4-extreme-rally-3d', title: '4x4 Extreme Rally 3D', client: 'Gameleons', genre: racing, screens: 4,
     text: g(
       'Gra 4x4 Extreme Rally z 2006 roku, wydana w nowej odsłonie 3D. Dziś to nic nadzwyczajnego, ale wówczas 3D na telefonie komórkowym to był ogromny skok technologiczny. To były czasy PlayStation 2, a my mieliśmy do dyspozycji ekran 176 × 208 pikseli.',

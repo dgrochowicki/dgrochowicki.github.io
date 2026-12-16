@@ -215,7 +215,11 @@ export const games: Game[] = [
     anims: [
       { file: 'warlock-attack', label: g('Glapharoc, atak', 'Glapharoc, attack') },
     ] },
-  { slug: 'euro-football', title: 'Euro Football', client: 'Gameleons', genre: sport, screens: 3 },
+  { slug: 'euro-football', title: 'Euro Football', client: 'Gameleons', genre: sport, screens: 4,
+    text: g(
+      'Szybka piłka nożna widziana z góry. Zawodnicy mają pasek siły: wślizgi, podania, strzały i bieg z piłką go zużywają i zwiększają ryzyko kontuzji, a siła wraca, gdy zawodnik nie ma piłki. Formację można zmienić w przerwie, a mocno kontuzjowani i wyrzuceni z boiska już nie wracają, więc drużyna gra w osłabieniu do końca meczu.',
+      'Fast top-down football. Players have a stamina bar: slide tackles, passes, shots and running with the ball drain it and raise the risk of injury, and it recovers when the player is off the ball. The formation can be changed at the break, and badly injured or sent-off players don’t come back, so the team plays a man down until the final whistle.',
+    ) },
 ];
 
 /** Tytuł z rokiem w nawiasie, np. „Viki Vans (2006)”: rok daje kontekst, że to gry sprzed lat. */

@@ -46,7 +46,7 @@ export const sections: L10n<{
   featured: { title: string; text: string; all: string };
   tidioMore: string;
   more: { title: string; text: string; all: string };
-  archive: { eyebrow: string; title: string; text: string; scale: string; all: string };
+  archive: { eyebrow: string; title: string; text: string; /** Krótsza wersja do zapowiedzi (główna, portfolio); pełny tekst zostaje w archiwum */ short: string; scale: string; all: string };
   principles: { title: string; text: string };
   contact: { eyebrow: string };
 }> = {
@@ -58,6 +58,7 @@ export const sections: L10n<{
       eyebrow: 'Archiwum · 2001–2009',
       title: 'Zaczynałem od pikseli.',
       text: 'Przez 8 lat robiłem sprite’y, grafiki i animacje do 18 gier w Javie na telefony z klawiaturą, zanim pojawiły się smartfony. Ekrany miały od 128 do 240 pikseli szerokości, a cała gra musiała się zmieścić w pliku liczonym w kilobajtach. Każdy piksel był decyzją projektową.',
+      short: 'Przez 8 lat robiłem sprite’y, grafiki i animacje do 18 gier na telefony z klawiaturą. Każdy piksel był decyzją projektową.',
       scale: 'Wszystkie grafiki są powiększone. Oryginalne ekrany miały od 128 × 128 do 240 × 320 pikseli.',
       all: 'Wszystkie gry',
     },
@@ -72,6 +73,7 @@ export const sections: L10n<{
       eyebrow: 'Archive · 2001–2009',
       title: 'I started with pixels.',
       text: 'For 8 years I made sprites, graphics and animations for 18 Java games on keypad phones, before smartphones arrived. Screens were 128 to 240 pixels wide, and the whole game had to fit in a file measured in kilobytes. Every pixel was a design decision.',
+      short: 'For 8 years I made sprites, graphics and animations for 18 games on keypad phones. Every pixel was a design decision.',
       scale: 'All graphics are enlarged. The original screens ranged from 128 × 128 to 240 × 320 pixels.',
       all: 'All games',
     },

@@ -56,3 +56,9 @@ export const games: Game[] = [
   { slug: '4x4-extreme-rally-world-tour', title: '4x4 Extreme Rally World Tour', client: 'Gameleons', genre: racing, screens: 3 },
   { slug: 'bubu-2', title: 'Bubu 2: Power Pants', genre: platform, screens: 2 },
 ];
+
+/** Tytuł z rokiem w nawiasie, np. „Viki Vans (2006)”: rok daje kontekst, że to gry sprzed lat. */
+export const withYear = (title: string, slug: string) => {
+  const y = games.find((x) => x.slug === slug)?.year;
+  return y ? `${title} (${y})` : title;
+};

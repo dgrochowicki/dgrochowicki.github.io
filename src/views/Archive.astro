@@ -8,7 +8,7 @@ import Contact from '../components/Contact.astro';
 import StudyHero from '../components/study/StudyHero.astro';
 import Tile from '../components/home/Tile.astro';
 import Facts from '../components/home/Facts.astro';
-import { games } from '../data/games';
+import { games, withYear } from '../data/games';
 import { sections, archiveFacts } from '../data/home';
 import { img, folder, hasImg } from '../lib/images';
 import type { Lang } from '../lib/i18n';
@@ -21,7 +21,7 @@ const L = pl
   ? { note: 'Grafika, sprite’y i animacje: Dominik Grochowicki. Gry należą do wydawców, zrzuty pochodzą z archiwów w sieci.', close: 'Zamknij', prev: 'Poprzednie ekrany', next: 'Następne ekrany', sprites: 'Sprite’y', anims: 'Animacje', role: 'Rola', client: 'Klient', genre: 'Gatunek', platform: 'Platforma', roleDefault: 'Grafik gier, projektant UI' }
   : { note: 'Graphics, sprites and animation: Dominik Grochowicki. The games belong to their publishers; screenshots come from archives online.', close: 'Close', prev: 'Previous screens', next: 'Next screens', sprites: 'Sprites', anims: 'Animation', role: 'Role', client: 'Client', genre: 'Genre', platform: 'Platform', roleDefault: 'Game artist, UI designer' };
 const src = (slug: string, n: number) => img(`games/${slug}/${String(n).padStart(2, '0')}`);
-const metaLine = (x: (typeof games)[number]) => [x.client, x.year, x.genre?.[lang]].filter(Boolean).join(' · ');
+const metaLine = (x: (typeof games)[number]) => [x.client, x.genre?.[lang]].filter(Boolean).join(' · ');
 const facts = (x: (typeof games)[number]) => [
   { title: L.role, text: x.role?.[lang] ?? L.roleDefault },
   x.client && { title: L.client, text: x.client },
@@ -36,7 +36,7 @@ const facts = (x: (typeof games)[number]) => [
     <ul class="cards">
       {games.map((x) => (
         <li>
-          <Tile lang={lang} game={x.slug} item={{ image: hasImg(`games/${x.slug}/cover`) ? `games/${x.slug}/cover` : `games/${x.slug}/01`, pixelated: true, content: { pl: { meta: metaLine(x) || '\u00a0', title: x.title }, en: { meta: metaLine(x) || '\u00a0', title: x.title } } }} />
+          <Tile lang={lang} game={x.slug} item={{ image: hasImg(`games/${x.slug}/cover`) ? `games/${x.slug}/cover` : `games/${x.slug}/01`, pixelated: true, content: { pl: { meta: metaLine(x) || '\u00a0', title: withYear(x.title, x.slug) }, en: { meta: metaLine(x) || '\u00a0', title: withYear(x.title, x.slug) } } }} />
         </li>
       ))}
     </ul>
@@ -51,7 +51,7 @@ const facts = (x: (typeof games)[number]) => [
         <article data-panel={x.slug} hidden>
           <header class="head">
             <div class="title">
-              <h2>{x.title}</h2>
+              <h2>{withYear(x.title, x.slug)}</h2>
               {x.text && <p class="text">{x.text[lang]}</p>}
             </div>
             <button class="close" type="button" data-close aria-label={L.close}><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>

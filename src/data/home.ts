@@ -1,4 +1,5 @@
 import type { L10n } from '../lib/i18n';
+import { withYear } from './games';
 
 /**
  * Strona główna (redesign, wg Figmy „Ideas” → Main).
@@ -145,6 +146,6 @@ export const archiveFacts: L10n<Fact[]> = {
 };
 
 export const archiveGames: TileItem[] = [
-  { archive: 'mr-schizoo', image: 'home/games/mr-schizoo', pixelated: true, content: { pl: { meta: 'Gameleons', title: 'Mr Schizoo' }, en: { meta: 'Gameleons', title: 'Mr Schizoo' } } },
-  { archive: 'viki-vans', image: 'home/games/viki-vans', wide: true, pixelated: true, content: { pl: { meta: 'Gameleons', title: 'Viki Vans' }, en: { meta: 'Gameleons', title: 'Viki Vans' } } },
+  { archive: 'mr-schizoo', image: 'home/games/mr-schizoo', pixelated: true, content: { pl: { meta: 'Gameleons', title: withYear('Mr Schizoo', 'mr-schizoo') }, en: { meta: 'Gameleons', title: withYear('Mr Schizoo', 'mr-schizoo') } } },
+  { archive: 'viki-vans', image: 'home/games/viki-vans', wide: true, pixelated: true, content: { pl: { meta: 'Gameleons', title: withYear('Viki Vans', 'viki-vans') }, en: { meta: 'Gameleons', title: withYear('Viki Vans', 'viki-vans') } } },
 ];

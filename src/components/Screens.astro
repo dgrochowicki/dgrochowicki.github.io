@@ -5,8 +5,8 @@
  * align start: ekrany od lewej, ucięte z prawej (np. prototyp klienta).
  * desktop: jeden zrzut panelu 1120 na 1200 (40 od góry i boków), ucięty od dołu; w połowie 896 na 588, ucięty z prawej.
  * bleed: trzy zrzuty po pół kadru, środkowy na środku, skrajne ucięte przy krawędziach (np. wireframe'y).
- * scroll: przesuwany rząd ekranów telefonu (od 40 z lewej, ucięty z prawej); przeciąganie myszą, dociąganie do ekranu,
- *   jednorazowa podpowiedź ruchu przy pierwszym pojawieniu się na ekranie.
+ * scroll: przesuwany rząd ekranów telefonu w tym samym rozmiarze co zawsze (290 na 1200), od 40 z lewej, ostatni ucięty z prawej;
+ *   przeciąganie myszą, dociąganie do ekranu.
  * Każdy ekran otwiera się w lightboxie.
  */
 import { Image, getImage } from 'astro:assets';
@@ -23,13 +23,13 @@ const items = await Promise.all(screens.map(async (k) => {
 <div class:list={['screens', tone, align, { half, desktop, bleed, scroll }]} data-ratio={ratio}>
   {items.map(({ meta, full }) => (
     <a class="screen" href={full} data-lightbox data-caption="">
-      <Image src={meta} alt="" widths={desktop || bleed ? [600, 1120, 1800, 2240] : [300, 600, 900]} sizes={bleed ? '(max-width: 1248px) 50vw, 600px' : desktop ? (half ? '(max-width: 960px) 150vw, 900px' : '(max-width: 1248px) 100vw, 1120px') : scroll ? '(max-width: 960px) 60vw, 360px' : half ? '(max-width: 960px) 50vw, 290px' : '(max-width: 960px) 25vw, 290px'} loading="lazy" />
+      <Image src={meta} alt="" widths={desktop || bleed ? [600, 1120, 1800, 2240] : [300, 600, 900]} sizes={bleed ? '(max-width: 1248px) 50vw, 600px' : desktop ? (half ? '(max-width: 960px) 150vw, 900px' : '(max-width: 1248px) 100vw, 1120px') : half ? '(max-width: 960px) 50vw, 290px' : '(max-width: 960px) 25vw, 290px'} loading="lazy" />
     </a>
   ))}
 </div>
 
 <script>
-  // Przesuwany rząd: przeciąganie myszą (dotyk i trackpad działają natywnie) i jednorazowa podpowiedź ruchu
+  // Przesuwany rząd: przeciąganie myszą (dotyk i trackpad działają natywnie)
   document.querySelectorAll<HTMLElement>('.screens.scroll').forEach((row) => {
     let x0 = 0, s0 = 0, moved = false, down = false;
     row.addEventListener('pointerdown', (e) => {
@@ -52,18 +52,6 @@ const items = await Promise.all(screens.map(async (k) => {
     row.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
     row.addEventListener('dragstart', (e) => e.preventDefault());
 
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    new IntersectionObserver((entries, o) => {
-      if (!entries[0].isIntersecting) return;
-      o.disconnect();
-      if (row.scrollLeft > 0 || row.scrollWidth <= row.clientWidth) return;
-      row.classList.add('dragging'); // bez dociągania na czas podpowiedzi
-      row.scrollTo({ left: 96, behavior: 'smooth' });
-      setTimeout(() => {
-        row.scrollTo({ left: 0, behavior: 'smooth' });
-        setTimeout(() => row.classList.remove('dragging'), 600);
-      }, 700);
-    }, { threshold: 0.6 }).observe(row);
   });
 </script>
 
@@ -89,13 +77,12 @@ const items = await Promise.all(screens.map(async (k) => {
   .bleed { aspect-ratio: 1200 / 447; padding: 3.33% 0 0; }
   .bleed .screen { width: 50%; }
   .bleed .screen :global(img) { border-radius: var(--radius-s) var(--radius-s) 0 0; }
-  /* Scroll: kadr 1200 × 600, ekrany 360 (30%), odstęp 20, od 40 z lewej; na końcu 40 zapasu */
+  /* Scroll: ekrany jak w zwykłym kadrze (290, odstęp 20), od 40 z lewej; na końcu 40 zapasu */
   .scroll { justify-content: flex-start; padding-left: 3.33%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-left: 3.33%; scrollbar-width: none; cursor: grab; overscroll-behavior-x: contain; }
   .scroll::-webkit-scrollbar { display: none; }
   .scroll::after { content: ''; flex: none; width: 1.67%; } /* + gap = 40 zapasu na końcu */
-  .scroll .screen { width: 30%; scroll-snap-align: start; }
+  .scroll .screen { scroll-snap-align: start; }
   .scroll.dragging { scroll-snap-type: none; cursor: grabbing; }
   .scroll.dragging .screen { cursor: grabbing; }
   .scroll :global(img) { user-select: none; -webkit-user-drag: none; }
-  @media (max-width: 960px) { .scroll .screen { width: 60%; } }
 </style>

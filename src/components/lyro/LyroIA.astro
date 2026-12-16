@@ -30,21 +30,21 @@ const STAGES = [
   },
   {
     tab: pl ? 'Po: Profile' : 'After: Profile',
-    order: ['hub', 'kn', 'qa', 'sug', 'beh', 'g', 'pr', 'pa', 'ho', 'play', 'ch', 'conn', 'ac', 'mcp', 'aud', 'prof'],
+    order: ['prof', 'hub', 'kn', 'qa', 'sug', 'beh', 'g', 'pr', 'pa', 'ho', 'play', 'ch', 'conn', 'ac', 'mcp', 'aud'],
     mark: pl
-      ? { qa: 'nowy model', prof: 'zamiast Configure', ac: 'przeniesione', aud: 'przeniesione', conn: 'nowe' }
-      : { qa: 'new model', prof: 'replaces Configure', ac: 'moved', aud: 'moved', conn: 'new' },
+      ? { qa: 'nowy model', prof: 'na górze', ac: 'przeniesione', aud: 'przeniesione', conn: 'nowe' }
+      : { qa: 'new model', prof: 'at the top', ac: 'moved', aud: 'moved', conn: 'new' },
     title: pl ? 'Agent ma profil' : 'The agent has a profile',
     text: pl
-      ? 'Configure znika. Tożsamość agenta (imię, język, ton) trafia do Profile. Rzeczy używane w wielu miejscach (Actions, MCP, Audiences) lądują w Connectors & MCP.'
-      : "Configure goes away. The agent's identity (name, language, tone) moves to Profile. Things used in many places (Actions, MCP, Audiences) move to Connectors & MCP.",
+      ? 'Tożsamość agenta (imię, język, ton) trafia do Profile, na samą górę nawigacji. Rzeczy używane w wielu miejscach (Actions, MCP, Audiences) lądują w Connectors & MCP.'
+      : "The agent's identity (name, language, tone) moves to Profile, at the very top of the navigation. Things used in many places (Actions, MCP, Audiences) move to Connectors & MCP.",
     list: pl
       ? ['Profile przedstawia agenta, a nie zbiera resztę ustawień', 'Audiences są używane w całym agencie, więc nie należą do jednego miejsca', 'Copilot wychodzi poza Lyro', 'Wiedza: jeden model Q&A, źródło to tylko pochodzenie']
       : ['Profile introduces the agent instead of collecting leftover settings', 'Audiences are used across the agent, so they do not belong to one place', 'Copilot moves out of Lyro', 'Knowledge: one Q&A model, the source is only where it came from'],
   },
   {
     tab: pl ? 'Koncepcja: Roles' : 'Concept: Roles',
-    order: ['hub', 'kn', 'qa', 'sug', 'beh', 'roles', 'pa', 'play', 'ch', 'conn', 'ac', 'mcp', 'aud', 'prof'],
+    order: ['prof', 'hub', 'kn', 'qa', 'sug', 'beh', 'roles', 'pa', 'play', 'ch', 'conn', 'ac', 'mcp', 'aud'],
     mark: pl ? { roles: 'połączone' } : { roles: 'merged' },
     title: pl ? 'Roles zamiast trzech sekcji' : 'Roles instead of three sections',
     text: pl

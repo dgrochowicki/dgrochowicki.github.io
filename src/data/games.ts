@@ -99,6 +99,7 @@ export const games: Game[] = [
     ),
     anims: [
       { file: 'run', label: g('Schizoo, bieg', 'Schizoo, run') },
+      { file: 'jump', label: g('Schizoo, skok', 'Schizoo, jump') },
       { file: 'roll', label: g('Schizoo, kula', 'Schizoo, roll') },
       { file: 'shock', label: g('Schizoo, porażenie', 'Schizoo, shock') },
       { file: 'robot', label: g('Robot', 'Robot') },

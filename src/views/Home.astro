@@ -7,7 +7,7 @@ import FeaturedWork from '../components/home/FeaturedWork.astro';
 import Tile from '../components/home/Tile.astro';
 import AsciiPortrait from '../components/home/AsciiPortrait.astro';
 import { principles } from '../data/about';
-import { hero, stats, sections, moreProjects, archiveFacts, archiveGames } from '../data/home';
+import { hero, stats, sections, moreProjects, archiveGames } from '../data/home';
 import { href, type Lang } from '../lib/i18n';
 import { site } from '../data/site';
 import { img } from '../lib/images';
@@ -67,10 +67,10 @@ const s = sections[lang];
       <header class="head">
         <p class="eyebrow">{s.archive.eyebrow}</p>
         <h2>{s.archive.title}</h2>
-        <div class="head-row main"><p>{s.archive.text}</p><a class="more" href={href(lang === 'pl' ? 'archiwum' : 'archive', lang)}>{s.archive.all}</a></div>
+        <div class="head-row main"><p>{s.archive.text}</p></div>
       </header>
-      <div class="archive-facts"><Facts items={archiveFacts[lang]} /></div>
       <div class="tiles games">{archiveGames.map((g) => <Tile item={g} lang={lang} />)}</div>
+      <a class="more after" href={href(lang === 'pl' ? 'archiwum' : 'archive', lang)}>{s.archive.all}</a>
     </div>
   </section>
 
@@ -120,9 +120,7 @@ const s = sections[lang];
 
   /* Kafle 2:1 (więcej projektów) i 1:2 (gry) */
   .tiles { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
-  /* Fakty w archiwum: dodatkowe 24 px nad i pod (razem z gap 40 daje 64) */
-  .archive-facts { padding: 24px 0; }
-  .tiles.games { grid-template-columns: 1fr 2fr; margin-top: 40px; }
+  .tiles.games { grid-template-columns: 1fr 2fr; }
   @media (max-width: 960px) { .tiles, .tiles.games { grid-template-columns: 1fr; } }
 
   /* Zasady: 3 × 2 */

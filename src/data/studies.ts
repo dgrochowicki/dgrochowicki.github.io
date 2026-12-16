@@ -55,6 +55,8 @@ export type Study = {
   cover: string;
   /** Okładka jako zrzut panelu w kadrze (Screens desktop) zamiast gotowej grafiki */
   coverScreens?: boolean;
+  /** Link do działającej wersji (przycisk pod leadem) */
+  url?: string;
   /** Krótka nazwa (np. w „Następny case study”) */
   name: string;
   content: L10n<StudyContent>;
@@ -63,6 +65,7 @@ export type Study = {
 const cr = 'studies/child-reward';
 const co = 'studies/coresender';
 const ly = 'studies/lyro';
+const au = 'studies/aurora';
 
 export const studies: Study[] = [
   {
@@ -549,6 +552,138 @@ export const studies: Study[] = [
             ],
           },
           { type: 'image', image: `${co}/landing` },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'aurora-now',
+    cover: 'projects/aurora-now/1',
+    url: 'https://dgrochowicki.github.io/Aurora/',
+    name: 'Aurora Now',
+    content: {
+      pl: {
+        label: 'Projekt własny · Mobile web',
+        title: 'Aurora Now. Czy dziś warto wyjść zobaczyć zorzę?',
+        summary: 'Aplikacja, która łączy aktywność zorzy, zachmurzenie i jasność nieba w jedną odpowiedź dla wybranego miejsca. Zaprojektowałem ją i zbudowałem sam, z pomocą Claude Code.',
+        meta: [
+          { title: 'Rola', text: 'Projekt i front-end' },
+          { title: 'Narzędzia', text: 'Figma, Claude Code' },
+          { title: 'Typ', text: 'Projekt własny' },
+          { title: 'Data', text: '2026' },
+        ],
+        blocks: [
+          {
+            type: 'text',
+            label: 'Kontekst i background',
+            lead: 'Projekt z własnej potrzeby.',
+            text: ['Zorzę w Polsce widać rzadko i krótko. Żeby jej nie przegapić, sprawdzałem kilka źródeł naraz: model NOAA, indeks Kp, wiatr słoneczny, prognozę chmur i fazę Księżyca. Żadna aplikacja nie odpowiadała prosto na pytanie, które naprawdę zadaję: czy dziś, stąd, warto wyjść.'],
+          },
+          { type: 'screens', screens: [`${au}/home`, `${au}/tiles`, `${au}/magnetometer`, `${au}/places`] },
+          {
+            type: 'text',
+            label: 'Problem',
+            lead: 'Dane są, odpowiedzi nie ma.',
+            text: ['Dane o pogodzie kosmicznej są publiczne, ale surowe: nanotesle, indeksy, mapy modeli. A zorza nad Norwegią nic nie znaczy, gdy nad głową są chmury albo świeci Księżyc w pełni. **Trzeba połączyć kilka źródeł i powiedzieć wprost, co z nich wynika.**'],
+          },
+          {
+            type: 'items',
+            joined: true,
+            label: 'Wyzwania',
+            items: [
+              { title: 'Uczciwy wynik', text: 'Procent to autorski wskaźnik, a nie prawdopodobieństwo. Interfejs nie może udawać pewności, której nie ma.' },
+              { title: 'Stare i brakujące dane', text: 'NOAA czasem nie odpowiada. Lepiej pokazać „Brak danych” i wiek pomiaru niż liczbę, która wygląda na aktualną.' },
+              { title: 'Noc i jedna ręka', text: 'Aplikację sprawdza się na telefonie, w ciemności i na zimnie. Wszystko ważne musi być na pierwszym ekranie.' },
+            ],
+          },
+          { type: 'statement', divider: true, label: 'Cel', text: 'Jedno zdanie zamiast pięciu wykresów: czy warto, kiedy i w którą stronę patrzeć.' },
+          {
+            type: 'decisions',
+            divider: true,
+            label: 'Kluczowe decyzje',
+            text: 'Krótko: co zaprojektowałem i dlaczego.',
+            items: [
+              { title: 'Zdanie zamiast liczby.', text: 'Góra ekranu to jedno zdanie o aktywności, szansie i warunkach. Pod nim 12 najbliższych godzin, a niżej kafelki z danymi dla tych, którzy chcą wiedzieć więcej.', screens: [`${au}/home`], half: true },
+              { title: 'Kolor mówi, czy sprzyja.', text: 'Cztery poziomy: szary nie sprzyja, biały neutralnie, fiolet sprzyja, zieleń mocno sprzyja. Kolor wspiera opis, a nie go zastępuje.', screens: [`${au}/tiles`], half: true },
+              { title: 'Wykresy do czytania palcem.', text: 'Skala dopasowana do danych zamiast pustej osi, średnia z 5 minut zamiast szumu i podgląd wartości po przesunięciu palcem.', screens: [`${au}/scale-before`, `${au}/scale-after`, `${au}/scrub`, `${au}/magnetometer`] },
+              { title: 'Mapa pokazuje samą aktywność.', text: 'Kolor mapy to model NOAA, bez chmur i Księżyca. Linijka pod legendą mówi, jaka jest szansa w wybranym miejscu i co ją obniża.', screens: [`${au}/map`], half: true },
+              { title: 'Miejsca jak karty.', text: 'Każde zapisane miejsce ma godzinę, szansę teraz i zachmurzenie, a przy szansie od 10% zieloną poświatę.', screens: [`${au}/places`], half: true },
+            ],
+          },
+          {
+            type: 'effect',
+            divider: true,
+            label: 'Efekt',
+            text: 'Od pomysłu do działającej\naplikacji w miesiąc.',
+            stats: [
+              { value: '220', label: 'commitów od pierwszej wersji' },
+              { value: '5 min', label: 'odświeżanie danych z NOAA i Open-Meteo' },
+              { value: '402 px', label: 'bazowy ekran; działa też jako aplikacja z ekranu początkowego iPhone’a' },
+              { value: '0', label: 'frameworków: statyczna aplikacja z testami modelu' },
+            ],
+          },
+        ],
+      },
+      en: {
+        label: 'Side project · Mobile web',
+        title: 'Aurora Now. Is it worth going out to see the aurora tonight?',
+        summary: 'An app that combines aurora activity, cloud cover and sky brightness into one answer for a chosen place. I designed and built it myself, with Claude Code.',
+        meta: [
+          { title: 'Role', text: 'Design and front-end' },
+          { title: 'Tools', text: 'Figma, Claude Code' },
+          { title: 'Type', text: 'Side project' },
+          { title: 'Date', text: '2026' },
+        ],
+        blocks: [
+          {
+            type: 'text',
+            label: 'Context and background',
+            lead: 'Built out of my own need.',
+            text: ['In Poland the aurora is rare and short. Not to miss it, I checked several sources at once: the NOAA model, the Kp index, solar wind, cloud forecasts and the Moon phase. No app answered the question I actually ask: is it worth going out tonight, from here.'],
+          },
+          { type: 'screens', screens: [`${au}/home`, `${au}/tiles`, `${au}/magnetometer`, `${au}/places`] },
+          {
+            type: 'text',
+            label: 'Problem',
+            lead: 'The data is there, the answer is not.',
+            text: ['Space weather data is public but raw: nanoteslas, indices, model maps. And an aurora over Norway means nothing when there are clouds overhead or a full Moon. **You have to combine several sources and say plainly what follows from them.**'],
+          },
+          {
+            type: 'items',
+            joined: true,
+            label: 'Challenges',
+            items: [
+              { title: 'An honest score', text: 'The percentage is my own indicator, not a probability. The interface must not pretend to be more certain than it is.' },
+              { title: 'Stale and missing data', text: 'NOAA sometimes does not respond. Better to show “No data” and the age of the reading than a number that looks current.' },
+              { title: 'Night and one hand', text: 'People check it on a phone, in the dark and in the cold. Everything important has to be on the first screen.' },
+            ],
+          },
+          { type: 'statement', divider: true, label: 'Goal', text: 'One sentence instead of five charts: is it worth it, when, and which way to look.' },
+          {
+            type: 'decisions',
+            divider: true,
+            label: 'Key decisions',
+            text: 'In short: what I designed and why.',
+            items: [
+              { title: 'A sentence instead of a number.', text: 'The top of the screen is one sentence about activity, chance and conditions. Below it the next 12 hours, and further down tiles with data for those who want to know more.', screens: [`${au}/home`], half: true },
+              { title: 'Colour says whether it helps.', text: 'Four levels: grey does not help, white is neutral, violet helps, green helps a lot. Colour supports the label rather than replacing it.', screens: [`${au}/tiles`], half: true },
+              { title: 'Charts you read with a finger.', text: 'A scale fitted to the data instead of an empty axis, a 5-minute average instead of noise, and the value under your finger as you scrub.', screens: [`${au}/scale-before`, `${au}/scale-after`, `${au}/scrub`, `${au}/magnetometer`] },
+              { title: 'The map shows activity only.', text: 'The map colour is the NOAA model, without clouds or the Moon. A line under the legend says what the chance is at the chosen place and what lowers it.', screens: [`${au}/map`], half: true },
+              { title: 'Places as cards.', text: 'Each saved place shows local time, the chance now and cloud cover, with a green glow when the chance is 10% or more.', screens: [`${au}/places`], half: true },
+            ],
+          },
+          {
+            type: 'effect',
+            divider: true,
+            label: 'Outcome',
+            text: 'From an idea to a working\napp in a month.',
+            stats: [
+              { value: '220', label: 'commits since the first version' },
+              { value: '5 min', label: 'data refresh from NOAA and Open-Meteo' },
+              { value: '402 px', label: 'base screen; also works as an iPhone home screen app' },
+              { value: '0', label: 'frameworks: a static app with model tests' },
+            ],
+          },
         ],
       },
     },

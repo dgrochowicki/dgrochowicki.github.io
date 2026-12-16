@@ -28,7 +28,7 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
 ---
 <Base lang={lang} title={c.title} alt={`portfolio/${item.slug}`} active="portfolio" description={c.summary}>
   <article class="study" data-study={item.slug}>
-    <StudyHero lang={lang} label={c.label} title={c.title} summary={c.summary} meta={c.meta}>
+    <StudyHero lang={lang} label={c.label} title={c.title} summary={c.summary} meta={c.meta} url={item.url}>
       {item.coverScreens ? <Screens screens={[item.cover]} desktop /> : hasImg(item.cover) ? <Figure src={item.cover} eager frame={false} /> : <div class="ph">{item.cover}</div>}
     </StudyHero>
 
@@ -150,6 +150,7 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
   [data-study='child-reward'] { --tint: #fce6b9; }
   [data-study='coresender'] { --tint: #dee2e5; }
   [data-study='lyro'] { --tint: #e0e7ff; }
+  [data-study='aurora-now'] { --tint: #e4ddf4; }
 
   /* Obrazy: zaokrąglony kadr; placeholder, dopóki nie ma pliku */
   .pic :global(.fig a) { border-radius: var(--radius); overflow: hidden; }

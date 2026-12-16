@@ -4,7 +4,7 @@ import FeaturedWork from '../components/home/FeaturedWork.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Contact from '../components/Contact.astro';
 import { projects, categories, type Category } from '../data/projects';
-import { studies } from '../data/studies';
+import { featured } from '../data/home';
 import { ui, type Lang } from '../lib/i18n';
 
 interface Props { lang: Lang }
@@ -28,8 +28,8 @@ const L = pl
       more: 'More projects',
       moreText: 'SaaS products, fintech, websites, games and side projects.',
     };
-// Projekty z case study (Coresender, Child Reward) są wyżej, tu ich nie powtarzamy
-const list = projects.filter((p) => !studies.some((s) => s.slug === p.slug));
+// Projekty z dużych kart (Coresender, Child Reward) są wyżej, tu ich nie powtarzamy
+const list = projects.filter((p) => !featured.some((f) => f.href === `portfolio/${p.slug}`));
 const SHOW = 6;
 const cats = (Object.keys(categories) as Category[]).filter((c) => list.some((p) => p.category === c));
 ---

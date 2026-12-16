@@ -3,8 +3,8 @@
 import Facts from '../home/Facts.astro';
 import type { Fact } from '../../data/home';
 import { href, ui, type Lang } from '../../lib/i18n';
-interface Props { lang: Lang; label: string; title: string; summary: string; meta: Fact[] }
-const { lang, label, title, summary, meta } = Astro.props;
+interface Props { lang: Lang; label: string; title: string; summary: string; meta: Fact[]; url?: string }
+const { lang, label, title, summary, meta, url } = Astro.props;
 const t = ui[lang];
 ---
 <header class="wrap hero">
@@ -12,6 +12,7 @@ const t = ui[lang];
   <p class="eyebrow">{label}</p>
   <h1>{title}</h1>
   <p class="lead">{summary}</p>
+  {url && <a class="btn primary live" href={url} target="_blank" rel="noopener">{lang === 'pl' ? 'Otwórz aplikację' : 'Open the app'} ↗</a>}
 </header>
 <div class="wrap">
   <div class="meta"><Facts items={meta} /></div>
@@ -25,6 +26,7 @@ const t = ui[lang];
   .hero .eyebrow { margin: var(--space-section) 0 24px; }
   .hero h1 { max-width: 1000px; }
   .hero .lead { margin: 24px 0 0; max-width: 800px; }
+  .live { margin-top: 32px; } /* jak przyciski w hero na głównej */
   .meta { padding: var(--space-section) 0; }
   /* Meta ma krótkie wartości: na mobile zawsze po 2 w wierszu */
   @media (max-width: 600px) { .meta :global(.facts) { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; } }

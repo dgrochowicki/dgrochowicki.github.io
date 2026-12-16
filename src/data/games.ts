@@ -136,6 +136,19 @@ export const games: Game[] = [
       { file: 'interaction', label: g('Interakcja', 'Interaction') },
       { file: 'poof', label: g('Chmura', 'Poof') },
     ] },
+  { slug: 'raptor', title: 'Raptor: Heavy Squad', year: '2004', genre: g('Strzelanka', 'Shooter'), screens: 4,
+    text: g(
+      'Strzelanka z widokiem z boku: gracz steruje mechem, który strzela do wszystkiego, co się rusza. Trzy scenerie: zniszczone miasto na bagnach, most i miasto. Kąt ramion mecha wyznacza kierunek strzału, a obok broni podstawowej są bronie specjalne. Na drodze stają żołnierze (z minigunem, bazooką, saperzy, spadochroniarze, samobójcy), czołgi i helikoptery.',
+      'A side-view shooter: the player controls a mech that shoots at everything that moves. Three settings: a ruined city in the swamps, a bridge and the city. The angle of the mech’s arms sets the direction of fire, and there are special weapons next to the main gun. In the way stand soldiers (minigunners, bazookas, sappers, paratroopers, suicide runners), tanks and helicopters.',
+    ),
+    anims: [
+      { file: 'mech-walk', label: g('Mech, chód', 'Mech, walk') },
+      { file: 'mech-aim', label: g('Mech, kąty ramion', 'Mech, arm angles') },
+      { file: 'mech-fire', label: g('Mech, strzał', 'Mech, firing') },
+      { file: 'soldier-run', label: g('Żołnierz, bieg', 'Soldier, run') },
+      { file: 'soldier-shoot', label: g('Żołnierz, strzał', 'Soldier, shooting') },
+      { file: 'soldier-bazooka', label: g('Żołnierz z bazooką', 'Bazooka soldier') },
+    ] },
   { slug: '4x4-extreme-rally', title: '4x4 Extreme Rally', client: 'Gameleons', year: '2006', genre: racing, screens: 4,
     text: g(
       'Gra rajdowa z trzema trybami rozgrywki i 27 trasami w trzech malowniczych sceneriach. Cztery samochody z tuningiem, nawierzchnie, które zmieniają prowadzenie auta, dynamiczna pogoda, animowane tła i cienie. W trybie Bluetooth można ścigać się ze znajomymi.',
@@ -202,7 +215,6 @@ export const games: Game[] = [
     anims: [
       { file: 'warlock-attack', label: g('Glapharoc, atak', 'Glapharoc, attack') },
     ] },
-  { slug: 'raptor', title: 'Raptor: Heavy Squad', genre: g('Strzelanka', 'Shooter'), screens: 3 },
   { slug: 'euro-football', title: 'Euro Football', genre: sport, screens: 3 },
 ];
 

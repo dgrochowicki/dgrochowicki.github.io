@@ -183,11 +183,11 @@ export const games: Game[] = [
     ) },
   { slug: 'swords-of-fury', title: 'Swords of Fury', client: 'Gameleons', year: '2006', genre: g('Hack and slash', 'Hack and slash'), screens: 4,
     text: g(
-      'Mroczny hack and slash: pradawne zło budzi się po tysiącu lat snu. Dwie postacie do wyboru, mistrz miecza i czarnoksiężnik, 12 poziomów (cmentarze, lochy, zamki, świątynie), 25 rodzajów przeciwników z bossami, czary i kombosy rozwijane w trzech stopniach oraz tryb wspólnej gry przez Bluetooth.',
-      'A dark hack and slash: an ancient evil wakes from a thousand-year sleep. Two playable characters, a sword master and a warlock, 12 levels (cemeteries, dungeons, castles, temples), 25 enemy types including bosses, spells and combos with three power levels, and a Bluetooth co-op mode.',
+      'Mroczny hack and slash: pradawne zło budzi się po tysiącu lat snu. Do wyboru dwie postacie: Thardenis walczy mieczem, a Glapharoc rzuca czary z laski. 12 lokacji (cmentarze, lochy, zamki, świątynie), klucze do sekretnych bram, 25 rodzajów przeciwników z bossami, czary i kombosy w trzech stopniach mocy oraz tryb wspólnej gry przez Bluetooth.',
+      'A dark hack and slash: an ancient evil wakes from a thousand-year sleep. Two playable characters: Thardenis fights with a sword, Glapharoc casts spells from a staff. 12 locations (cemeteries, dungeons, castles, temples), keys to secret gates, 25 enemy types including bosses, spells and combos with three power levels, and a Bluetooth co-op mode.',
     ),
     anims: [
-      { file: 'warlock-attack', label: g('Czarownik, atak', 'Warlock, attack') },
+      { file: 'warlock-attack', label: g('Glapharoc, atak', 'Glapharoc, attack') },
     ] },
   { slug: 'rabbit', title: 'Rabbit: Terror of the Wood', genre: g('Zręcznościowa', 'Arcade'), screens: 4 },
   { slug: 'raptor', title: 'Raptor: Heavy Squad', genre: g('Strzelanka', 'Shooter'), screens: 3 },

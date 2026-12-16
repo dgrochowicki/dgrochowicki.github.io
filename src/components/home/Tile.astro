@@ -29,7 +29,7 @@ const src = img(item.image);
   .tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgb(4 4 4 / 0.6)); }
   .cap { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 4px; }
   .meta { font-family: var(--mono); font-size: var(--text-m); line-height: var(--text-m-lh); color: rgb(255 255 255 / 0.8); letter-spacing: 0; }
-  strong { font-size: var(--h4); line-height: var(--h4-lh); font-weight: 600; letter-spacing: var(--tracking); color: rgb(255 255 255 / 0.9); }
+  strong { font-size: var(--h4); line-height: var(--h4-lh); font-weight: 600; letter-spacing: var(--tracking); color: #fff; }
   a.tile:hover :global(img), a.tile:hover img, button.tile:hover img { transform: scale(1.02); }
   button.tile { width: 100%; border: 0; font: inherit; text-align: left; cursor: pointer; }
   @media (prefers-reduced-motion: reduce) { .tile :global(img), .tile img { transition: none; } }

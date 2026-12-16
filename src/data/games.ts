@@ -124,6 +124,18 @@ export const games: Game[] = [
       { file: 'cage', label: g('Uwolnienie przyjaciela', 'Freeing a friend') },
       { file: 'poof', label: g('Bonus', 'Pick-up') },
     ] },
+  { slug: 'rabbit', title: 'Rabbit: Terror of the Wood', year: '2004', genre: g('Zręcznościowa ze skradaniem', 'Stealth arcade'), screens: 5,
+    text: g(
+      'Po polsku Zając Postrach Lasu. Zając, który żadnemu zwierzakowi nie przepuści, musi z zaskoczenia „wejść w interakcję” z każdym zwierzęciem na planszy: lisem, niedźwiedziem, dzikiem, kurą i psem. Podchodzi je od tyłu, chowa się w krzakach i pilnuje paska zapału, bo gdy dojdzie do 100, pada. Każde zwierzę zachowuje się inaczej: lis się rozgląda, dzik szarżuje, a kury uciekają do kurnika i alarmują inne.',
+      'Released in Polish as Zając Postrach Lasu. A hare who won’t let any animal pass has to sneak up and “interact” with every animal on the level: fox, bear, boar, hen and dog. He approaches from behind, hides in bushes and watches his eagerness meter, because at 100 he collapses. Each animal behaves differently: the fox looks around, the boar charges, and hens run to the coop and alert the others.',
+    ),
+    anims: [
+      { file: 'rabbit', label: g('Zając', 'Hare') },
+      { file: 'fox', label: g('Lis', 'Fox') },
+      { file: 'bear-turn', label: g('Niedźwiedź, obrót', 'Bear, turning') },
+      { file: 'interaction', label: g('Interakcja', 'Interaction') },
+      { file: 'poof', label: g('Chmura', 'Poof') },
+    ] },
   { slug: '4x4-extreme-rally', title: '4x4 Extreme Rally', client: 'Gameleons', year: '2006', genre: racing, screens: 4,
     text: g(
       'Gra rajdowa z trzema trybami rozgrywki i 27 trasami w trzech malowniczych sceneriach. Cztery samochody z tuningiem, nawierzchnie, które zmieniają prowadzenie auta, dynamiczna pogoda, animowane tła i cienie. W trybie Bluetooth można ścigać się ze znajomymi.',
@@ -190,7 +202,6 @@ export const games: Game[] = [
     anims: [
       { file: 'warlock-attack', label: g('Glapharoc, atak', 'Glapharoc, attack') },
     ] },
-  { slug: 'rabbit', title: 'Rabbit: Terror of the Wood', genre: g('Zręcznościowa', 'Arcade'), screens: 4 },
   { slug: 'raptor', title: 'Raptor: Heavy Squad', genre: g('Strzelanka', 'Shooter'), screens: 3 },
   { slug: 'euro-football', title: 'Euro Football', genre: sport, screens: 3 },
 ];

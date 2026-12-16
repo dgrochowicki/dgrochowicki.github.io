@@ -33,7 +33,7 @@ const facts = (x: (typeof games)[number]) => [
   <StudyHero lang={lang} label={a.eyebrow} title={a.title} summary={a.text} meta={archiveFacts[lang]} />
 
   <section class="wrap games">
-    <p class="scale">{a.scale}</p>
+    <p class="scale"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Zm-12-80V80a12,12,0,0,1,24,0v52a12,12,0,0,1-24,0Zm28,40a16,16,0,1,1-16-16A16,16,0,0,1,144,172Z"/></svg><span>{a.scale}</span></p>
     <ul class="cards">
       {games.map((x) => (
         <li>
@@ -150,7 +150,8 @@ const facts = (x: (typeof games)[number]) => [
   .games { padding-bottom: var(--space-section); }
   /* Karty jak na głównej: pierwszy rząd wąska + szeroka (1 : 2), dalej po 3 */
   .cards { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-  .scale { margin: 0 0 24px; color: var(--fg-2); font-size: var(--text-m); line-height: var(--text-m-lh); }
+  .scale { display: flex; align-items: center; gap: 8px; margin: 0 0 24px; color: var(--fg-2); font-size: var(--text-m); line-height: var(--text-m-lh); }
+  .scale svg { flex: none; width: 16px; height: 16px; }
   .note { margin: 40px 0 0; color: var(--fg-2); font-size: var(--text-m); line-height: var(--text-m-lh); }
   @media (max-width: 1100px) { .cards { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 860px) { .cards { grid-template-columns: 1fr 1fr; } }

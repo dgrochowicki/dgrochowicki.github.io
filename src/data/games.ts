@@ -61,7 +61,8 @@ export const games: Game[] = [
   { slug: 'pirates-den', title: "Pirates' Den", client: 'Gameleons', year: '2008', genre: g('Gry karciane i w kości', 'Card and dice games'), screens: 4 },
   { slug: 'euro-football', title: 'Euro Football', genre: sport, screens: 3 },
   { slug: 'mr-schizoo', title: 'Mr Schizoo', genre: platform, screens: 4 },
-  { slug: '4x4-extreme-rally-world-tour', title: '4x4 Extreme Rally World Tour', client: 'Gameleons', year: '2008', genre: racing, screens: 11,
+  { slug: '4x4-extreme-rally-world-tour', title: '4x4 Extreme Rally World Tour', client: 'Gameleons', year: '2008', genre: racing, screens: 12,
+    anims: ['ATC', 'Archon', 'Couguar', 'Niccora', 'Watanable'].map((n) => ({ file: n.toLowerCase(), label: g(n, n) })),
     text: g(
       'Nowa odsłona 4x4 Extreme Rally, tym razem rajd dookoła świata. Trasy po szutrze i asfalcie z przejazdami kolejowymi, wyścigi nocą w świetle reflektorów, wybór i tuning samochodów oraz nitro.',
       'A new instalment of 4x4 Extreme Rally, this time a rally around the world. Gravel and tarmac tracks with railway crossings, night races lit by headlights, car selection and tuning, and nitro.',

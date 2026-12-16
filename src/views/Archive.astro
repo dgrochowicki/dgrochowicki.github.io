@@ -44,6 +44,7 @@ const facts = (x: (typeof games)[number]) => [
   </section>
 
   <dialog class="panel" aria-label={a.title} autofocus>
+    <div class="sheet">
     {games.map((x) => {
       const sprites = folder(`games/${x.slug}/sprites`);
       return (
@@ -90,6 +91,7 @@ const facts = (x: (typeof games)[number]) => [
         </article>
       );
     })}
+    </div>
   </dialog>
 
   <Contact lang={lang} />
@@ -144,11 +146,14 @@ const facts = (x: (typeof games)[number]) => [
   @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
 
   /* Panel gry (Figma: Modal _game details) */
-  .panel { width: min(1200px, calc(100vw - 2 * var(--pad))); max-height: calc(100vh - 2 * var(--pad)); padding: var(--space-inset) 56px; border: 0; border-radius: var(--radius); background: var(--bg); color: var(--fg-1); }
+  /* Okno ma wysokość treści; przewija się cała warstwa nad stroną (bez paska w samym oknie). Klik obok okna zamyka. */
+  .panel { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 80px var(--pad); border: 0; background: transparent; overflow-y: auto; }
+  .sheet { width: min(1200px, 100%); margin: 0 auto; padding: var(--space-inset) 56px; border-radius: var(--radius); background: var(--bg); color: var(--fg-1); }
   .panel:focus, .panel:focus-visible { outline: none; } /* fokus na samym panelu po otwarciu, nie na przycisku */
   /* Strona pod otwartym modalem się nie przewija; przewijanie panelu nie przechodzi na stronę */
   :global(html:has(dialog.panel[open])) { overflow: hidden; }
-  .panel { overscroll-behavior: contain; }
+  .panel { overscroll-behavior: contain; scrollbar-width: none; }
+  .panel::-webkit-scrollbar { display: none; }
   .panel::backdrop { background: rgb(4 4 4 / 0.7); }
   .panel article { display: flex; flex-direction: column; gap: 40px; }
   .panel article[hidden] { display: none; }
@@ -178,7 +183,8 @@ const facts = (x: (typeof games)[number]) => [
   .sprites { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
   .sprites img { max-width: 100%; height: auto; image-rendering: pixelated; }
   @media (max-width: 600px) {
-    .panel { padding: 24px; }
+    .panel { padding: 24px var(--pad); }
+    .sheet { padding: 24px; }
     .panel h2 { font-size: var(--h3); line-height: var(--h3-lh); }
     .card { flex-basis: 192px; }
   }

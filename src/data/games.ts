@@ -29,7 +29,7 @@ const platform = g('Platformówka', 'Platformer');
 const sport = g('Sport', 'Sports');
 
 export const games: Game[] = [
-  { slug: '4x4-extreme-rally-world-tour', title: '4x4 Extreme Rally World Tour', client: 'Gameleons', year: '2008', genre: racing, screens: 12, cover: 12,
+  { slug: '4x4-extreme-rally-world-tour', title: '4x4 Extreme Rally World Tour', client: 'Gameleons', year: '2008', genre: racing, screens: 11, cover: 11,
     anims: ['ATC', 'Archon', 'Couguar', 'Niccora', 'Watanable'].map((n) => ({ file: n.toLowerCase(), label: g(n, n) })),
     text: g(
       'Nowa odsłona 4x4 Extreme Rally, tym razem rajd dookoła świata. Trasy po szutrze i asfalcie z przejazdami kolejowymi, wyścigi nocą w świetle reflektorów, wybór i tuning samochodów oraz nitro.',

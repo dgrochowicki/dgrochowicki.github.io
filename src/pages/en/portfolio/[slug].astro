@@ -6,14 +6,14 @@ import ProjectPage from '../../../views/ProjectPage.astro';
 import EssayPage from '../../../views/EssayPage.astro';
 import { essay } from '../../../data/essay';
 import { cases } from '../../../data/cases';
-import { projects } from '../../../data/projects';
+import { projectPages } from '../../../data/projects';
 
 export function getStaticPaths() {
   return [
     ...cases.map((item) => ({ params: { slug: item.slug }, props: { kind: 'case' as const, item } })),
     ...studies.map((item) => ({ params: { slug: item.slug }, props: { kind: 'study' as const, item } })),
     // Projekt z nowym case study (studies.ts) nie dostaje już starej strony galerii
-    ...projects.filter((p) => !studies.some((s) => s.slug === p.slug)).map((item) => ({ params: { slug: item.slug }, props: { kind: 'project' as const, item } })),
+    ...projectPages.filter((p) => !studies.some((s) => s.slug === p.slug)).map((item) => ({ params: { slug: item.slug }, props: { kind: 'project' as const, item } })),
     { params: { slug: essay.slug }, props: { kind: 'essay' as const, item: essay } },
   ];
 }

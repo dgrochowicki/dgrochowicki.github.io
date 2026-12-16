@@ -4,15 +4,17 @@ import type { L10n } from '../lib/i18n';
  * Wcześniejsze projekty. Obrazy: wszystkie pliki z src/img/projects/<slug>/ (kolejność wg nazwy: 1, 2, 3...).
  * Opisy to szkic na podstawie zrzutów, popraw je, jeśli coś się nie zgadza.
  */
-export type Category = 'product' | 'fintech' | 'web' | 'lab';
-/** category 'lab' = Side projects (osobna sekcja). url = link zewnętrzny do działającej wersji (opcjonalny). */
-export type Project = { slug: string; title: string; category: Category; url?: string; content: L10n<{ summary: string; text: string }> };
+export type Category = 'product' | 'fintech' | 'web' | 'games' | 'lab';
+/** url = link zewnętrzny do działającej wersji (opcjonalny).
+ * image = własny obrazek karty (klucz w src/img) zamiast pierwszego pliku z projects/<slug>/; page: false = karta bez podstrony (np. gry). */
+export type Project = { slug: string; title: string; category: Category; url?: string; image?: string; page?: false; content: L10n<{ summary: string; text: string }> };
 
 export const categories: Record<Category, L10n> = {
   product: { pl: 'Produkty / SaaS', en: 'Products / SaaS' },
   fintech: { pl: 'Fintech / gaming', en: 'Fintech / gaming' },
   web: { pl: 'Strony www', en: 'Websites' },
-  lab: { pl: 'Side project', en: 'Side project' },
+  games: { pl: 'Gry', en: 'Games' },
+  lab: { pl: 'Projekty własne', en: 'Side projects' },
 };
 
 export const projects: Project[] = [
@@ -221,4 +223,29 @@ export const projects: Project[] = [
       en: { summary: 'An aesthetic medicine clinic website.', text: 'Treatments for women and men, doctors, patient testimonials.' },
     },
   },
+  {
+    slug: 'mr-schizoo',
+    title: 'Mr Schizoo',
+    category: 'games',
+    image: 'home/games/mr-schizoo',
+    page: false,
+    content: {
+      pl: { summary: "Gra na telefony (J2ME), Gameleons. Sprite'y, grafiki i animacje.", text: '' },
+      en: { summary: 'A mobile phone game (J2ME), Gameleons. Sprites, graphics and animations.', text: '' },
+    },
+  },
+  {
+    slug: 'viki-vans',
+    title: 'Viki Vans',
+    category: 'games',
+    image: 'home/games/viki-vans',
+    page: false,
+    content: {
+      pl: { summary: "Gra na telefony (J2ME), Gameleons. Sprite'y, grafiki i animacje.", text: '' },
+      en: { summary: 'A mobile phone game (J2ME), Gameleons. Sprites, graphics and animations.', text: '' },
+    },
+  },
 ];
+
+/** Projekty z własną podstroną */
+export const projectPages = projects.filter((p) => p.page !== false);

@@ -3,11 +3,11 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Contact from '../components/Contact.astro';
 import Facts from '../components/home/Facts.astro';
-import FeatureCard from '../components/home/FeatureCard.astro';
+import FeaturedWork from '../components/home/FeaturedWork.astro';
 import Tile from '../components/home/Tile.astro';
 import AsciiPortrait from '../components/home/AsciiPortrait.astro';
 import { principles } from '../data/about';
-import { hero, stats, sections, featured, tidioCases, moreProjects, archiveFacts, archiveGames } from '../data/home';
+import { hero, stats, sections, moreProjects, archiveFacts, archiveGames } from '../data/home';
 import { href, type Lang } from '../lib/i18n';
 import { site } from '../data/site';
 import { img } from '../lib/images';
@@ -16,7 +16,6 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const h = hero[lang];
 const s = sections[lang];
-const [lyro, ...rest] = featured;
 ---
 <Base lang={lang} alt="" description={h.lead}>
   <section class="hero divider-bottom">
@@ -49,24 +48,7 @@ const [lyro, ...rest] = featured;
         </div>
       </header>
 
-      <FeatureCard item={lyro} lang={lang} />
-      <p class="eyebrow-l tidio-label">{s.tidioMore}</p>
-      <ul class="tidio">
-        {tidioCases.map((c, n) => {
-          const Tag = c.slug ? 'a' : 'div';
-          return (
-            <li>
-              <Tag class="case" href={c.slug ? href(`portfolio/${c.slug}`, lang) : undefined}>
-                <span class="thumb"><Image src={img(c.image)} alt="" widths={[240, 480]} sizes="240px" loading="lazy" /></span>
-                <span class="eyebrow-l">Case_0{n + 1}</span>
-                <strong>{c.title[lang]}</strong>
-              </Tag>
-            </li>
-          );
-        })}
-      </ul>
-
-      {rest.map((item) => <><hr /><FeatureCard item={item} lang={lang} /></>)}
+      <FeaturedWork lang={lang} />
     </div>
   </section>
 
@@ -137,20 +119,6 @@ const [lyro, ...rest] = featured;
   .more:hover { color: var(--fg-2); }
   .more.after { display: inline-block; margin-top: 40px; }
 
-  /* Etykieta mono w treści (nie wersaliki) */
-  .eyebrow-l { font-family: var(--mono); font-size: var(--text-m); line-height: var(--text-m-lh); color: var(--fg-2); letter-spacing: 0; }
-  .tidio-label { margin: 64px 0 16px; }
-  .tidio { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
-  .case { display: flex; flex-direction: column; text-decoration: none; color: var(--fg-1); }
-  .thumb { display: block; height: 112px; border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--bg-soft); overflow: hidden; margin-bottom: 12px; }
-  .thumb :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: left top; transform-origin: left top; transition: transform 1s ease; }
-  a.case:hover .thumb :global(img) { transform: scale(1.12); }
-  .case strong { margin-top: 4px; font-size: var(--text-m); line-height: var(--text-m-lh); font-weight: 600; }
-  @media (max-width: 960px) { .tidio { grid-template-columns: repeat(3, 1fr); row-gap: 32px; } }
-  @media (max-width: 600px) { .tidio { grid-template-columns: repeat(2, 1fr); } }
-
-  hr { border: 0; border-top: 1px solid var(--line); margin: var(--space-section) 0; }
-
   /* Kafle 2:1 (więcej projektów) i 1:2 (gry) */
   .tiles { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
   /* Fakty w archiwum: dodatkowe 24 px nad i pod (razem z gap 40 daje 64) */
@@ -165,5 +133,4 @@ const [lyro, ...rest] = featured;
   .principles p { margin: 0; font-size: var(--text-m); line-height: var(--text-m-lh); color: var(--fg-2); }
   @media (max-width: 960px) { .principles { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 600px) { .principles { grid-template-columns: 1fr; gap: 32px; } }
-  @media (prefers-reduced-motion: reduce) { .thumb :global(img) { transition: none; } }
 </style>

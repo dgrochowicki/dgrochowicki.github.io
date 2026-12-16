@@ -84,7 +84,7 @@ export type Featured = { key: string; href: string; image: string; frame: 'ui' |
 export const featured: Featured[] = [
   {
     key: 'lyro',
-    href: 'portfolio',
+    href: 'portfolio/ai-agent-lessons',
     image: 'audiences/configure',
     frame: 'ui',
     content: {

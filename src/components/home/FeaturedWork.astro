@@ -1,0 +1,46 @@
+---
+/** Blok „Wybrane projekty” (główna i portfolio): Lyro, rząd case'ów Tidio, potem pozostałe duże karty oddzielone linią */
+import { Image } from 'astro:assets';
+import FeatureCard from './FeatureCard.astro';
+import { sections, featured, tidioCases } from '../../data/home';
+import { img } from '../../lib/images';
+import { href, type Lang } from '../../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = sections[lang];
+const [lyro, ...rest] = featured;
+---
+<FeatureCard item={lyro} lang={lang} />
+<p class="eyebrow-l tidio-label">{s.tidioMore}</p>
+<ul class="tidio">
+  {tidioCases.map((c, n) => {
+    const Tag = c.slug ? 'a' : 'div';
+    return (
+      <li>
+        <Tag class="case" href={c.slug ? href(`portfolio/${c.slug}`, lang) : undefined}>
+          <span class="thumb"><Image src={img(c.image)} alt="" widths={[240, 480]} sizes="240px" loading="lazy" /></span>
+          <span class="eyebrow-l">Case_0{n + 1}</span>
+          <strong>{c.title[lang]}</strong>
+        </Tag>
+      </li>
+    );
+  })}
+</ul>
+
+{rest.map((item) => <><hr /><FeatureCard item={item} lang={lang} /></>)}
+
+<style>
+  /* Etykieta mono w treści (nie wersaliki) */
+  .eyebrow-l { font-family: var(--mono); font-size: var(--text-m); line-height: var(--text-m-lh); color: var(--fg-2); letter-spacing: 0; }
+  .tidio-label { margin: 64px 0 16px; }
+  .tidio { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+  .case { display: flex; flex-direction: column; text-decoration: none; color: var(--fg-1); }
+  .thumb { display: block; height: 112px; border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--bg-soft); overflow: hidden; margin-bottom: 12px; }
+  .thumb :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: left top; transform-origin: left top; transition: transform 1s ease; }
+  a.case:hover .thumb :global(img) { transform: scale(1.12); }
+  .case strong { margin-top: 4px; font-size: var(--text-m); line-height: var(--text-m-lh); font-weight: 600; }
+  @media (max-width: 960px) { .tidio { grid-template-columns: repeat(3, 1fr); row-gap: 32px; } }
+  @media (max-width: 600px) { .tidio { grid-template-columns: repeat(2, 1fr); } }
+  hr { border: 0; border-top: 1px solid var(--line); margin: var(--space-section) 0; }
+  @media (prefers-reduced-motion: reduce) { .thumb :global(img) { transition: none; } }
+</style>

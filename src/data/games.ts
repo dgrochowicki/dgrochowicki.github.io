@@ -174,7 +174,7 @@ export const games: Game[] = [
       { file: 'thug-attack', label: g('Chuligan, atak', 'Thug, attack') },
       { file: 'clock', label: g('Budzik', 'Alarm clock') },
     ] },
-  { slug: 'race-2-kill', title: 'Race 2 Kill', client: 'Gameleons', year: '2005', genre: g('Wyścigi z bronią', 'Combat racing'), screens: 6,
+  { slug: 'race-2-kill', title: 'Race 2 Kill', client: 'Gameleons', year: '2005', genre: g('Wyścigi z bronią', 'Combat racing'), screens: 8,
     text: g(
       'Wyścigi widziane z góry, w których liczy się nie tylko prędkość. Trasy w różnych sceneriach, od pustyni po las, samochody z parametrami do wyboru, mistrzostwa oraz bonusy i broń rozrzucone po torze, którymi można wyeliminować rywali.',
       'A top-down racer where speed is not the only thing that counts. Tracks in different settings, from desert to forest, cars with stats to choose from, a championship mode, and power-ups and weapons scattered along the track to take out your rivals.',
@@ -215,7 +215,7 @@ export const games: Game[] = [
     anims: [
       { file: 'warlock-attack', label: g('Glapharoc, atak', 'Glapharoc, attack') },
     ] },
-  { slug: 'euro-football', title: 'Euro Football', client: 'Gameleons', genre: sport, screens: 4,
+  { slug: 'euro-football', title: 'Euro Football', client: 'Gameleons', year: '2008', genre: sport, screens: 4,
     text: g(
       'Szybka piłka nożna widziana z góry. Zawodnicy mają pasek siły: wślizgi, podania, strzały i bieg z piłką go zużywają i zwiększają ryzyko kontuzji, a siła wraca, gdy zawodnik nie ma piłki. Formację można zmienić w przerwie, a mocno kontuzjowani i wyrzuceni z boiska już nie wracają, więc drużyna gra w osłabieniu do końca meczu. 16 drużyn, trzy tryby gry i mecze z innym graczem przez Bluetooth.',
       'Fast top-down football. Players have a stamina bar: slide tackles, passes, shots and running with the ball drain it and raise the risk of injury, and it recovers when the player is off the ball. The formation can be changed at the break, and badly injured or sent-off players don’t come back, so the team plays a man down until the final whistle. 16 teams, three game modes and matches against another player over Bluetooth.',

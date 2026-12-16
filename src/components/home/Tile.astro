@@ -7,10 +7,13 @@ import { href, type Lang } from '../../lib/i18n';
 interface Props { item: TileItem; lang: Lang; /** Slug gry: karta jako przycisk otwierający panel gry (archiwum) */ game?: string }
 const { item, lang, game } = Astro.props;
 const c = item.content[lang];
-const Tag = game ? 'button' : item.href ? 'a' : 'div';
+const link = item.archive !== undefined
+  ? href(lang === 'pl' ? 'archiwum' : 'archive', lang) + (item.archive ? `#${item.archive}` : '')
+  : item.href ? href(item.href, lang) : undefined;
+const Tag = game ? 'button' : link ? 'a' : 'div';
 const src = img(item.image);
 ---
-<Tag class:list={['tile', { wide: item.wide, pixelated: item.pixelated }]} href={!game && item.href ? href(item.href, lang) : undefined} type={game ? 'button' : undefined} data-game={game}>
+<Tag class:list={['tile', { wide: item.wide, pixelated: item.pixelated }]} href={game ? undefined : link} type={game ? 'button' : undefined} data-game={game}>
   {item.pixelated
     ? <img src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />
     : <Image src={src} alt="" widths={[400, 800, 1200]} sizes="(max-width: 960px) 100vw, 800px" loading="lazy" />}

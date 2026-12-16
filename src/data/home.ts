@@ -124,7 +124,7 @@ export const tidioCases: { slug?: string; image: string; title: L10n }[] = [
 ];
 
 /** Karty z podpisem na gradiencie. wide = szeroka (2/3) */
-export type TileItem = { href?: string; image: string; wide?: boolean; pixelated?: boolean; content: L10n<{ meta: string; title: string }> };
+export type TileItem = { href?: string; /** Link do archiwum gier; wartość = slug gry (otwiera jej panel), pusty tekst = samo archiwum */ archive?: string; image: string; wide?: boolean; pixelated?: boolean; content: L10n<{ meta: string; title: string }> };
 
 export const moreProjects: TileItem[] = [
   { href: 'portfolio/aurora-now', image: 'home/aurora', wide: true, content: { pl: { meta: 'Projekt własny, 2026', title: 'Aurora Now' }, en: { meta: 'Side project, 2026', title: 'Aurora Now' } } },
@@ -145,6 +145,6 @@ export const archiveFacts: L10n<Fact[]> = {
 };
 
 export const archiveGames: TileItem[] = [
-  { image: 'home/games/mr-schizoo', pixelated: true, content: { pl: { meta: 'Gameleons', title: 'Mr Schizoo' }, en: { meta: 'Gameleons', title: 'Mr Schizoo' } } },
-  { image: 'home/games/viki-vans', wide: true, pixelated: true, content: { pl: { meta: 'Gameleons', title: 'Viki Vans' }, en: { meta: 'Gameleons', title: 'Viki Vans' } } },
+  { archive: 'mr-schizoo', image: 'home/games/mr-schizoo', pixelated: true, content: { pl: { meta: 'Gameleons', title: 'Mr Schizoo' }, en: { meta: 'Gameleons', title: 'Mr Schizoo' } } },
+  { archive: '', image: 'home/games/viki-vans', wide: true, pixelated: true, content: { pl: { meta: 'Gameleons', title: 'Viki Vans' }, en: { meta: 'Gameleons', title: 'Viki Vans' } } },
 ];

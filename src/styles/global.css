@@ -158,6 +158,9 @@ ul, ol { margin: 0; padding: 0; }
 .btn.primary:hover { background: color-mix(in srgb, var(--fg) 85%, var(--bg)); border-color: transparent; }
 .btn:not(.primary):hover { background: var(--bg-soft); }
 .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+button.btn { background: none; font-family: inherit; cursor: pointer; }
+/* Przycisk pod listą kart (Pokaż więcej, Całe portfolio, Wszystkie gry): wyrównany do lewej, 40 od kart */
+.after-cards { display: flex; margin-top: 40px; }
 
 .tag { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--bg-soft); font-size: var(--text-m); line-height: var(--text-m-lh); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }

@@ -60,7 +60,7 @@ const s = sections[lang];
         <div class="head-row"><p>{s.more.text}</p></div>
       </header>
       <div class="cards-3">{moreProjects.map((slug) => <ProjectCard item={projects.find((p) => p.slug === slug)!} lang={lang} />)}</div>
-      <a class="more after" href={`${href('portfolio', lang)}#projects`}>{s.more.all}<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+      <div class="after-cards"><a class="btn" href={`${href('portfolio', lang)}#projects`}>{s.more.all}</a></div>
     </div>
   </section>
 
@@ -109,12 +109,6 @@ const s = sections[lang];
   .head .eyebrow { margin-bottom: 16px; }
   .head-row { display: flex; justify-content: space-between; align-items: start; gap: 8px 24px; flex-wrap: wrap; color: var(--fg-2); }
   .head-row p { margin: 0; max-width: 800px; }
-  .more { font-weight: 600; letter-spacing: var(--tracking); text-decoration: none; color: var(--fg-1); white-space: nowrap; }
-  .more:hover { color: var(--fg-2); }
-  .more.after { display: inline-flex; align-items: center; gap: 8px; margin-top: 40px; }
-  .more svg { width: 16px; height: 16px; transition: transform .2s ease; } /* Phosphor ArrowRight Bold zamiast znaku → */
-  .more:hover svg { transform: translateX(4px); }
-  @media (prefers-reduced-motion: reduce) { .more svg { transition: none; } }
 
 
   /* Zasady: 3 × 2 */

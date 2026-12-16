@@ -1,5 +1,5 @@
 ---
-/** Karta projektu z listy projects.ts: obraz 4:3, kategoria, tytuł, krótki opis (wspólny wzorzec Card) */
+/** Karta projektu z listy projects.ts: obraz 4:3, kategoria i tytuł (opis jest na podstronie) (wspólny wzorzec Card) */
 import Card from './Card.astro';
 import { folder, img } from '../lib/images';
 import { href, type Lang } from '../lib/i18n';
@@ -9,4 +9,4 @@ interface Props { item: Project; lang: Lang }
 const { item, lang } = Astro.props;
 const cover = item.image ? img(item.image) : folder(`projects/${item.slug}`)[0];
 ---
-<Card image={cover} meta={categories[item.category][lang]} title={item.title} sub={item.content[lang].summary} href={item.page === false ? undefined : href(`portfolio/${item.slug}`, lang)} />
+<Card image={cover} meta={categories[item.category][lang]} title={item.title} href={item.page === false ? undefined : href(`portfolio/${item.slug}`, lang)} />

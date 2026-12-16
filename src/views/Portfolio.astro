@@ -68,7 +68,7 @@ const cats = (Object.keys(categories) as Category[]).filter((c) => list.some((p)
         {list.map((p, n) => <div class:list={['pitem', { extra: n >= SHOW }]} data-cat={p.category}><ProjectCard item={p} lang={lang} /></div>)}
       </div>
       {list.length > SHOW && (
-        <div class="more"><button class="btn" type="button" data-more>{t.showMore} ({list.length - SHOW})</button></div>
+        <div class="after-cards"><button class="btn" type="button" data-more>{t.showMore} ({list.length - SHOW})</button></div>
       )}
     </div>
   </section>
@@ -107,11 +107,8 @@ const cats = (Object.keys(categories) as Category[]).filter((c) => list.some((p)
 
   .projects.collapsed .extra { display: none; }
   .pitem[hidden] { display: none; }
-  .more { display: flex; justify-content: center; margin-top: 40px; }
-  .more .btn { background: transparent; color: var(--fg-1); font-family: inherit; cursor: pointer; }
-  .more .btn:hover { background: var(--fg); color: var(--bg); }
   .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 40px; }
-  .has-filters { margin-bottom: 24px; } /* opis → filtry 24, filtry → karty 40 */
+  .has-filters { margin-bottom: 32px; } /* opis → filtry 32, filtry → karty 40 */
   .filters button { border: 1px solid transparent; cursor: pointer; font: inherit; font-size: var(--text-m); line-height: var(--text-m-lh); color: var(--fg-1); }
   .filters button.active { background: var(--fg); color: var(--bg); }
 </style>

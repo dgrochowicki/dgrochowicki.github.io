@@ -10,7 +10,7 @@ import Tile from '../components/home/Tile.astro';
 import Facts from '../components/home/Facts.astro';
 import { games } from '../data/games';
 import { sections, archiveFacts } from '../data/home';
-import { img, folder } from '../lib/images';
+import { img, folder, hasImg } from '../lib/images';
 import type { Lang } from '../lib/i18n';
 
 interface Props { lang: Lang }
@@ -36,7 +36,7 @@ const facts = (x: (typeof games)[number]) => [
     <ul class="cards">
       {games.map((x) => (
         <li>
-          <Tile lang={lang} game={x.slug} item={{ image: `games/${x.slug}/01`, pixelated: true, content: { pl: { meta: metaLine(x) || '\u00a0', title: x.title }, en: { meta: metaLine(x) || '\u00a0', title: x.title } } }} />
+          <Tile lang={lang} game={x.slug} item={{ image: hasImg(`games/${x.slug}/cover`) ? `games/${x.slug}/cover` : `games/${x.slug}/01`, pixelated: true, content: { pl: { meta: metaLine(x) || '\u00a0', title: x.title }, en: { meta: metaLine(x) || '\u00a0', title: x.title } } }} />
         </li>
       ))}
     </ul>

@@ -740,7 +740,7 @@ export const studies: Study[] = [
             type: 'decisions',
             divider: true,
             label: 'Przed',
-            text: 'Wersja z 2020 roku. Tekst jest rozmyty, bo zrzuty pokazują prawdziwe adresy.',
+            text: 'Wersja z 2020 roku. Listę rozmyłem, bo pokazuje prawdziwe adresy.',
             items: [
               { title: 'Wszystko w jednej tabeli.', text: 'Odbiorca, nadawca koperty, nadawca, temat i data w pięciu kolumnach. Długie adresy zawijały się w dwie linie, a podgląd maila był doklejony pod listą.', screens: [`${se}/before-list`], desktop: true, half: true },
               { title: 'Źródło jako surowy tekst.', text: 'Nagłówki i treść w jednym bloku czcionki o stałej szerokości. Żeby znaleźć jeden nagłówek, trzeba było czytać całość.', screens: [`${se}/before-source`], desktop: true, half: true },
@@ -812,7 +812,7 @@ export const studies: Study[] = [
             type: 'decisions',
             divider: true,
             label: 'Before',
-            text: 'The 2020 version. The text is blurred because the screenshots show real addresses.',
+            text: 'The 2020 version. The list is blurred because it shows real addresses.',
             items: [
               { title: 'Everything in one table.', text: 'Recipient, envelope sender, sender, subject and date in five columns. Long addresses wrapped onto two lines, and the email preview was attached below the list.', screens: [`${se}/before-list`], desktop: true, half: true },
               { title: 'Source as raw text.', text: 'Headers and body in one block of monospace text. To find one header you had to read the whole thing.', screens: [`${se}/before-source`], desktop: true, half: true },

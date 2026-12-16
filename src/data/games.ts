@@ -88,6 +88,10 @@ export const games: Game[] = [
       { file: 'guard-fall', label: g('Strażnik, upadek', 'Guard, fall') },
     ] },
   { slug: 'gill-wymiatacz', title: 'Gill Wymiatacz', year: '2005', genre: g('Zręcznościowa', 'Arcade'), screens: 5,
+    text: g(
+      'Gill to z pozoru zwykły mieszkaniec polskiego blokowiska, który na co dzień zamiata chodniki. Ma jednak drugą, ukrytą osobowość: Gill Wymiatacz, postrach chuliganów i bandytów. Kiedy życie da mu w kość, puszczają mu nerwy i staje do walki. Gra miała humorystyczny, lekko obleśny klimat: przy przemianie Gill wywraca się na lewą stronę i z brzuchacza staje się kolesiem z mega klatą.',
+      'Gill looks like an ordinary resident of a Polish housing estate who sweeps the pavements every day. But he has a second, hidden personality: Gill the Sweeper, the terror of hooligans and thugs. When life knocks him down, he snaps and fights back. The game had a humorous, slightly gross tone: to transform, Gill turns himself inside out and goes from pot-bellied to ripped.',
+    ),
     anims: [
       { file: 'gill-walk', label: g('Gill, chód', 'Gill, walk') },
       { file: 'gill-run', label: g('Gill, bieg', 'Gill, run') },

@@ -20,5 +20,6 @@ export function nextCase(slug: string, lang: Lang): { slug: string; title: strin
   const study = studies.find((s) => s.slug === nextSlug);
   if (study) return { slug: nextSlug, title: study.content[lang].title, name: study.name };
   const c = cases.find((x) => x.slug === nextSlug)!;
-  return { slug: nextSlug, title: c.content[lang].title, name: c.content[lang].title };
+  // Krótka nazwa case'u Tidio: część tytułu przed dwukropkiem (np. „Audiences”)
+  return { slug: nextSlug, title: c.content[lang].title, name: c.content[lang].title.split(':')[0] };
 }

@@ -5,7 +5,8 @@
  */
 import Base from '../layouts/Base.astro';
 import Figure from '../components/Figure.astro';
-import Facts from '../components/home/Facts.astro';
+import StudyHero from '../components/study/StudyHero.astro';
+import NextCase from '../components/study/NextCase.astro';
 import Screens from '../components/Screens.astro';
 import Gallery from '../components/Gallery.astro';
 import TidioCases from '../components/home/TidioCases.astro';
@@ -13,14 +14,12 @@ import LyroIA from '../components/lyro/LyroIA.astro';
 import SuggestionsDemo from '../components/lyro/SuggestionsDemo.astro';
 import type { Study } from '../data/studies';
 import { hasImg } from '../lib/images';
-import { nextCase } from '../lib/caseOrder';
-import { href, ui, type Lang } from '../lib/i18n';
+import { ui, type Lang } from '../lib/i18n';
 
 interface Props { lang: Lang; item: Study }
 const { lang, item } = Astro.props;
 const t = ui[lang];
 const c = item.content[lang];
-const next = nextCase(item.slug, lang);
 /** **tak** → pogrubienie; reszta jako tekst */
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 /** Gwiazdka oceny (Phosphor Star, fill) */
@@ -29,19 +28,9 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
 ---
 <Base lang={lang} title={c.title} alt={`portfolio/${item.slug}`} active="portfolio" description={c.summary}>
   <article class="study" data-study={item.slug}>
-    <header class="wrap hero">
-      <a class="back" href={href('portfolio', lang)}><span class="btn-s" aria-hidden="true">←</span>{t.navPortfolio}</a>
-      <p class="eyebrow">{c.label}</p>
-      <h1>{c.title}</h1>
-      <p class="lead">{c.summary}</p>
-    </header>
-
-    <div class="wrap">
-      <div class="meta"><Facts items={c.meta} /></div>
-      <div class="pic cover">
-        {item.coverScreens ? <Screens screens={[item.cover]} desktop /> : hasImg(item.cover) ? <Figure src={item.cover} eager frame={false} /> : <div class="ph">{item.cover}</div>}
-      </div>
-    </div>
+    <StudyHero lang={lang} label={c.label} title={c.title} summary={c.summary} meta={c.meta}>
+      {item.coverScreens ? <Screens screens={[item.cover]} desktop /> : hasImg(item.cover) ? <Figure src={item.cover} eager frame={false} /> : <div class="ph">{item.cover}</div>}
+    </StudyHero>
 
     {c.blocks.map((b) => (
       <section class:list={['wrap', 'block', `b-${b.type}`, { 'has-divider': b.divider, joined: b.joined }]}>
@@ -152,10 +141,7 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
       </section>
     ))}
 
-    <nav class="wrap next">
-      <p class="eyebrow">{t.next} case study</p>
-      <a class="t-h2" href={href(`portfolio/${next.slug}`, lang)}>{next.name}<svg class="arrow" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
-    </nav>
+    <NextCase lang={lang} slug={item.slug} />
   </article>
 </Base>
 
@@ -164,17 +150,6 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
   [data-study='child-reward'] { --tint: #fce6b9; }
   [data-study='coresender'] { --tint: #dee2e5; }
   [data-study='lyro'] { --tint: #e0e7ff; }
-
-  /* Hero: powrót, eyebrow, tytuł, lead */
-  .hero { padding-top: var(--space-block); }
-  .back { display: inline-flex; align-items: center; gap: 8px; font-size: var(--text-m); line-height: var(--text-m-lh); font-weight: 600; color: var(--fg-1); text-decoration: none; }
-  .back:hover .btn-s { color: var(--fg-1); background: var(--bg-soft); }
-  .hero .eyebrow { margin: var(--space-section) 0 24px; }
-  .hero h1 { max-width: 1000px; }
-  .hero .lead { margin: 24px 0 0; max-width: 800px; }
-  .meta { padding: var(--space-section) 0; }
-  /* Meta ma krótkie wartości: na mobile zawsze po 2 w wierszu */
-  @media (max-width: 600px) { .meta :global(.facts) { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; } }
 
   /* Obrazy: zaokrąglony kadr; placeholder, dopóki nie ma pliku */
   .pic :global(.fig a) { border-radius: var(--radius); overflow: hidden; }
@@ -241,18 +216,6 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
   .reviews p { margin: 0; font-size: var(--text-m); line-height: var(--text-m-lh); color: var(--fg-2); }
   @media (max-width: 960px) { .reviews { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 600px) { .reviews { grid-template-columns: 1fr; } }
-
-  /* Następny projekt */
-  .next { position: relative; padding-top: var(--space-nav); padding-bottom: var(--space-nav); }
-  .next::before {
-    content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-    width: calc(min(100%, var(--max) + 2 * var(--pad)) - 2 * var(--pad)); border-top: 1px solid var(--line);
-  }
-  .next .eyebrow { margin: 0 0 8px; }
-  .next a { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--fg); text-decoration: none; }
-  .next .arrow { width: 32px; height: 32px; flex: none; transition: transform .2s; }
-  .next a:hover .arrow { transform: translateX(4px); }
-  .next a:hover { color: var(--fg-2); }
 
   @media (max-width: 960px) {
     .decisions { grid-template-columns: 1fr; }

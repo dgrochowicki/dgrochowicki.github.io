@@ -1,0 +1,32 @@
+---
+/** Góra case study (wspólna dla wszystkich): powrót, eyebrow, tytuł, lead, meta w kolumnach, okładka (slot) */
+import Facts from '../home/Facts.astro';
+import type { Fact } from '../../data/home';
+import { href, ui, type Lang } from '../../lib/i18n';
+interface Props { lang: Lang; label: string; title: string; summary: string; meta: Fact[] }
+const { lang, label, title, summary, meta } = Astro.props;
+const t = ui[lang];
+---
+<header class="wrap hero">
+  <a class="back" href={href('portfolio', lang)}><span class="btn-s" aria-hidden="true">←</span>{t.navPortfolio}</a>
+  <p class="eyebrow">{label}</p>
+  <h1>{title}</h1>
+  <p class="lead">{summary}</p>
+</header>
+<div class="wrap">
+  <div class="meta"><Facts items={meta} /></div>
+  <div class="cover"><slot /></div>
+</div>
+
+<style>
+  .hero { padding-top: var(--space-block); }
+  .back { display: inline-flex; align-items: center; gap: 8px; font-size: var(--text-m); line-height: var(--text-m-lh); font-weight: 600; color: var(--fg-1); text-decoration: none; }
+  .back:hover .btn-s { color: var(--fg-1); background: var(--bg-soft); }
+  .hero .eyebrow { margin: var(--space-section) 0 24px; }
+  .hero h1 { max-width: 1000px; }
+  .hero .lead { margin: 24px 0 0; max-width: 800px; }
+  .meta { padding: var(--space-section) 0; }
+  /* Meta ma krótkie wartości: na mobile zawsze po 2 w wierszu */
+  @media (max-width: 600px) { .meta :global(.facts) { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; } }
+  .cover :global(.fig a) { border-radius: var(--radius); overflow: hidden; }
+</style>

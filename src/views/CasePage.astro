@@ -1,12 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import Figure from '../components/Figure.astro';
+import Screens from '../components/Screens.astro';
+import StudyHero from '../components/study/StudyHero.astro';
+import NextCase from '../components/study/NextCase.astro';
 import CaseStep from '../components/CaseStep.astro';
 import AudiencesDiagram from '../components/AudiencesDiagram.astro';
 import { cases, type CaseStudy } from '../data/cases';
 import { essay } from '../data/essay';
 import { img } from '../lib/images';
-import { nextCase } from '../lib/caseOrder';
 import { href, ui, type Lang } from '../lib/i18n';
 
 interface Props { lang: Lang; item: CaseStudy }
@@ -21,30 +23,23 @@ const keyIdx = c.sections.findIndex((s) => s.steps);
 /** Proces: poziome obrazy na całą szerokość, pary pionowych obok siebie */
 const portrait = c.processImages.map((k) => img(k).height > img(k).width);
 const half = (i: number) => portrait[i] && portrait.filter(Boolean).length > 1;
-const next = nextCase(item.slug, lang);
+const pl = lang === 'pl';
+/** Meta jak w nowym szablonie: Rola | Zakres | Zespół | Data */
+const meta = [
+  { title: pl ? 'Rola' : 'Role', text: c.role },
+  { title: t.scope, text: c.scope.join(', ') },
+  ...(c.team ? [{ title: t.team, text: c.team.join(', ') }] : c.teamNote ? [{ title: t.team, text: c.teamNote }] : []),
+  ...(c.year ? [{ title: pl ? 'Data' : 'Date', text: c.year }] : []),
+];
 const lessonIdx = essay.content[lang].lessons.findIndex((l) => l.cases?.includes(item.slug));
 const relLesson = lessonIdx >= 0 ? essay.content[lang].lessons[lessonIdx] : undefined;
 const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(max-width: 1248px) 100vw, 1200px');
 ---
 <Base lang={lang} title={c.title} alt={`portfolio/${item.slug}`} active="portfolio" description={c.summary}>
-  <article>
-    <header class="wrap head">
-      <a class="back text-link" href={href('portfolio', lang)}>← {t.back}</a>
-      <p class="eyebrow">{c.label}</p>
-      <h1>{c.title}</h1>
-      <p class="lead">{c.summary}</p>
-    </header>
-
-    <div class="wrap">
-      <dl class="meta">
-        <div><dt>{t.myRole}</dt><dd>{c.role}</dd></div>
-        <div><dt>{t.scope}</dt><dd><ul>{c.scope.map((x) => <li>{x}</li>)}</ul></dd></div>
-        {!c.team && c.teamNote && <div><dt>{t.team}</dt><dd>{c.teamNote}</dd></div>}
-        {c.team && <div><dt>{t.team}</dt><dd>{c.team.map((x, i) => <><span class="nowrap">{x}</span>{i < c.team!.length - 1 && ', '}</>)}</dd></div>}
-        {c.year && <div><dt>{t.year}</dt><dd>{c.year}</dd></div>}
-      </dl>
-      <div class="cover"><Figure src={item.cover} eager frame={false} /></div>
-    </div>
+  <article class="study" data-study="tidio">
+    <StudyHero lang={lang} label={c.label} title={c.title} summary={c.summary} meta={meta}>
+      <Screens screens={[item.cover]} desktop />
+    </StudyHero>
 
     {c.sections.map((s, si) => (
       <Fragment>
@@ -53,7 +48,7 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
           {c.processImages.map((src, n) => <div class:list={{ half: half(n) }}><Figure src={src} caption={c.processCaptions[n]} stage={c.processStages?.[n] ?? (portrait[n] ? 'center' : 'top')} /></div>)}
         </div>
       )}
-      <section class:list={['wrap', 'block', { first: si === 0, plain: si < keyIdx || (si === keyIdx && Diagram) }]}>
+      <section class:list={['wrap', 'block', { 'has-divider': si > 0 }]}>
         <div class="row">
           <h2 class="label">{s.title}</h2>
           <div class="content">
@@ -102,7 +97,7 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
 
       </section>
       {s.title === t.problem && c.constraints && (
-        <section class="wrap block plain joined">
+        <section class="wrap block joined">
           <div class="row">
             <h2 class="label">{t.constraints}</h2>
             <div class="content">{c.constraints.map((l) => <p>{l}</p>)}</div>
@@ -110,7 +105,7 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
         </section>
       )}
       {s.title === t.problem && c.research && (
-        <section class="wrap block">
+        <section class="wrap block has-divider">
           <div class="row">
             <h2 class="label">{t.research}</h2>
             <div class="research">
@@ -129,7 +124,7 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
         </section>
       )}
       {s.title === t.solution && (
-        <section class="wrap block plain joined">
+        <section class="wrap block joined">
           <div class="row">
             <h2 class="label">{t.effect}</h2>
             <div class="content"><p class="effect-text">{c.effect}</p></div>
@@ -140,53 +135,42 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
       </Fragment>
     ))}
 
-    <section class="wrap">
-      <div class="lesson">
-        <p class="lesson-label">{t.lesson}</p>
-        <p class="lesson-text">{c.lesson}</p>
-        {relLesson && (
-          <a class="essay-link" href={`${href(`portfolio/${essay.slug}`, lang)}#lekcja-${lessonIdx + 1}`}>
-            <span class="muted">{t.moreInEssay}</span>
-            <span>{essay.content[lang].title}</span>
-            <span class="essay-lesson">{t.lessonN} {lessonIdx + 1}: {relLesson.title} <span class="arrow">→</span></span>
-          </a>
-        )}
+    <section class="wrap block has-divider">
+      <div class="row">
+        <h2 class="label">{t.lesson}</h2>
+        <div class="content">
+          <p class="statement">{c.lesson}</p>
+          {relLesson && (
+            <a class="essay-link" href={`${href(`portfolio/${essay.slug}`, lang)}#lekcja-${lessonIdx + 1}`}>
+              <span class="muted">{t.moreInEssay}</span>
+              <span>{essay.content[lang].title}</span>
+              <span class="essay-lesson">{t.lessonN} {lessonIdx + 1}: {relLesson.title} <span class="arrow">→</span></span>
+            </a>
+          )}
+        </div>
       </div>
     </section>
 
-    <nav class="wrap next">
-      <a href={href(`portfolio/${next.slug}`, lang)}>
-        <strong>{t.next} case study <span class="arrow">→</span></strong>
-        <span class="muted">{next.title}</span>
-      </a>
-    </nav>
+    <NextCase lang={lang} slug={item.slug} />
   </article>
 </Base>
 
 <style>
-  .head { padding-top: var(--space-section); padding-bottom: 40px; }
-  .back { display: inline-block; margin-bottom: 40px; font-size: var(--text-m); line-height: var(--text-m-lh); }
-  .head h1 { max-width: 16em; margin: 16px 0 24px; }
-  .lead { color: var(--fg-2); max-width: 42em; }
-  /* Rząd meta: Rola | Zakres | Zespół | Rok. Nagłówek kolumny z linią pod spodem */
-  .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin: 24px 0 var(--space-block); }
-  .meta dt { font-family: var(--mono); font-size: var(--text-m); line-height: var(--text-m-lh); font-weight: 400; text-transform: uppercase; padding-bottom: 12px; border-bottom: 1px solid var(--fg); margin-bottom: 16px; letter-spacing: 0; }
-  .meta dd { margin: 0; font-size: var(--text-m); line-height: var(--text-m-lh); }
-  .nowrap { white-space: nowrap; }
-  .meta ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-  @media (max-width: 760px) { .meta { grid-template-columns: 1fr 1fr; gap: 28px 20px; } }
+  /* Kolor kadru okładki: jak w case'ie Lyro */
+  [data-study='tidio'] { --tint: #e0e7ff; }
 
-  /* Cover: zrzut na tle z gradientem, przycięty od dołu */
-  .cover { background: linear-gradient(180deg, #a49dd6 0%, #eceaf6 100%); border-radius: var(--radius); padding: var(--space-inset) var(--space-inset) 0; max-height: 760px; overflow: hidden; }
-  .cover :global(img) { display: block; border-radius: 8px 8px 0 0; box-shadow: 0 8px 32px rgb(4 4 4 / 0.18); }
-  :global([data-theme='dark']) .cover { background: linear-gradient(180deg, #3b365e 0%, #1c1d1f 100%); }
-
-  .block { padding-top: var(--space-block); }
-  .block .row { border-top: 1px solid var(--line); }
-  /* Linia wg `plain` (patrz keyIdx), reszta rozdzielona odstępem */
-  .block .row { padding-bottom: 0; padding-top: var(--space-block); }
-  .block.first .row, .block.plain .row { border-top: 0; padding-top: 0; }
-  .block.joined { padding-top: var(--space-group); }
+  /* Bloki jak w nowym szablonie: 80 u góry i u dołu, linia na szerokość treści; doklejony blok 64 bez linii */
+  .block { position: relative; padding-top: var(--space-section); padding-bottom: var(--space-section); }
+  .block .row { padding: 0; border-top: 0; }
+  .block:has(+ .joined) { padding-bottom: 0; }
+  .joined { padding-top: var(--space-block); }
+  .has-divider::before {
+    content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: calc(min(100%, var(--max) + 2 * var(--pad)) - 2 * var(--pad)); border-top: 1px solid var(--line);
+  }
+  .content > p { margin: 0 0 12px; }
+  .content > p:last-child { margin-bottom: 0; }
+  .statement { margin: 0; font-size: var(--h3); line-height: var(--h3-lh); font-weight: 600; color: var(--fg); }
   /* Między decyzjami stały odstęp, z obrazem czy bez */
   .block .row.next-step { border-top: 0; padding-top: var(--space-step); }
   @media (max-width: 760px) { .next-step > span:empty { display: none; } }
@@ -194,7 +178,6 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
   .imgs.stack { gap: var(--space-group); }
   .step-imgs > :global(*) { min-width: 0; }
   .diagram { margin-top: var(--space-group); background: var(--bg-soft); border-radius: var(--radius); padding: var(--space-inset); }
-  .content { max-width: var(--text); }
   /* Research: tekst w szerokości czytania, 3 kolumny (jak rząd meta) na całą kolumnę treści */
   .research { min-width: 0; }
   .research > p { max-width: var(--text); }
@@ -216,7 +199,7 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
   .imgs.n3 { grid-template-columns: repeat(3, 1fr); }
   @media (max-width: 860px) { .imgs.n2, .imgs.n3 { grid-template-columns: 1fr; } }
   /* Proces: jeden pod drugim; pionowe dokumenty ograniczone wysokością (pełny rozmiar w lightboxie) */
-  .imgs.process { grid-template-columns: 1fr 1fr; gap: var(--space-group) 24px; margin-top: var(--space-block); }
+  .imgs.process { grid-template-columns: 1fr 1fr; gap: var(--space-group) 24px; margin-top: 0; } /* zaraz po bloku (jego 80 u dołu) */
   .process > div { grid-column: 1 / -1; min-width: 0; }
   .process > .half { grid-column: span 1; }
   .process :global(.center img) { max-height: 720px; }
@@ -234,20 +217,10 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
   .after .badge { background: var(--accent); color: var(--accent-fg); }
   @media (max-width: 860px) { .imgs.compare { grid-template-columns: 1fr; } }
 
-  /* Wniosek: bez tła, duży nagłówek, link do eseju w kolorze linku ze strzałką */
-  .lesson { margin-top: var(--space-section); padding-top: var(--space-group); border-top: 1px solid var(--line); }
-  .lesson-label { font-size: var(--text-l); line-height: var(--text-l-lh); font-weight: 600; margin: 0 0 12px; }
-  .lesson-text { font-size: var(--h3); line-height: var(--h3-lh); font-weight: 600; letter-spacing: var(--tracking); max-width: 24em; margin: 0; }
-  .essay-link { display: inline-flex; flex-direction: column; gap: 2px; margin-top: 24px; text-decoration: none; font-size: var(--text-l); line-height: var(--text-l-lh); color: var(--link); font-weight: 600; }
+  /* Wniosek: jak statement, pod nim link do eseju */
+  .essay-link { display: inline-flex; flex-direction: column; gap: 4px; margin-top: 24px; text-decoration: none; font-size: var(--text-l); line-height: var(--text-l-lh); color: var(--link); font-weight: 600; }
   .essay-link .muted { font-size: var(--text-m); line-height: var(--text-m-lh); font-weight: 400; margin-bottom: 8px; }
   .essay-link .arrow { display: inline-block; transition: transform .25s ease; }
   .essay-link:hover .arrow { transform: translateX(8px); }
-  .next { padding-top: var(--space-block); padding-bottom: var(--space-section); }
-  .next a { display: flex; flex-direction: column; gap: 8px; text-decoration: none; border: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); border-radius: var(--radius); padding: var(--space-inset); transition: .2s; }
-  .next a:hover { border-color: color-mix(in srgb, var(--fg) 45%, transparent); }
-  .next strong { font-size: var(--h3); line-height: var(--h3-lh); font-weight: 600; letter-spacing: var(--tracking); }
-  .next .muted { font-size: var(--text-m); line-height: var(--text-m-lh); }
-  .next .arrow { display: inline-block; transition: transform .25s ease; }
-  .next a:hover .arrow { transform: translateX(8px); }
-  @media (prefers-reduced-motion: reduce) { .next .arrow, .essay-link .arrow { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .essay-link .arrow { transition: none; } }
 </style>

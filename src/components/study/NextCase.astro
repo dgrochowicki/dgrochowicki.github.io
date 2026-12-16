@@ -1,0 +1,27 @@
+---
+/** „Następny case study” na dole każdego case'u: eyebrow, nazwa (h2) ze strzałką; linia na szerokość treści */
+import { nextCase } from '../../lib/caseOrder';
+import { href, ui, type Lang } from '../../lib/i18n';
+interface Props { lang: Lang; slug: string }
+const { lang, slug } = Astro.props;
+const t = ui[lang];
+const next = nextCase(slug, lang);
+---
+<nav class="wrap next">
+  <p class="eyebrow">{t.next} case study</p>
+  <a class="t-h2" href={href(`portfolio/${next.slug}`, lang)}>{next.name}<svg class="arrow" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
+</nav>
+
+<style>
+  .next { position: relative; padding-top: var(--space-nav); padding-bottom: var(--space-nav); }
+  .next::before {
+    content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: calc(min(100%, var(--max) + 2 * var(--pad)) - 2 * var(--pad)); border-top: 1px solid var(--line);
+  }
+  .next .eyebrow { margin: 0 0 8px; }
+  .next a { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--fg); text-decoration: none; }
+  .next .arrow { width: 32px; height: 32px; flex: none; transition: transform .2s; }
+  .next a:hover .arrow { transform: translateX(4px); }
+  .next a:hover { color: var(--fg-2); }
+  @media (prefers-reduced-motion: reduce) { .next .arrow { transition: none; } }
+</style>

@@ -28,7 +28,7 @@ const sport = g('Sport', 'Sports');
 
 export const games: Game[] = [
   { slug: '4x4-extreme-rally', title: '4x4 Extreme Rally', client: 'Gameleons', year: '2006', genre: racing, screens: 3 },
-  { slug: 'viki-vans', title: 'Viki Vans: Codename Prometheus', client: 'Gameleons', year: '2006', genre: g('Platformówka akcji', 'Action platformer'), screens: 4,
+  { slug: 'viki-vans', title: 'Viki Vans: Codename Prometheus', client: 'Gameleons', year: '2006', genre: g('Platformówka akcji', 'Action platformer'), screens: 5,
     text: g(
       'Viki Vans to gra akcji osadzona w świecie Xyber Mech. Wciel się w Viki Vans, wojowniczkę, która szuka prawdy i wolności. Poprowadź ją przez ruiny opuszczonego miasta i skomplikowany system podziemnych tuneli do tajnych archiwów Dominium. Przeniknij niezauważona do kompleksu i odkryj prawdę, która wstrząśnie cywilizacją. Spraw, by Dominium pożałowało, że cię skrzywdziło.',
       'Viki Vans is an action game set in the Xyber Mech World. Become Viki Vans, a warrior in search of truth and freedom. Guide her through the ruins of a deserted city and its complicated system of underground tunnels towards the secret archives of the Dominium. Infiltrate the complex unseen to find the truth which will shake civilization. Make the Dominium regret they ever wronged you.',

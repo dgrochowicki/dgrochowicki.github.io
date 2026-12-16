@@ -18,8 +18,8 @@ const { lang } = Astro.props;
 const pl = lang === 'pl';
 const a = sections[lang].archive;
 const L = pl
-  ? { note: 'Grafika, sprite’y i animacje: Dominik Grochowicki. Gry należą do wydawców, zrzuty pochodzą z archiwów w sieci.', close: 'Zamknij', prev: 'Poprzednie ekrany', next: 'Następne ekrany', sprites: 'Sprite’y', anims: 'Animacje', role: 'Rola', client: 'Klient', genre: 'Gatunek', platform: 'Platforma', roleDefault: 'Grafik gier, projektant UI' }
-  : { note: 'Graphics, sprites and animation: Dominik Grochowicki. The games belong to their publishers; screenshots come from archives online.', close: 'Close', prev: 'Previous screens', next: 'Next screens', sprites: 'Sprites', anims: 'Animation', role: 'Role', client: 'Client', genre: 'Genre', platform: 'Platform', roleDefault: 'Game artist, UI designer' };
+  ? { note: 'Grafika, sprite’y i animacje: Dominik Grochowicki. Gry należą do wydawców, zrzuty pochodzą z archiwów w sieci.', close: 'Zamknij', prev: 'Poprzednie ekrany', next: 'Następne ekrany', sprites: 'Sprite’y', ui: 'Projekty interfejsu', anims: 'Animacje', role: 'Rola', client: 'Klient', genre: 'Gatunek', platform: 'Platforma', roleDefault: 'Grafik gier, projektant UI' }
+  : { note: 'Graphics, sprites and animation: Dominik Grochowicki. The games belong to their publishers; screenshots come from archives online.', close: 'Close', prev: 'Previous screens', next: 'Next screens', sprites: 'Sprites', ui: 'UI specs', anims: 'Animation', role: 'Role', client: 'Client', genre: 'Genre', platform: 'Platform', roleDefault: 'Game artist, UI designer' };
 const src = (slug: string, n: number) => img(`games/${slug}/${String(n).padStart(2, '0')}`);
 const metaLine = (x: (typeof games)[number]) => [x.client, x.genre?.[lang]].filter(Boolean).join(' · ');
 const facts = (x: (typeof games)[number]) => [
@@ -47,6 +47,7 @@ const facts = (x: (typeof games)[number]) => [
     <div class="sheet">
     {games.map((x) => {
       const sprites = folder(`games/${x.slug}/sprites`);
+      const ui = folder(`games/${x.slug}/ui`);
       return (
         <article data-panel={x.slug} hidden>
           <header class="head">
@@ -85,6 +86,14 @@ const facts = (x: (typeof games)[number]) => [
               <h3 class="label">{L.sprites}</h3>
               <div class="sprites">
                 {sprites.map((m, i) => <img src={m.src} width={m.width} height={m.height} alt={`${x.title}, ${L.sprites.toLowerCase()} ${i + 1}`} loading="lazy" />)}
+              </div>
+            </div>
+          )}
+          {ui.length > 0 && (
+            <div class="group">
+              <h3 class="label">{L.ui}</h3>
+              <div class="sprites">
+                {ui.map((m, i) => <img src={m.src} width={m.width} height={m.height} alt={`${x.title}, ${L.ui.toLowerCase()} ${i + 1}`} loading="lazy" />)}
               </div>
             </div>
           )}

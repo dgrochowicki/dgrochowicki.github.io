@@ -1,6 +1,6 @@
 ---
 /**
- * Archiwum gier: hero z faktami, karty gier jak na głównej (2 w pierwszym rzędzie, potem po 3), panel gry po kliknięciu
+ * Archiwum gier: hero z faktami, karty gier jak na głównej (pierwszy rząd wąska + szeroka, potem po 3), panel gry po kliknięciu
  * (wszystkie ekrany w skali ×2, dane i opcjonalny opis; strzałki ← → między grami, Esc zamyka).
  */
 import Base from '../layouts/Base.astro';
@@ -91,12 +91,11 @@ const metaLine = (x: (typeof games)[number]) => [x.studio, x.year, x.genre?.[lan
 
 <style>
   .games { padding-bottom: var(--space-section); }
-  /* Karty jak na głównej: pierwszy rząd 2, dalej po 3 */
-  .cards { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; }
-  .cards li { grid-column: span 2; }
-  .cards li:nth-child(-n + 2) { grid-column: span 3; }
+  /* Karty jak na głównej: pierwszy rząd wąska + szeroka (1 : 2), dalej po 3 */
+  .cards { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .cards li:nth-child(2) { grid-column: span 2; }
   .note { margin: 40px 0 0; color: var(--fg-2); font-size: var(--text-m); line-height: var(--text-m-lh); }
-  @media (max-width: 960px) { .cards { grid-template-columns: 1fr 1fr; } .cards li, .cards li:nth-child(-n + 2) { grid-column: auto; } }
+  @media (max-width: 960px) { .cards { grid-template-columns: 1fr 1fr; } .cards li:nth-child(2) { grid-column: auto; } }
   @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
 
   /* Panel gry */

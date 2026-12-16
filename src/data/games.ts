@@ -63,11 +63,30 @@ export const games: Game[] = [
       { file: 'minigun', label: g('Minigun', 'Minigun') },
       { file: 'plasma', label: g('Działo plazmowe', 'Plasma gun') },
     ] },
+  { slug: 'bubu-2', title: 'Bubu 2: Power Pants', year: '2005', genre: platform, screens: 5,
+    anims: [
+      { file: 'bubu-walk', label: g('Bubu, chód', 'Bubu, walk') },
+      { file: 'bubu-shoot', label: g('Bubu, strzał', 'Bubu, shot') },
+      { file: 'bubu-pants', label: g('Bubu, atak gaciami', 'Bubu, pants attack') },
+      { file: 'cannibal-throw', label: g('Kanibal, rzut', 'Cannibal, throw') },
+      { file: 'plant-bite', label: g('Rosiczka, atak', 'Sundew, bite') },
+      { file: 'plant-sleep', label: g('Rosiczka, sen', 'Sundew, sleep') },
+      { file: 'dynamite', label: g('Bomba', 'Bomb') },
+      { file: 'cloud', label: g('Chmura burzowa', 'Storm cloud') },
+      { file: 'chest', label: g('Skrzynia', 'Chest') },
+      { file: 'heart', label: g('Życie', 'Life') },
+    ] },
   { slug: '4x4-extreme-rally', title: '4x4 Extreme Rally', client: 'Gameleons', year: '2006', genre: racing, screens: 4,
     text: g(
       'Gra rajdowa z trzema trybami rozgrywki i 27 trasami w trzech malowniczych sceneriach. Cztery samochody z tuningiem, nawierzchnie, które zmieniają prowadzenie auta, dynamiczna pogoda, animowane tła i cienie. W trybie Bluetooth można ścigać się ze znajomymi.',
       'A rally game with three game modes and 27 tracks across three scenic settings. Four tunable cars, track surfaces that change how the car handles, dynamic weather, animated backgrounds and shadows. Bluetooth mode lets you race your friends.',
     ) },
+  { slug: 'bubu', title: 'Bubu: The Great Escape', year: '2004', genre: g('Przygodowa', 'Adventure'), screens: 8,
+    anims: [
+      { file: 'bubu-walk', label: g('Bubu, chód', 'Bubu, walk') },
+      { file: 'guard-walk', label: g('Strażnik, chód', 'Guard, walk') },
+      { file: 'guard-fall', label: g('Strażnik, upadek', 'Guard, fall') },
+    ] },
   { slug: '4x4-extreme-rally-3d', title: '4x4 Extreme Rally 3D', client: 'Gameleons', genre: racing, screens: 4,
     text: g(
       'Gra 4x4 Extreme Rally z 2006 roku, wydana w nowej odsłonie 3D. Dziś to nic nadzwyczajnego, ale wówczas 3D na telefonie komórkowym to był ogromny skok technologiczny. To były czasy PlayStation 2, a my mieliśmy do dyspozycji ekran 176 × 208 pikseli.',
@@ -81,7 +100,6 @@ export const games: Game[] = [
   { slug: 'piracka-szulerka', title: 'Piracka szulerka', genre: g('Gra w kości', 'Dice game'), screens: 3 },
   { slug: 'world-volleyball', title: 'World Volleyball', client: 'Gameleons', genre: sport, screens: 3 },
   { slug: 'euro-football', title: 'Euro Football', genre: sport, screens: 3 },
-  { slug: 'bubu-2', title: 'Bubu 2: Power Pants', genre: platform, screens: 2 },
 ];
 
 /** Tytuł z rokiem w nawiasie, np. „Viki Vans (2006)”: rok daje kontekst, że to gry sprzed lat. */

@@ -4,12 +4,15 @@ import type { L10n } from '../lib/i18n';
  * Archiwum gier na telefony (J2ME), strona /archiwum/ i /en/archive/.
  * Obrazy: src/img/games/<slug>/01.png, 02.png… w oryginalnej rozdzielczości (pokazywane bez wygładzania).
  * screens = liczba plików; 01 to obraz karty (kolejność kart = kolejność na liście).
- * Pola studio, year, genre i text są opcjonalne: puste się nie pokazują. Opis (text) można dopisać później.
+ * Pola client, year, genre, role, platform i text są opcjonalne: puste się nie pokazują (role i platform mają domyślne). Opis (text) można dopisać później.
+ * Sprite’y: src/img/games/<slug>/sprites/01.png… (w naturalnym rozmiarze, wykrywane automatycznie).
  */
 export type Game = {
   slug: string;
   title: string;
-  studio?: string;
+  client?: string;
+  role?: L10n;      // domyślnie: grafik gier i UI
+  platform?: string; // domyślnie: Java (J2ME)
   year?: string;
   genre?: L10n;
   text?: L10n;
@@ -22,17 +25,17 @@ const platform = g('Platformówka', 'Platformer');
 const sport = g('Sport', 'Sports');
 
 export const games: Game[] = [
-  { slug: '4x4-extreme-rally', title: '4x4 Extreme Rally', studio: 'Gameleons', year: '2006', genre: racing, screens: 3 },
-  { slug: 'viki-vans', title: 'Viki Vans: Codename Prometheus', studio: 'Gameleons', year: '2006', genre: g('Platformówka akcji', 'Action platformer'), screens: 1 },
-  { slug: 'mr-schizoo-2', title: 'Mr Schizoo 2', studio: 'Gameleons', year: '2006', genre: platform, screens: 5 },
+  { slug: '4x4-extreme-rally', title: '4x4 Extreme Rally', client: 'Gameleons', year: '2006', genre: racing, screens: 3 },
+  { slug: 'viki-vans', title: 'Viki Vans: Codename Prometheus', client: 'Gameleons', year: '2006', genre: g('Platformówka akcji', 'Action platformer'), screens: 1 },
+  { slug: 'mr-schizoo-2', title: 'Mr Schizoo 2', client: 'Gameleons', year: '2006', genre: platform, screens: 5 },
   { slug: 'piracka-szulerka', title: 'Piracka szulerka', genre: g('Gra w kości', 'Dice game'), screens: 3 },
-  { slug: 'world-volleyball', title: 'World Volleyball', studio: 'Gameleons', genre: sport, screens: 3 },
+  { slug: 'world-volleyball', title: 'World Volleyball', client: 'Gameleons', genre: sport, screens: 3 },
   { slug: 'raptor', title: 'Raptor: Heavy Squad', genre: g('Strzelanka', 'Shooter'), screens: 3 },
-  { slug: '4x4-extreme-rally-3d', title: '4x4 Extreme Rally 3D', studio: 'Gameleons', genre: racing, screens: 4 },
+  { slug: '4x4-extreme-rally-3d', title: '4x4 Extreme Rally 3D', client: 'Gameleons', genre: racing, screens: 4 },
   { slug: 'rabbit', title: 'Rabbit: Terror of the Wood', genre: g('Zręcznościowa', 'Arcade'), screens: 4 },
-  { slug: 'pirates-den', title: "Pirates' Den", studio: 'Gameleons', year: '2008', genre: g('Gry karciane i w kości', 'Card and dice games'), screens: 4 },
+  { slug: 'pirates-den', title: "Pirates' Den", client: 'Gameleons', year: '2008', genre: g('Gry karciane i w kości', 'Card and dice games'), screens: 4 },
   { slug: 'euro-football', title: 'Euro Football', genre: sport, screens: 3 },
   { slug: 'mr-schizoo', title: 'Mr Schizoo', genre: platform, screens: 4 },
-  { slug: '4x4-extreme-rally-world-tour', title: '4x4 Extreme Rally World Tour', studio: 'Gameleons', genre: racing, screens: 3 },
+  { slug: '4x4-extreme-rally-world-tour', title: '4x4 Extreme Rally World Tour', client: 'Gameleons', genre: racing, screens: 3 },
   { slug: 'bubu-2', title: 'Bubu 2: Power Pants', genre: platform, screens: 2 },
 ];

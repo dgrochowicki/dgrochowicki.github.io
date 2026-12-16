@@ -13,7 +13,7 @@ const link = item.archive !== undefined
 const Tag = game ? 'button' : link ? 'a' : 'div';
 const src = img(item.image);
 ---
-<Tag class:list={['tile', { wide: item.wide, pixelated: item.pixelated }]} href={game ? undefined : link} type={game ? 'button' : undefined} data-game={game}>
+<Tag class:list={['tile', { wide: item.wide, pixelated: item.pixelated, small: game }]} href={game ? undefined : link} type={game ? 'button' : undefined} data-game={game}>
   {item.pixelated
     ? <img src={src.src} width={src.width} height={src.height} alt="" loading="lazy" />
     : <Image src={src} alt="" widths={[400, 800, 1200]} sizes="(max-width: 960px) 100vw, 800px" loading="lazy" />}
@@ -30,6 +30,9 @@ const src = img(item.image);
   .cap { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 4px; }
   .meta { font-family: var(--mono); font-size: var(--text-m); line-height: var(--text-m-lh); color: rgb(255 255 255 / 0.8); letter-spacing: 0; }
   strong { font-size: var(--h4); line-height: var(--h4-lh); font-weight: 600; letter-spacing: var(--tracking); color: #fff; }
+  /* Karty archiwum gier (4 w rzędzie): mniejszy tytuł, żeby długie nazwy z rokiem się mieściły */
+  .small { padding: 24px; }
+  .small strong { font-size: var(--text-l); line-height: var(--text-l-lh); }
   a.tile:hover :global(img), a.tile:hover img, button.tile:hover img { transform: scale(1.02); }
   button.tile { width: 100%; border: 0; font: inherit; text-align: left; cursor: pointer; }
   @media (prefers-reduced-motion: reduce) { .tile :global(img), .tile img { transition: none; } }

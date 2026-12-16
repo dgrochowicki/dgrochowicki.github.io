@@ -1,5 +1,5 @@
 ---
-/** Duża karta projektu: kadr 1200×600, meta w mono, tytuł H3 ze strzałką, opcjonalne tagi */
+/** Duża karta projektu: kadr 1200×600, meta w mono, tytuł H3 z ikoną strzałki po prawej (Phosphor ArrowRight Bold, okrąg 44 px), opcjonalne tagi */
 import { Image } from 'astro:assets';
 import type { Featured } from '../../data/home';
 import { img } from '../../lib/images';
@@ -13,7 +13,7 @@ const c = item.content[lang];
     <Image src={img(item.image)} alt="" widths={[600, 1200, 2400]} sizes="(max-width: 1296px) 100vw, 1200px" loading="lazy" />
   </span>
   <span class="meta">{c.meta}</span>
-  <span class="title">{c.title.replace(/ (\S+)$/, ' $1')}&nbsp;→</span>
+  <span class="title-row"><span class="title">{c.title.replace(/ (\S+)$/, ' $1')}</span><span class="go"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></span></span>
   {c.tags && <span class="tags">{c.tags}</span>}
 </a>
 <style>
@@ -25,7 +25,11 @@ const c = item.content[lang];
   .ui .frame :global(img) { height: auto; border-radius: var(--radius-s) var(--radius-s) 0 0; box-shadow: 0 8px 32px rgb(4 4 4 / 0.18); transform-origin: top center; }
   .feature:hover .frame :global(img) { transform: scale(1.02); }
   .meta { margin-top: 24px; font-family: var(--mono); font-size: var(--text-m); line-height: var(--text-m-lh); color: var(--fg-2); letter-spacing: 0; }
-  .title { margin-top: 24px; max-width: 600px; font-size: var(--h3); line-height: var(--h3-lh); font-weight: 600; letter-spacing: var(--tracking); }
+  .title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-top: 24px; }
+  .go { flex: none; display: grid; place-items: center; width: var(--control-h); height: var(--control-h); border: 1px solid var(--line-control); border-radius: 999px; transition: background .2s ease; }
+  .go svg { width: 16px; height: 16px; }
+  .feature:hover .go { background: var(--bg-soft); }
+  .title { max-width: 600px; font-size: var(--h3); line-height: var(--h3-lh); font-weight: 600; letter-spacing: var(--tracking); }
   .tags { margin-top: 12px; font-family: var(--mono); font-size: var(--text-m); line-height: var(--text-m-lh); color: var(--fg-2); letter-spacing: 0; }
   @media (max-width: 960px) { .frame { aspect-ratio: 16 / 10; } .ui .frame { padding: 24px 24px 0; } }
   @media (prefers-reduced-motion: reduce) { .frame :global(img) { transition: none; } }

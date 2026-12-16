@@ -127,8 +127,8 @@ export const tidioCases: { slug?: string; image: string; title: L10n }[] = [
 export type TileItem = { href?: string; image: string; wide?: boolean; pixelated?: boolean; content: L10n<{ meta: string; title: string }> };
 
 export const moreProjects: TileItem[] = [
-  { href: 'portfolio/cryptowallet', image: 'home/cryptowallet', wide: true, content: { pl: { meta: 'Lemon Demon, 2019', title: 'CryptoWallet' }, en: { meta: 'Lemon Demon, 2019', title: 'CryptoWallet' } } },
-  { href: 'portfolio/aurora-now', image: 'home/aurora', content: { pl: { meta: 'Projekt własny, 2026', title: 'Aurora Now' }, en: { meta: 'Side project, 2026', title: 'Aurora Now' } } },
+  { href: 'portfolio/aurora-now', image: 'home/aurora', wide: true, content: { pl: { meta: 'Projekt własny, 2026', title: 'Aurora Now' }, en: { meta: 'Side project, 2026', title: 'Aurora Now' } } },
+  { href: 'portfolio/cryptowallet', image: 'home/cryptowallet', content: { pl: { meta: 'Lemon Demon, 2019', title: 'CryptoWallet' }, en: { meta: 'Lemon Demon, 2019', title: 'CryptoWallet' } } },
 ];
 
 export const archiveFacts: L10n<Fact[]> = {

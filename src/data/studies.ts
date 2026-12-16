@@ -591,12 +591,23 @@ export const studies: Study[] = [
             joined: true,
             label: 'Wyzwania',
             items: [
-              { title: 'Uczciwy wynik', text: 'Procent to autorski wskaźnik, a nie prawdopodobieństwo. Interfejs nie może udawać pewności, której nie ma.' },
               { title: 'Stare i brakujące dane', text: 'NOAA czasem nie odpowiada. Lepiej pokazać „Brak danych” i wiek pomiaru niż liczbę, która wygląda na aktualną.' },
               { title: 'Noc i jedna ręka', text: 'Aplikację sprawdza się na telefonie, w ciemności i na zimnie. Wszystko ważne musi być na pierwszym ekranie.' },
             ],
           },
           { type: 'statement', divider: true, label: 'Cel', text: 'Jedno zdanie zamiast pięciu wykresów: czy warto, kiedy i w którą stronę patrzeć.' },
+          {
+            type: 'text',
+            divider: true,
+            label: 'Jak liczę szansę',
+            lead: 'Szansa = aktywność × ciemność × czyste niebo.',
+            text: [
+              '**Aktywność** pochodzi z modelu NOAA OVATION: najsilniejsza zorza w promieniu 1000 km, z wagą malejącą z odległością. Na kolejne godziny model płynnie przechodzi na prognozę Kp.',
+              '**Ciemność** zależy od Słońca i Księżyca. Za dnia wynik to zawsze 0, pełną wagę daje dopiero noc astronomiczna (Słońce poniżej −18°), a wysoki Księżyc w pełni potrafi obciąć wynik o połowę.',
+              '**Czyste niebo** liczę z trzech warstw chmur, i to nie nad głową, tylko na linii wzroku w stronę zorzy.',
+              'Wynik to wskaźnik od 0 do 99%, a nie prawdopodobieństwo. Od 14% aplikacja opisuje zorzę jako widoczną przez aparat, od 48% gołym okiem.',
+            ],
+          },
           {
             type: 'decisions',
             divider: true,
@@ -654,12 +665,23 @@ export const studies: Study[] = [
             joined: true,
             label: 'Challenges',
             items: [
-              { title: 'An honest score', text: 'The percentage is my own indicator, not a probability. The interface must not pretend to be more certain than it is.' },
               { title: 'Stale and missing data', text: 'NOAA sometimes does not respond. Better to show “No data” and the age of the reading than a number that looks current.' },
               { title: 'Night and one hand', text: 'People check it on a phone, in the dark and in the cold. Everything important has to be on the first screen.' },
             ],
           },
           { type: 'statement', divider: true, label: 'Goal', text: 'One sentence instead of five charts: is it worth it, when, and which way to look.' },
+          {
+            type: 'text',
+            divider: true,
+            label: 'How the chance is calculated',
+            lead: 'Chance = activity × darkness × clear sky.',
+            text: [
+              '**Activity** comes from the NOAA OVATION model: the strongest aurora within 1,000 km, weighted down with distance. For later hours the model blends smoothly into the Kp forecast.',
+              '**Darkness** depends on the Sun and the Moon. In daylight the score is always 0, full weight comes only with astronomical night (Sun below −18°), and a high full Moon can cut the score in half.',
+              '**Clear sky** is calculated from three cloud layers, not overhead, but along the line of sight towards the aurora.',
+              'The score is an indicator from 0 to 99%, not a probability. From 14% the app describes the aurora as visible to a camera, from 48% to the naked eye.',
+            ],
+          },
           {
             type: 'decisions',
             divider: true,

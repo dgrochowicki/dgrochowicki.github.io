@@ -1,5 +1,5 @@
 import type { L10n } from '../lib/i18n';
-import { withYear, genreOf } from './games';
+import { yearOf, genreOf } from './games';
 
 /**
  * Strona główna (redesign, wg Figmy „Ideas” → Main).
@@ -127,7 +127,7 @@ export const tidioCases: { slug?: string; image: string; title: L10n }[] = [
 ];
 
 /** Karty z podpisem na gradiencie. wide = szeroka (2/3) */
-export type TileItem = { href?: string; /** Link do archiwum gier; wartość = slug gry (otwiera jej panel), pusty tekst = samo archiwum */ archive?: string; image: string; wide?: boolean; pixelated?: boolean; content: L10n<{ meta: string; title: string }> };
+export type TileItem = { href?: string; /** Link do archiwum gier; wartość = slug gry (otwiera jej panel), pusty tekst = samo archiwum */ archive?: string; image: string; wide?: boolean; pixelated?: boolean; content: L10n<{ meta: string; title: string; /** Rok pod tytułem (karty gier) */ year?: string }> };
 
 export const moreProjects: TileItem[] = [
   { href: 'portfolio/aurora-now', image: 'home/aurora', wide: true, content: { pl: { meta: 'Projekt własny, 2026', title: 'Aurora Now' }, en: { meta: 'Side project, 2026', title: 'Aurora Now' } } },
@@ -148,6 +148,6 @@ export const archiveFacts: L10n<Fact[]> = {
 };
 
 export const archiveGames: TileItem[] = [
-  { archive: 'mr-schizoo-2', image: 'home/games/mr-schizoo', pixelated: true, content: { pl: { meta: genreOf('mr-schizoo-2', 'pl'), title: withYear('Mr Schizoo 2', 'mr-schizoo-2') }, en: { meta: genreOf('mr-schizoo-2', 'en'), title: withYear('Mr Schizoo 2', 'mr-schizoo-2') } } },
-  { archive: 'viki-vans', image: 'home/games/viki-vans', wide: true, pixelated: true, content: { pl: { meta: genreOf('viki-vans', 'pl'), title: withYear('Viki Vans', 'viki-vans') }, en: { meta: genreOf('viki-vans', 'en'), title: withYear('Viki Vans', 'viki-vans') } } },
+  { archive: 'mr-schizoo-2', image: 'home/games/mr-schizoo', pixelated: true, content: { pl: { meta: genreOf('mr-schizoo-2', 'pl'), title: 'Mr Schizoo 2', year: yearOf('mr-schizoo-2') }, en: { meta: genreOf('mr-schizoo-2', 'en'), title: 'Mr Schizoo 2', year: yearOf('mr-schizoo-2') } } },
+  { archive: 'viki-vans', image: 'home/games/viki-vans', wide: true, pixelated: true, content: { pl: { meta: genreOf('viki-vans', 'pl'), title: 'Viki Vans', year: yearOf('viki-vans') }, en: { meta: genreOf('viki-vans', 'en'), title: 'Viki Vans', year: yearOf('viki-vans') } } },
 ];

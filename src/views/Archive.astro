@@ -38,7 +38,7 @@ const facts = (x: (typeof games)[number]) => [
     <ul class="cards">
       {games.map((x) => (
         <li>
-          <Tile lang={lang} game={x.slug} item={{ image: hasImg(`games/${x.slug}/cover`) ? `games/${x.slug}/cover` : `games/${x.slug}/${String(x.cover ?? 1).padStart(2, '0')}`, pixelated: true, content: { pl: { meta: metaLine(x) || '\u00a0', title: withYear(x.title, x.slug) }, en: { meta: metaLine(x) || '\u00a0', title: withYear(x.title, x.slug) } } }} />
+          <Tile lang={lang} game={x.slug} item={{ image: hasImg(`games/${x.slug}/cover`) ? `games/${x.slug}/cover` : `games/${x.slug}/${String(x.cover ?? 1).padStart(2, '0')}`, pixelated: true, content: { pl: { meta: metaLine(x) || '\u00a0', title: x.title, year: x.year }, en: { meta: metaLine(x) || '\u00a0', title: x.title, year: x.year } } }} />
         </li>
       ))}
     </ul>

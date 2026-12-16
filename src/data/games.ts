@@ -230,3 +230,6 @@ export const withYear = (title: string, slug: string) => {
 
 /** Gatunek gry w danym języku (podpis kart gier na stronie głównej). */
 export const genreOf = (slug: string, lang: 'pl' | 'en') => games.find((x) => x.slug === slug)?.genre?.[lang] ?? '';
+
+/** Sam rok gry (podpis kart: gatunek, tytuł, rok w osobnych liniach). */
+export const yearOf = (slug: string) => games.find((x) => x.slug === slug)?.year;

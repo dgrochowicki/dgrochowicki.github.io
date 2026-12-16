@@ -51,7 +51,7 @@ export const games: Game[] = [
       { file: 'throw-crouch', label: g('Rzut z kucania', 'Crouch throw') },
       { file: 'death', label: g('Śmierć', 'Death') },
     ] },
-  { slug: 'alpha-zone', title: 'Alpha Zone', year: '2005', genre: g('Strzelanka 3D (FPS)', '3D shooter (FPS)'), screens: 5,
+  { slug: 'alpha-zone', title: 'Alpha Zone', client: 'Gameleons', year: '2005', genre: g('Strzelanka 3D (FPS)', '3D shooter (FPS)'), screens: 5,
     anims: [
       { file: 'soldier-walk', label: g('Żołnierz, chód', 'Soldier, walk') },
       { file: 'soldier-death', label: g('Żołnierz, śmierć', 'Soldier, death') },
@@ -76,7 +76,7 @@ export const games: Game[] = [
       { file: 'ready', label: g('Siatkarka', 'Player') },
       { file: 'ball', label: g('Piłka', 'Ball') },
     ] },
-  { slug: 'bubu-2', title: 'Bubu 2: Power Pants', year: '2005', genre: platform, screens: 6,
+  { slug: 'bubu-2', title: 'Bubu 2: Power Pants', client: 'Gameleons', year: '2005', genre: platform, screens: 6,
     anims: [
       { file: 'bubu-walk', label: g('Bubu, chód', 'Bubu, walk') },
       { file: 'bubu-shoot', label: g('Bubu, strzał', 'Bubu, shot') },
@@ -124,7 +124,7 @@ export const games: Game[] = [
       { file: 'cage', label: g('Uwolnienie przyjaciela', 'Freeing a friend') },
       { file: 'poof', label: g('Bonus', 'Pick-up') },
     ] },
-  { slug: 'rabbit', title: 'Rabbit: Terror of the Wood', year: '2004', genre: g('Zręcznościowa ze skradaniem', 'Stealth arcade'), screens: 5,
+  { slug: 'rabbit', title: 'Rabbit: Terror of the Wood', client: 'Gameleons', year: '2004', genre: g('Zręcznościowa ze skradaniem', 'Stealth arcade'), screens: 5,
     text: g(
       'Po polsku Zając Postrach Lasu. Zając, który żadnemu zwierzakowi nie przepuści, musi z zaskoczenia „wejść w interakcję” z każdym zwierzęciem na planszy: lisem, niedźwiedziem, dzikiem, kurą i psem. Podchodzi je od tyłu, chowa się w krzakach i pilnuje paska zapału, bo gdy dojdzie do 100, pada. Każde zwierzę zachowuje się inaczej: lis się rozgląda, dzik szarżuje, a kury uciekają do kurnika i alarmują inne.',
       'Released in Polish as Zając Postrach Lasu. A hare who won’t let any animal pass has to sneak up and “interact” with every animal on the level: fox, bear, boar, hen and dog. He approaches from behind, hides in bushes and watches his eagerness meter, because at 100 he collapses. Each animal behaves differently: the fox looks around, the boar charges, and hens run to the coop and alert the others.',
@@ -136,7 +136,7 @@ export const games: Game[] = [
       { file: 'interaction', label: g('Interakcja', 'Interaction') },
       { file: 'poof', label: g('Chmura', 'Poof') },
     ] },
-  { slug: 'raptor', title: 'Raptor: Heavy Squad', year: '2004', genre: g('Strzelanka', 'Shooter'), screens: 4,
+  { slug: 'raptor', title: 'Raptor: Heavy Squad', client: 'Gameleons', year: '2004', genre: g('Strzelanka', 'Shooter'), screens: 4,
     text: g(
       'Strzelanka z widokiem z boku: gracz steruje mechem, który strzela do wszystkiego, co się rusza. Trzy scenerie: zniszczone miasto na bagnach, most i miasto. Kąt ramion mecha wyznacza kierunek strzału, a obok broni podstawowej są bronie specjalne. Na drodze stają żołnierze (z minigunem, bazooką, saperzy, spadochroniarze, samobójcy), czołgi i helikoptery.',
       'A side-view shooter: the player controls a mech that shoots at everything that moves. Three settings: a ruined city in the swamps, a bridge and the city. The angle of the mech’s arms sets the direction of fire, and there are special weapons next to the main gun. In the way stand soldiers (minigunners, bazookas, sappers, paratroopers, suicide runners), tanks and helicopters.',
@@ -154,13 +154,13 @@ export const games: Game[] = [
       'Gra rajdowa z trzema trybami rozgrywki i 27 trasami w trzech malowniczych sceneriach. Cztery samochody z tuningiem, nawierzchnie, które zmieniają prowadzenie auta, dynamiczna pogoda, animowane tła i cienie. W trybie Bluetooth można ścigać się ze znajomymi.',
       'A rally game with three game modes and 27 tracks across three scenic settings. Four tunable cars, track surfaces that change how the car handles, dynamic weather, animated backgrounds and shadows. Bluetooth mode lets you race your friends.',
     ) },
-  { slug: 'bubu', title: 'Bubu: The Great Escape', year: '2004', genre: g('Przygodowa', 'Adventure'), screens: 8,
+  { slug: 'bubu', title: 'Bubu: The Great Escape', client: 'Gameleons', year: '2004', genre: g('Przygodowa', 'Adventure'), screens: 8,
     anims: [
       { file: 'bubu-walk', label: g('Bubu, chód', 'Bubu, walk') },
       { file: 'guard-walk', label: g('Strażnik, chód', 'Guard, walk') },
       { file: 'guard-fall', label: g('Strażnik, upadek', 'Guard, fall') },
     ] },
-  { slug: 'gill-wymiatacz', title: 'Gill Wymiatacz', year: '2005', genre: g('Zręcznościowa', 'Arcade'), screens: 5,
+  { slug: 'gill-wymiatacz', title: 'Gill Wymiatacz', client: 'Gameleons', year: '2005', genre: g('Zręcznościowa', 'Arcade'), screens: 5,
     text: g(
       'Gill to z pozoru zwykły mieszkaniec polskiego blokowiska, który na co dzień zamiata chodniki. Ma jednak drugą, ukrytą osobowość: Gill Wymiatacz, postrach chuliganów i bandytów. Kiedy życie da mu w kość, puszczają mu nerwy i staje do walki. Gra miała humorystyczny, lekko obleśny klimat: przy przemianie Gill wywraca się na lewą stronę i z brzuchacza staje się kolesiem z mega klatą.',
       'Gill looks like an ordinary resident of a Polish housing estate who sweeps the pavements every day. But he has a second, hidden personality: Gill the Sweeper, the terror of hooligans and thugs. When life knocks him down, he snaps and fights back. The game had a humorous, slightly gross tone: to transform, Gill turns himself inside out and goes from pot-bellied to ripped.',
@@ -174,7 +174,7 @@ export const games: Game[] = [
       { file: 'thug-attack', label: g('Chuligan, atak', 'Thug, attack') },
       { file: 'clock', label: g('Budzik', 'Alarm clock') },
     ] },
-  { slug: 'race-2-kill', title: 'Race 2 Kill', year: '2005', genre: g('Wyścigi z bronią', 'Combat racing'), screens: 6,
+  { slug: 'race-2-kill', title: 'Race 2 Kill', client: 'Gameleons', year: '2005', genre: g('Wyścigi z bronią', 'Combat racing'), screens: 6,
     text: g(
       'Wyścigi widziane z góry, w których liczy się nie tylko prędkość. Trasy w różnych sceneriach, od pustyni po las, samochody z parametrami do wyboru, mistrzostwa oraz bonusy i broń rozrzucone po torze, którymi można wyeliminować rywali.',
       'A top-down racer where speed is not the only thing that counts. Tracks in different settings, from desert to forest, cars with stats to choose from, a championship mode, and power-ups and weapons scattered along the track to take out your rivals.',
@@ -187,7 +187,7 @@ export const games: Game[] = [
       { file: 'boom', label: g('Wybuch', 'Explosion') },
       { file: 'explosion', label: g('Trafienie', 'Hit') },
     ] },
-  { slug: 'pirates', title: 'Pirates', year: '2005', genre: g('Strategia handlowa', 'Trading strategy'), screens: 8,
+  { slug: 'pirates', title: 'Pirates', client: 'Gameleons', year: '2005', genre: g('Strategia handlowa', 'Trading strategy'), screens: 8,
     text: g(
       'Żegluga i handel między karaibskimi miastami. Statki kupuje się w dokach, towary na targu, a po drodze jest jeszcze tawerna. Każda lokacja ma własną ilustrację, a statki cztery klasy, każdą w ośmiu kierunkach.',
       'Sailing and trading between Caribbean towns. Ships are bought at the docks, goods at the market, and there is a tavern along the way. Every location has its own illustration, and the ships come in four classes, each in eight directions.',
@@ -215,7 +215,7 @@ export const games: Game[] = [
     anims: [
       { file: 'warlock-attack', label: g('Glapharoc, atak', 'Glapharoc, attack') },
     ] },
-  { slug: 'euro-football', title: 'Euro Football', genre: sport, screens: 3 },
+  { slug: 'euro-football', title: 'Euro Football', client: 'Gameleons', genre: sport, screens: 3 },
 ];
 
 /** Tytuł z rokiem w nawiasie, np. „Viki Vans (2006)”: rok daje kontekst, że to gry sprzed lat. */

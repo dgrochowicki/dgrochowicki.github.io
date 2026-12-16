@@ -579,7 +579,7 @@ export const studies: Study[] = [
             lead: 'Projekt z własnej potrzeby.',
             text: ['Zorzę w Polsce widać rzadko i krótko. Żeby jej nie przegapić, sprawdzałem kilka źródeł naraz: model NOAA, indeks Kp, wiatr słoneczny, prognozę chmur i fazę Księżyca. Żadna aplikacja nie odpowiadała prosto na pytanie, które naprawdę zadaję: czy dziś, stąd, warto wyjść.'],
           },
-          { type: 'screens', screens: [`${au}/home`, `${au}/tiles`, `${au}/magnetometer`, `${au}/places`], scroll: true },
+          { type: 'screens', screens: [`${au}/home-high`, `${au}/tiles`, `${au}/sky`, `${au}/places`], scroll: true },
           {
             type: 'text',
             label: 'Problem',
@@ -603,11 +603,12 @@ export const studies: Study[] = [
             label: 'Kluczowe decyzje',
             text: 'Krótko: co zaprojektowałem i dlaczego.',
             items: [
-              { title: 'Zdanie zamiast liczby.', text: 'Góra ekranu to jedno zdanie o aktywności, szansie i warunkach. Pod nim 12 najbliższych godzin, a niżej kafelki z danymi dla tych, którzy chcą wiedzieć więcej.', screens: [`${au}/home`], half: true },
-              { title: 'Kolor mówi, czy sprzyja.', text: 'Cztery poziomy: szary nie sprzyja, biały neutralnie, fiolet sprzyja, zieleń mocno sprzyja. Kolor wspiera opis, a nie go zastępuje.', screens: [`${au}/tiles`], half: true },
-              { title: 'Wykresy do czytania palcem.', text: 'Skala dopasowana do danych zamiast pustej osi, średnia z 5 minut zamiast szumu i podgląd wartości po przesunięciu palcem.', screens: [`${au}/scale-before`, `${au}/scale-after`, `${au}/scrub`, `${au}/magnetometer`], scroll: true },
+              { title: 'Zdanie zamiast liczby.', text: 'Góra ekranu to jedno zdanie o aktywności i warunkach, z krótką prognozą pod spodem. Pod nim 12 najbliższych godzin, a niżej kafelki z danymi dla tych, którzy chcą wiedzieć więcej.', screens: [`${au}/home`, `${au}/home-high`] },
+              { title: 'Kolor mówi, czy sprzyja.', text: 'Kafelki pokazują wartość, krótką ocenę i miniwykres w kolorze poziomu. Kolor wspiera opis, a nie go zastępuje.', screens: [`${au}/tiles`], half: true },
               { title: 'Mapa pokazuje samą aktywność.', text: 'Kolor mapy to model NOAA, bez chmur i Księżyca. Linijka pod legendą mówi, jaka jest szansa w wybranym miejscu i co ją obniża.', screens: [`${au}/map`], half: true },
-              { title: 'Miejsca jak karty.', text: 'Każde zapisane miejsce ma godzinę, szansę teraz i zachmurzenie, a przy szansie od 10% zieloną poświatę.', screens: [`${au}/places`], half: true },
+              { title: 'Każdy pomiar wyjaśniony.', text: 'Panel szczegółów ma wykres z podglądem wartości pod palcem, skalę dopasowaną do danych i jedno zdanie o tym, co pomiar znaczy dla zorzy. Źródło i wiek danych zawsze w stopce.', screens: [`${au}/bz`, `${au}/magnetometer`, `${au}/wind`, `${au}/kp`, `${au}/clouds`, `${au}/sky`], scroll: true },
+              { title: 'Miejsca jak karty.', text: 'Każde zapisane miejsce ma szansę teraz i zachmurzenie, a przy szansie od 10% zieloną poświatę.', screens: [`${au}/places`], half: true },
+              { title: 'Samo wyszukiwanie.', text: 'Stuknięcie w pole chowa karty i zostawia tylko wyszukiwanie. Krzyżyk obok pola wraca do kart.', screens: [`${au}/search`], half: true },
             ],
           },
           {
@@ -641,7 +642,7 @@ export const studies: Study[] = [
             lead: 'Built out of my own need.',
             text: ['In Poland the aurora is rare and short. Not to miss it, I checked several sources at once: the NOAA model, the Kp index, solar wind, cloud forecasts and the Moon phase. No app answered the question I actually ask: is it worth going out tonight, from here.'],
           },
-          { type: 'screens', screens: [`${au}/home`, `${au}/tiles`, `${au}/magnetometer`, `${au}/places`], scroll: true },
+          { type: 'screens', screens: [`${au}/home-high`, `${au}/tiles`, `${au}/sky`, `${au}/places`], scroll: true },
           {
             type: 'text',
             label: 'Problem',
@@ -665,11 +666,12 @@ export const studies: Study[] = [
             label: 'Key decisions',
             text: 'In short: what I designed and why.',
             items: [
-              { title: 'A sentence instead of a number.', text: 'The top of the screen is one sentence about activity, chance and conditions. Below it the next 12 hours, and further down tiles with data for those who want to know more.', screens: [`${au}/home`], half: true },
-              { title: 'Colour says whether it helps.', text: 'Four levels: grey does not help, white is neutral, violet helps, green helps a lot. Colour supports the label rather than replacing it.', screens: [`${au}/tiles`], half: true },
-              { title: 'Charts you read with a finger.', text: 'A scale fitted to the data instead of an empty axis, a 5-minute average instead of noise, and the value under your finger as you scrub.', screens: [`${au}/scale-before`, `${au}/scale-after`, `${au}/scrub`, `${au}/magnetometer`], scroll: true },
+              { title: 'A sentence instead of a number.', text: 'The top of the screen is one sentence about activity and conditions, with a short outlook below. Then the next 12 hours, and further down tiles with data for those who want to know more.', screens: [`${au}/home`, `${au}/home-high`] },
+              { title: 'Colour says whether it helps.', text: 'Tiles show the value, a short rating and a sparkline in the colour of the level. Colour supports the label rather than replacing it.', screens: [`${au}/tiles`], half: true },
               { title: 'The map shows activity only.', text: 'The map colour is the NOAA model, without clouds or the Moon. A line under the legend says what the chance is at the chosen place and what lowers it.', screens: [`${au}/map`], half: true },
-              { title: 'Places as cards.', text: 'Each saved place shows local time, the chance now and cloud cover, with a green glow when the chance is 10% or more.', screens: [`${au}/places`], half: true },
+              { title: 'Every reading explained.', text: 'The detail panel has a chart with the value under your finger, a scale fitted to the data and one sentence on what the reading means for the aurora. Source and data age always in the footer.', screens: [`${au}/bz`, `${au}/magnetometer`, `${au}/wind`, `${au}/kp`, `${au}/clouds`, `${au}/sky`], scroll: true },
+              { title: 'Places as cards.', text: 'Each saved place shows the chance now and cloud cover, with a green glow when the chance is 10% or more.', screens: [`${au}/places`], half: true },
+              { title: 'Search on its own.', text: 'Tapping the field hides the cards and leaves just the search. The cross next to the field brings the cards back.', screens: [`${au}/search`], half: true },
             ],
           },
           {

@@ -3,6 +3,7 @@ import type { L10n } from '../lib/i18n';
 /**
  * Archiwum gier na telefony (J2ME), strona /archiwum/ i /en/archive/.
  * Obrazy: src/img/games/<slug>/01.png, 02.png… w oryginalnej rozdzielczości (pokazywane bez wygładzania).
+ * Kolejność: najciekawsze (najwięcej materiału) na górze; pierwszy rząd to wąska + szeroka karta (Viki z szeroką okładką).
  * screens = liczba plików; 01 to obraz karty, chyba że jest cover.jpg/png (wtedy okładka idzie na kartę, a do karuzeli tylko ekrany).
  * Pola client, year, genre, role, platform i text są opcjonalne: puste się nie pokazują (role i platform mają domyślne). Opis (text) można dopisać później.
  * Sprite’y: src/img/games/<slug>/sprites/01.png… (w naturalnym rozmiarze, wykrywane automatycznie).
@@ -27,10 +28,11 @@ const platform = g('Platformówka', 'Platformer');
 const sport = g('Sport', 'Sports');
 
 export const games: Game[] = [
-  { slug: '4x4-extreme-rally', title: '4x4 Extreme Rally', client: 'Gameleons', year: '2006', genre: racing, screens: 4,
+  { slug: '4x4-extreme-rally-world-tour', title: '4x4 Extreme Rally World Tour', client: 'Gameleons', year: '2008', genre: racing, screens: 12,
+    anims: ['ATC', 'Archon', 'Couguar', 'Niccora', 'Watanable'].map((n) => ({ file: n.toLowerCase(), label: g(n, n) })),
     text: g(
-      'Gra rajdowa z trzema trybami rozgrywki i 27 trasami w trzech malowniczych sceneriach. Cztery samochody z tuningiem, nawierzchnie, które zmieniają prowadzenie auta, dynamiczna pogoda, animowane tła i cienie. W trybie Bluetooth można ścigać się ze znajomymi.',
-      'A rally game with three game modes and 27 tracks across three scenic settings. Four tunable cars, track surfaces that change how the car handles, dynamic weather, animated backgrounds and shadows. Bluetooth mode lets you race your friends.',
+      'Nowa odsłona 4x4 Extreme Rally, tym razem rajd dookoła świata. Trasy po szutrze i asfalcie z przejazdami kolejowymi, wyścigi nocą w świetle reflektorów, wybór i tuning samochodów oraz nitro.',
+      'A new instalment of 4x4 Extreme Rally, this time a rally around the world. Gravel and tarmac tracks with railway crossings, night races lit by headlights, car selection and tuning, and nitro.',
     ) },
   { slug: 'viki-vans', title: 'Viki Vans: Codename Prometheus', client: 'Gameleons', year: '2006', genre: g('Platformówka akcji', 'Action platformer'), screens: 5,
     text: g(
@@ -61,25 +63,24 @@ export const games: Game[] = [
       { file: 'minigun', label: g('Minigun', 'Minigun') },
       { file: 'plasma', label: g('Działo plazmowe', 'Plasma gun') },
     ] },
-  { slug: 'mr-schizoo-2', title: 'Mr Schizoo 2', client: 'Gameleons', year: '2006', genre: platform, screens: 5 },
-  { slug: 'piracka-szulerka', title: 'Piracka szulerka', genre: g('Gra w kości', 'Dice game'), screens: 3 },
-  { slug: 'world-volleyball', title: 'World Volleyball', client: 'Gameleons', genre: sport, screens: 3 },
-  { slug: 'raptor', title: 'Raptor: Heavy Squad', genre: g('Strzelanka', 'Shooter'), screens: 3 },
+  { slug: '4x4-extreme-rally', title: '4x4 Extreme Rally', client: 'Gameleons', year: '2006', genre: racing, screens: 4,
+    text: g(
+      'Gra rajdowa z trzema trybami rozgrywki i 27 trasami w trzech malowniczych sceneriach. Cztery samochody z tuningiem, nawierzchnie, które zmieniają prowadzenie auta, dynamiczna pogoda, animowane tła i cienie. W trybie Bluetooth można ścigać się ze znajomymi.',
+      'A rally game with three game modes and 27 tracks across three scenic settings. Four tunable cars, track surfaces that change how the car handles, dynamic weather, animated backgrounds and shadows. Bluetooth mode lets you race your friends.',
+    ) },
   { slug: '4x4-extreme-rally-3d', title: '4x4 Extreme Rally 3D', client: 'Gameleons', genre: racing, screens: 4,
     text: g(
       'Gra 4x4 Extreme Rally z 2006 roku, wydana w nowej odsłonie 3D. Dziś to nic nadzwyczajnego, ale wówczas 3D na telefonie komórkowym to był ogromny skok technologiczny. To były czasy PlayStation 2, a my mieliśmy do dyspozycji ekran 176 × 208 pikseli.',
       '4x4 Extreme Rally from 2006, released as a new 3D edition. Nothing special today, but back then 3D on a mobile phone was a huge technological leap. This was the PlayStation 2 era, and we had a 176 × 208 pixel screen to work with.',
     ) },
-  { slug: 'rabbit', title: 'Rabbit: Terror of the Wood', genre: g('Zręcznościowa', 'Arcade'), screens: 4 },
+  { slug: 'mr-schizoo-2', title: 'Mr Schizoo 2', client: 'Gameleons', year: '2006', genre: platform, screens: 5 },
   { slug: 'pirates-den', title: "Pirates' Den", client: 'Gameleons', year: '2008', genre: g('Gry karciane i w kości', 'Card and dice games'), screens: 4 },
-  { slug: 'euro-football', title: 'Euro Football', genre: sport, screens: 3 },
+  { slug: 'rabbit', title: 'Rabbit: Terror of the Wood', genre: g('Zręcznościowa', 'Arcade'), screens: 4 },
   { slug: 'mr-schizoo', title: 'Mr Schizoo', genre: platform, screens: 4 },
-  { slug: '4x4-extreme-rally-world-tour', title: '4x4 Extreme Rally World Tour', client: 'Gameleons', year: '2008', genre: racing, screens: 12,
-    anims: ['ATC', 'Archon', 'Couguar', 'Niccora', 'Watanable'].map((n) => ({ file: n.toLowerCase(), label: g(n, n) })),
-    text: g(
-      'Nowa odsłona 4x4 Extreme Rally, tym razem rajd dookoła świata. Trasy po szutrze i asfalcie z przejazdami kolejowymi, wyścigi nocą w świetle reflektorów, wybór i tuning samochodów oraz nitro.',
-      'A new instalment of 4x4 Extreme Rally, this time a rally around the world. Gravel and tarmac tracks with railway crossings, night races lit by headlights, car selection and tuning, and nitro.',
-    ) },
+  { slug: 'raptor', title: 'Raptor: Heavy Squad', genre: g('Strzelanka', 'Shooter'), screens: 3 },
+  { slug: 'piracka-szulerka', title: 'Piracka szulerka', genre: g('Gra w kości', 'Dice game'), screens: 3 },
+  { slug: 'world-volleyball', title: 'World Volleyball', client: 'Gameleons', genre: sport, screens: 3 },
+  { slug: 'euro-football', title: 'Euro Football', genre: sport, screens: 3 },
   { slug: 'bubu-2', title: 'Bubu 2: Power Pants', genre: platform, screens: 2 },
 ];
 

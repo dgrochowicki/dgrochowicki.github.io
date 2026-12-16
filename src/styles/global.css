@@ -126,6 +126,7 @@ ul, ol { margin: 0; padding: 0; }
 .section + .section::before, .divider-top::before { top: 0; }
 .divider-bottom::after { bottom: 0; }
 .section.no-divider::before { content: none; }
+.section.joined { padding-bottom: 0; } /* sekcja połączona z następną (no-divider): między nimi jeden odstęp sekcji, nie dwa */
 .divider-top, .divider-bottom { position: relative; }
 .section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 40px; flex-wrap: wrap; }
 /* Mobile: link „Całe portfolio →” pod nagłówkiem, nie obok */

@@ -11,7 +11,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const pl = lang === 'pl';
 const items = [
-  { key: 'studies/lyro/menu-before', label: pl ? 'Dziś: menu na produkcji' : 'Today: the menu in production' },
+  { key: 'studies/lyro/menu-before', label: pl ? 'Przed: wersja na produkcji, stan na listopad 2026' : 'Before: the version in production as of November 2026' },
   { key: 'studies/lyro/menu-after', label: pl ? 'Propozycja: kierunek, który zostawiłem zespołowi' : 'Proposal: the direction I left with the team' },
 ];
 ---
@@ -25,7 +25,8 @@ const items = [
 </div>
 
 <style>
-  .menus { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  /* 20 + 12 (odstęp w decyzji) = 32 od podpisów do tytułu decyzji */
+  .menus { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
   figure { margin: 0; }
   .frame { display: flex; justify-content: center; padding: 40px 24px 0; overflow: hidden; border-radius: var(--radius); background: linear-gradient(180deg, var(--tint), color-mix(in srgb, var(--tint) 40%, var(--bg))); }
   img { display: block; width: 316px; max-width: 100%; height: auto; align-self: flex-start; border-radius: var(--radius-s) var(--radius-s) 0 0; box-shadow: 0 8px 24px -12px rgb(var(--ink) / 0.25); }

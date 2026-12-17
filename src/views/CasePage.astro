@@ -155,17 +155,18 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
         <section class="wrap block has-divider">
           <div class="row">
             <h2 class="label">{t.research}</h2>
-            <div class="research">
+            <div class="content research">
               <p>{c.research.intro} {c.research.insight}</p>
-              {c.research.quote && (
-                <blockquote>
-                  <p lang="en">“{c.research.quote.text}”</p>
-                  <footer>{c.research.quote.source}</footer>
-                </blockquote>
-              )}
-              <ul class="cards">
-                {c.research.cards.map((k) => <li><h3>{k.title}</h3><p>{k.text}</p></li>)}
+              {/* Jak lista w Wyzwaniach: pogrubiony tytuł + opis */}
+              <ul class="items">
+                {c.research.cards.map((k) => <li><strong>{k.title}</strong><p>{k.text}</p></li>)}
               </ul>
+              {c.research.quote && (
+                <figure class="quote">
+                  <blockquote lang="en">“{c.research.quote.text}”</blockquote>
+                  <figcaption>{c.research.quote.source}</figcaption>
+                </figure>
+              )}
             </div>
           </div>
         </section>
@@ -246,16 +247,15 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
   .imgs.stack { gap: var(--space-group); }
   .step-imgs > :global(*) { min-width: 0; }
   .diagram { margin-top: var(--space-group); background: var(--bg-soft); border-radius: var(--radius); padding: var(--space-inset); }
-  /* Research: tekst w szerokości czytania, 3 kolumny (jak rząd meta) na całą kolumnę treści */
+  /* Research: akapit, lista jak Wyzwania (24 między pozycjami, 4 tytuł → opis), cytat zwykłym tekstem */
   .research { min-width: 0; }
-  .research > p { max-width: var(--text); }
-  .cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: var(--space-group) 0 0; }
-  .cards h3 { font-family: var(--mono); font-size: var(--text-m); line-height: var(--text-m-lh); font-weight: 400; letter-spacing: 0; text-transform: uppercase; padding-bottom: 12px; border-bottom: 1px solid var(--fg); margin-bottom: 16px; }
-  .cards p { font-size: var(--text-m); line-height: var(--text-m-lh); margin: 0; }
-  blockquote { margin: 32px 0 0; padding-left: 20px; border-left: 4px solid var(--link); max-width: var(--text); }
-  blockquote p { font-size: var(--h4); line-height: var(--h4-lh); letter-spacing: var(--tracking); margin: 0; }
-  blockquote footer { color: var(--fg-2); font-size: var(--text-m); line-height: var(--text-m-lh); margin-top: 8px; }
-  @media (max-width: 860px) { .cards { grid-template-columns: 1fr; gap: 24px; } }
+  .research > p { margin: 0; }
+  .items { list-style: none; padding: 0; margin: var(--space-group) 0 0; display: grid; gap: 24px; }
+  .items strong { display: block; margin-bottom: 4px; font-weight: 600; }
+  .items p { margin: 0; }
+  .quote { margin: var(--space-group) 0 0; }
+  .quote blockquote { margin: 0; font-style: italic; }
+  .quote figcaption { margin-top: 4px; font-size: var(--text-m); line-height: var(--text-m-lh); color: var(--fg-2); }
   /* Listy z kropkami: jak .d-list w StudyPage (wcięcie 24, odstęp 8, szare kropki, 12 od akapitu) */
   .bullets { padding-left: 24px; display: flex; flex-direction: column; gap: 8px; }
   .bullets li::marker { color: var(--muted); }

@@ -695,7 +695,10 @@ export const cases: CaseStudy[] = [
               },
               {
                 title: '„How Lyro works with your team” w jednym miejscu',
-                text: 'Kiedy agent odpowiada, kogo pomija (wykluczone audiences) i jak przekazuje rozmowy. Wszystko w jednym miejscu, ale osobno dla live chatu i e-maili. Domyślny handoff działa, gdy klient prosi o człowieka.',
+                text: 'Kiedy agent odpowiada, kogo pomija (wykluczone audiences) i jak przekazuje rozmowy. Wszystko w jednym miejscu, ale osobno dla live chatu i e-maili. Domyślny handoff działa, gdy klient prosi o człowieka. Każdy wiersz prowadzi do miejsca, w którym to ustawienie żyje, np. do Behavior. Profil jest więc też mapą: od pierwszych dni uczy, gdzie co się ustawia.',
+                images: ['agent-profile/profile-works'],
+                captions: ['How Lyro works with your team w profilu agenta'],
+                stage: 'top',
               },
               {
                 title: 'Podgląd obok ustawień',
@@ -769,7 +772,10 @@ export const cases: CaseStudy[] = [
               },
               {
                 title: '“How Lyro works with your team” in one place',
-                text: 'When the agent responds, whom it skips (excluded audiences) and how it hands over conversations. All in one place, but separately for live chat and email. Default handoff kicks in when a customer asks for a human.',
+                text: 'When the agent responds, whom it skips (excluded audiences) and how it hands over conversations. All in one place, but separately for live chat and email. Default handoff kicks in when a customer asks for a human. Each row leads to where that setting lives, e.g. Behavior. So the profile is also a map: from day one it teaches where things are set.',
+                images: ['agent-profile/profile-works'],
+                captions: ['How Lyro works with your team in the agent profile'],
+                stage: 'top',
               },
               {
                 title: 'Preview next to settings',

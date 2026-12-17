@@ -488,7 +488,7 @@ export const cases: CaseStudy[] = [
       pl: {
         label: 'Tidio · Lyro AI Agent',
         cardLine: 'Nawigacja · Model mentalny',
-        title: 'Profil agenta na górze nawigacji',
+        title: 'Profile: agent jako członek zespołu',
         summary: 'Przebudowa modelu mentalnego Lyro i nawigacji: ustawienia ułożone wokół tego, kim jest agent i jak pracuje z zespołem.',
         role: 'Product Designer',
         scope: ['Analiza', 'Model nawigacji', 'Prototypy HTML', 'UI', 'Testy z użytkownikami'],
@@ -515,7 +515,7 @@ export const cases: CaseStudy[] = [
             title: 'Kluczowe decyzje',
             steps: [
               {
-                title: 'Agent jako członek zespołu, nie strona ustawień',
+                title: 'Profil zamiast zakładek z ustawieniami',
                 text: 'Zamiast zakładek jest profil: tożsamość, powitanie, kontekst firmy (generowany ze strony), język i ton. Copilot przeniesiony poza Lyro, bo to narzędzie dla konsultantów, a nie część agenta.',
                 images: ['agent-profile/profile-edit'],
                 captions: ['Edycja tożsamości agenta'],
@@ -562,7 +562,7 @@ export const cases: CaseStudy[] = [
       en: {
         label: 'Tidio · Lyro AI Agent',
         cardLine: 'Navigation · Mental model',
-        title: 'The agent profile at the top of the navigation',
+        title: 'Profile: the agent as a teammate',
         summary: "Rebuilding Lyro's mental model and navigation: settings organised around who the agent is and how it works with the team.",
         role: 'Product Designer',
         scope: ['Analysis', 'Navigation model', 'HTML prototypes', 'UI', 'User testing'],
@@ -589,7 +589,7 @@ export const cases: CaseStudy[] = [
             title: 'Key decisions',
             steps: [
               {
-                title: 'The agent as a teammate, not a settings page',
+                title: 'A profile instead of settings tabs',
                 text: 'Instead of tabs, a profile: identity, greeting, company context (generated from the website), language and tone. Copilot moved out of Lyro, because it is a tool for human agents, not part of the AI agent.',
                 images: ['agent-profile/profile-edit'],
                 captions: ['Editing the agent’s identity'],

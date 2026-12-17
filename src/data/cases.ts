@@ -54,8 +54,10 @@ export type CaseContent = {
   teamNote?: string;
   /** Rok (kolumna „Rok”, pokazywana, gdy uzupełniona) */
   year?: string;
-  /** Efekt: wyróżniony blok po sekcji „Rozwiązanie” */
+  /** Efekt: wyróżniony blok po sekcji „Rozwiązanie” (albo na końcu, pod Wnioskiem, gdy jest `goal`) */
   effect: string;
+  /** Cel jak w nowym szablonie: duże zdanie po Problemie. Gdy jest, Efekt idzie na dół pod Wniosek */
+  goal?: string;
   /** Ograniczenia: osobna sekcja po Problemie, każdy wpis to akapit */
   constraints?: string[];
   /** Osobna sekcja po Problemie */
@@ -492,7 +494,8 @@ export const cases: CaseStudy[] = [
         scope: ['Analiza', 'Model nawigacji', 'Prototypy HTML', 'UI', 'Testy z użytkownikami'],
         team: ['PM', 'EM', 'QA', '2–3 BE', '2–4 FE'],
         year: '2026',
-        effect: 'Koncepcja trafiła do dalszych planów, ale zakończyłem pracę w Tidio, zanim przyszła kolej na jej wdrożenie. Cel: mniej zgłoszeń do supportu o to, gdzie są ustawienia agenta.',
+        effect: 'Koncepcja trafiła do dalszych planów, ale zakończyłem pracę w Tidio, zanim przyszła kolej na jej wdrożenie.',
+        goal: 'Przewidywalna konfiguracja agenta i mniej zgłoszeń do supportu o to, gdzie są jego ustawienia, bez przebudowy całego backendu.',
         processImages: ['agent-profile/process-1', 'agent-profile/process-2', 'agent-profile/process-3'],
         processCaptions: ['Obecna nawigacja, model mentalny i nowa struktura', 'Dokument roboczy (wersja 17): diagnoza i model agenta', 'Ten sam dokument: mapowanie, ryzyka i plan walidacji'],
         sections: [
@@ -500,7 +503,6 @@ export const cases: CaseStudy[] = [
             title: 'Problem',
             text: [
               'Lyro rósł funkcja po funkcji: część ustawień trafiała do Configure, inne do Behavior. Ze zgłoszeń do supportu Tidio wiedzieliśmy, że użytkownicy gubili się w tym, gdzie znajdują się ustawienia agenta. Guidance, Handoff, Procedures, Actions, Audiences, kanały: każda funkcja dokładała własne miejsce w nawigacji, aż model produktu przestał być czytelny zarówno dla nowych, jak i obecnych klientów.',
-              'Celem było uproszczenie struktury tak, żeby konfiguracja agenta była przewidywalna, bez przebudowy całego backendu.',
             ],
           },
           {
@@ -515,6 +517,9 @@ export const cases: CaseStudy[] = [
               {
                 title: 'Agent jako członek zespołu, nie strona ustawień',
                 text: 'Zamiast zakładek jest profil: tożsamość, powitanie, kontekst firmy (generowany ze strony), język i ton. Copilot przeniesiony poza Lyro, bo to narzędzie dla konsultantów, a nie część agenta.',
+                images: ['agent-profile/profile-edit'],
+                captions: ['Edycja tożsamości agenta'],
+                stage: 'top',
               },
               {
                 title: '„How Lyro works with your team” w jednym miejscu',
@@ -523,11 +528,11 @@ export const cases: CaseStudy[] = [
               {
                 title: 'Podgląd obok ustawień',
                 text: 'Zmiana powitania, tonu czy języka jest od razu widoczna w podglądzie rozmowy. Użytkownik widzi efekt, zanim agent porozmawia z klientem.',
+                images: ['agent-profile/profile'],
+                captions: ['Profil agenta z podglądem rozmowy'],
+                stage: 'top',
               },
             ],
-            stack: true,
-            images: ['agent-profile/profile', 'agent-profile/profile-edit'],
-            captions: ['Profil agenta z podglądem rozmowy', 'Edycja tożsamości agenta'],
           },
           {
             title: 'Przed i po',
@@ -563,7 +568,8 @@ export const cases: CaseStudy[] = [
         scope: ['Analysis', 'Navigation model', 'HTML prototypes', 'UI', 'User testing'],
         team: ['PM', 'EM', 'QA', '2–3 BE', '2–4 FE'],
         year: '2026',
-        effect: 'Planned for a later stage, but I left Tidio before it came up for implementation. Goal: fewer support tickets asking where agent settings live.',
+        effect: 'Planned for a later stage, but I left Tidio before it came up for implementation.',
+        goal: 'Predictable agent configuration and fewer support tickets asking where its settings live, without rebuilding the entire backend.',
         processImages: ['agent-profile/process-1', 'agent-profile/process-2', 'agent-profile/process-3'],
         processCaptions: ['Current navigation, mental model and new structure', 'Working doc (version 17): diagnosis and agent model', 'Same doc: mapping, risks and validation plan'],
         sections: [
@@ -571,7 +577,6 @@ export const cases: CaseStudy[] = [
             title: 'Problem',
             text: [
               "Lyro grew feature by feature: some settings landed in Configure, others in Behavior. Support tickets showed that users got lost looking for agent settings. Guidance, Handoff, Procedures, Actions, Audiences, channels: each added its own place in the navigation until the product model was no longer clear to new or existing customers.",
-              'The goal was to simplify the structure so configuring the agent became predictable, without rebuilding the entire backend.',
             ],
           },
           {
@@ -586,6 +591,9 @@ export const cases: CaseStudy[] = [
               {
                 title: 'The agent as a teammate, not a settings page',
                 text: 'Instead of tabs, a profile: identity, greeting, company context (generated from the website), language and tone. Copilot moved out of Lyro, because it is a tool for human agents, not part of the AI agent.',
+                images: ['agent-profile/profile-edit'],
+                captions: ['Editing the agent’s identity'],
+                stage: 'top',
               },
               {
                 title: '“How Lyro works with your team” in one place',
@@ -594,11 +602,11 @@ export const cases: CaseStudy[] = [
               {
                 title: 'Preview next to settings',
                 text: 'Changing the greeting, tone or language is instantly visible in a conversation preview. Users see the result before the agent talks to a customer.',
+                images: ['agent-profile/profile'],
+                captions: ['Agent profile with conversation preview'],
+                stage: 'top',
               },
             ],
-            stack: true,
-            images: ['agent-profile/profile', 'agent-profile/profile-edit'],
-            captions: ['Agent profile with conversation preview', 'Editing the agent’s identity'],
           },
           {
             title: 'Before and after',

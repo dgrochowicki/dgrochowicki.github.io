@@ -127,7 +127,15 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
           </div>
         </section>
       )}
-      {s.title === t.solution && (
+      {s.title === t.problem && c.goal && (
+        <section class="wrap block has-divider">
+          <div class="row">
+            <h2 class="label">{t.goal}</h2>
+            <p class="content statement">{c.goal}</p>
+          </div>
+        </section>
+      )}
+      {s.title === t.solution && !c.goal && (
         <section class="wrap block joined">
           <div class="row">
             <h2 class="label">{t.effect}</h2>
@@ -154,6 +162,16 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
         </div>
       </div>
     </section>
+
+    {c.goal && (
+      <section class="wrap block has-divider">
+        <div class="row">
+          <h2 class="label">{t.effect}</h2>
+          <div class="content"><p class="effect-text">{c.effect}</p></div>
+        </div>
+        {Diagram && <div class="diagram"><Diagram lang={lang} /></div>}
+      </section>
+    )}
 
     <NextCase lang={lang} slug={item.slug} />
   </article>

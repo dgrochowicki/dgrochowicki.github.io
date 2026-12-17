@@ -136,7 +136,7 @@ export const studies: Study[] = [
             text: 'Miejsce, w którym gromadzi się to, co Lyro wie. Na początku Lyro pobierało FAQ ze strony klienta i tworzyło z niego pary Q&A. Dziś użytkownik dodaje wiedzę z różnych źródeł, sprawdza w Suggestions, czego Lyro nie wiedział, i uzupełnia te braki.',
             items: [
               { title: 'Data sources', text: 'Źródła wiedzy. Wszystko, z czego agent odpowiada, w jednej tabeli: Q&A dodane ręcznie albo zapisane z inboxa, strony internetowe, pliki PDF i CSV oraz Zendesk. Przy każdym źródle widać, czy korzysta z niego Lyro, czy Copilot, i dla jakiej grupy odbiorców jest dostępne. Przycisk Ask otwiera agenta, który pomaga zarządzać tą wiedzą.', screens: [`${ly}/data-sources`, `${ly}/add-knowledge`, `${ly}/ask-start`, `${ly}/ask`], desktop: true, scroll: true },
-              { title: 'Suggestions', text: 'Czego Lyro nie wiedział. Pytania, na które agent nie znał odpowiedzi, z grupowaniem tych, które się powtarzają. Z każdej sugestii można od razu dodać brakującą wiedzę.', screens: [`${ly}/suggestions`, `${ly}/suggestions-review`], desktop: true, scroll: true },
+              { title: 'Suggestions', text: 'Czego Lyro nie wiedział. Zamiast traktować pytania bez odpowiedzi jako porażkę agenta, zrobiliśmy z nich miejsce do uzupełniania wiedzy. Powtarzające się pytania są pogrupowane i opisane tematem, więc widać, które wraca najczęściej i od czego zacząć. Z każdej sugestii można od razu dodać brakującą wiedzę.', screens: [`${ly}/suggestions`, `${ly}/suggestions-review`], desktop: true, scroll: true },
             ],
           },
           {
@@ -161,7 +161,7 @@ export const studies: Study[] = [
             label: 'Playground',
             text: 'Rozmowa z agentem, zanim porozmawia z pierwszym klientem. Jest w Lyro od pierwszej wersji.',
             items: [
-              { title: 'Test przed startem.', text: 'Rozmowa w live chacie albo przez e-mail, a obok panel Review: z jakich źródeł wiedzy, akcji i wskazówek agent skorzystał w odpowiedzi.', screens: [`${ly}/playground`, `${ly}/playground-email`], desktop: true, scroll: true },
+              { title: 'Test przed startem.', text: 'Zaprojektowałem go w dwóch wersjach, dla live chatu i dla e-maila, bo odpowiedzi w tych kanałach wyglądają inaczej. Obok panel Review: z jakich źródeł wiedzy, akcji i wskazówek agent skorzystał w odpowiedzi.', screens: [`${ly}/playground`, `${ly}/playground-email`], desktop: true, scroll: true },
             ],
           },
           {
@@ -170,7 +170,7 @@ export const studies: Study[] = [
             label: 'Channels',
             text: 'Live chat, Messenger, Instagram, WhatsApp i e-mail.',
             items: [
-              { title: 'Kanały w menu, nie w ustawieniach.', text: 'Kanały były wcześniej schowane w Configure. Zaproponowałem wyniesienie ich do menu, żeby od razu było widać, gdzie agent jest dostępny i że można to ustawić.', screens: [`${ly}/channels`, `${ly}/channels-email`], desktop: true, scroll: true },
+              { title: 'Kanały w menu, nie w ustawieniach.', text: 'Kanały były wcześniej schowane w Configure. Zaproponowałem wyniesienie ich do menu, żeby od razu było widać, gdzie agent jest dostępny i że można to ustawić. Tu decyduje się też, czy Lyro odpowiada zawsze, czy tylko wtedy, gdy zespół jest offline.', screens: [`${ly}/channels`, `${ly}/channels-email`], desktop: true, scroll: true },
             ],
           },
           {
@@ -180,7 +180,7 @@ export const studies: Study[] = [
             items: [
               { title: 'General settings', text: 'Imię, języki i dostęp do contact properties oraz departamentów.' },
               { title: 'Audiences', text: 'Zarządzanie grupami odbiorców. Zamiast osobnych baz wiedzy dla różnych klientów: grupy budowane z kanałów i warunków. Baza zostaje jedna, a grupy tylko zawężają, kto widzi dane źródło. Później ten sam mechanizm trafił do Guidance, Procedures i Actions.' },
-              { title: 'Copilot', text: 'Podpowiedzi odpowiedzi dla konsultantów w inboxie i ich źródło: sama wiedza albo także ogólna wiedza modelu.' },
+              { title: 'Copilot', text: 'Podpowiedzi odpowiedzi dla konsultantów w inboxie i ich źródło: sama wiedza albo także ogólna wiedza modelu. Copilot był też krokiem do zaufania: zespół na co dzień sprawdzał odpowiedzi AI i sam przekonywał się, że warto przejść na w pełni autonomicznego agenta.' },
             ],
           },
           {
@@ -198,6 +198,15 @@ export const studies: Study[] = [
                 { title: 'Behavior', text: 'Dwie pozycje zamiast pięciu.' },
                 { title: 'Najwyższy poziom', text: 'Jedna pozycja więcej, ale każda ma jasny zakres i nic nie chowa się w ustawieniach.' },
               ] },
+            ],
+          },
+          {
+            type: 'text',
+            divider: true,
+            label: 'Co mnie zaskoczyło',
+            text: [
+              'Dwie rzeczy. Po pierwsze, bardzo dużo zależy od zespołu ML, który rozwija część po stronie modeli językowych. Projektowanie agenta to stała koordynacja kilku zespołów, a nie tylko praca nad interfejsem.',
+              'Po drugie, tempo. Modele językowe zmieniały się tak szybko, że rozwiązania sprzed roku zaczynały nam przeszkadzać. Dlatego dziś, projektując dla AI, zakładam, że część decyzji trzeba będzie wkrótce przemyśleć od nowa, i staram się, żeby model produktu to wytrzymał.',
             ],
           },
           {
@@ -277,7 +286,7 @@ export const studies: Study[] = [
             text: 'The place that holds what Lyro knows. At first Lyro pulled the FAQ from the customer’s website and turned it into Q&A pairs. Today users add knowledge from different sources, check in Suggestions what Lyro did not know, and fill those gaps.',
             items: [
               { title: 'Data sources', text: 'Where knowledge comes from. Everything the agent answers from, in one table: Q&As added by hand or saved from the inbox, web pages, PDF and CSV files, and Zendesk. Each source shows whether Lyro or Copilot uses it, and which audience it is available to. The Ask button opens an agent that helps manage this knowledge.', screens: [`${ly}/data-sources`, `${ly}/add-knowledge`, `${ly}/ask-start`, `${ly}/ask`], desktop: true, scroll: true },
-              { title: 'Suggestions', text: 'What Lyro did not know. Questions the agent could not answer, with repeated ones grouped together. Missing knowledge can be added straight from each suggestion.', screens: [`${ly}/suggestions`, `${ly}/suggestions-review`], desktop: true, scroll: true },
+              { title: 'Suggestions', text: 'What Lyro did not know. Instead of treating unanswered questions as the agent’s failure, we turned them into a place to fill knowledge gaps. Repeated questions are grouped and labelled with a topic, so you can see which one comes back most often and where to start. Missing knowledge can be added straight from each suggestion.', screens: [`${ly}/suggestions`, `${ly}/suggestions-review`], desktop: true, scroll: true },
             ],
           },
           {
@@ -302,7 +311,7 @@ export const studies: Study[] = [
             label: 'Playground',
             text: 'A conversation with the agent before it talks to the first customer. Part of Lyro since the first version.',
             items: [
-              { title: 'A test before launch.', text: 'A conversation in live chat or by email, with the Review panel alongside: which knowledge sources, actions and guidance the agent used in its answer.', screens: [`${ly}/playground`, `${ly}/playground-email`], desktop: true, scroll: true },
+              { title: 'A test before launch.', text: 'I designed it in two versions, for live chat and for email, because answers look different in these channels. Alongside, the Review panel: which knowledge sources, actions and guidance the agent used in its answer.', screens: [`${ly}/playground`, `${ly}/playground-email`], desktop: true, scroll: true },
             ],
           },
           {
@@ -311,7 +320,7 @@ export const studies: Study[] = [
             label: 'Channels',
             text: 'Live chat, Messenger, Instagram, WhatsApp and email.',
             items: [
-              { title: 'Channels in the menu, not in settings.', text: 'Channels used to be tucked away in Configure. I proposed moving them into the menu, so it is clear at a glance where the agent is available and that this can be set.', screens: [`${ly}/channels`, `${ly}/channels-email`], desktop: true, scroll: true },
+              { title: 'Channels in the menu, not in settings.', text: 'Channels used to be tucked away in Configure. I proposed moving them into the menu, so it is clear at a glance where the agent is available and that this can be set. This is also where you decide whether Lyro always responds or only when the team is offline.', screens: [`${ly}/channels`, `${ly}/channels-email`], desktop: true, scroll: true },
             ],
           },
           {
@@ -321,7 +330,7 @@ export const studies: Study[] = [
             items: [
               { title: 'General settings', text: 'Name, languages and access to contact properties and departments.' },
               { title: 'Audiences', text: 'Managing audience groups. Instead of separate knowledge bases for different customers: groups built from channels and conditions. The knowledge stays in one place, and groups only narrow down who sees a source. The same mechanism later went into Guidance, Procedures and Actions.' },
-              { title: 'Copilot', text: 'Reply suggestions for human agents in the inbox, and their source: knowledge only or also the model’s general knowledge.' },
+              { title: 'Copilot', text: 'Reply suggestions for human agents in the inbox, and their source: knowledge only or also the model’s general knowledge. Copilot was also a step towards trust: the team checked AI answers every day and saw for itself that moving to a fully autonomous agent was worth it.' },
             ],
           },
           {
@@ -339,6 +348,15 @@ export const studies: Study[] = [
                 { title: 'Behavior', text: 'Two items instead of five.' },
                 { title: 'Top level', text: 'One more item, but each has a clear scope and nothing hides in settings.' },
               ] },
+            ],
+          },
+          {
+            type: 'text',
+            divider: true,
+            label: 'What surprised me',
+            text: [
+              'Two things. First, a lot depends on the ML team that develops the language model side. Designing an agent means constant coordination across several teams, not just interface work.',
+              'Second, the pace. Language models changed so fast that solutions from a year earlier started getting in our way. So today, when designing for AI, I assume some decisions will soon need rethinking, and I try to make the product model able to handle that.',
             ],
           },
           {

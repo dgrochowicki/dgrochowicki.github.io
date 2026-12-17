@@ -33,6 +33,8 @@ export type Section = {
   captions?: string[];
   /** Obrazy jeden pod drugim, na pełną szerokość */
   stack?: boolean;
+  /** Przesuwany rząd zrzutów panelu w kadrze (np. kolejne kroki) */
+  screens?: string[];
   compare?: { before: { list: string[]; images: string[] }; after: { list: string[]; images: string[] } };
   note?: string;
 };
@@ -338,6 +340,7 @@ export const cases: CaseStudy[] = [
               'How Lyro behaves: test odpowiedzi',
               'Where Lyro responds: kanały działania',
             ],
+            screens: ['onboarding/setup', 'onboarding/step-company', 'onboarding/step-products', 'onboarding/step-answers', 'onboarding/step-channels'],
           },
           {
             title: 'Kluczowe decyzje',
@@ -419,6 +422,7 @@ export const cases: CaseStudy[] = [
               'How Lyro behaves: testing answers',
               'Where Lyro responds: channels',
             ],
+            screens: ['onboarding/setup', 'onboarding/step-company', 'onboarding/step-products', 'onboarding/step-answers', 'onboarding/step-channels'],
           },
           {
             title: 'Key decisions',

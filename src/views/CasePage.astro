@@ -89,6 +89,8 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
           </div>
         )}
 
+        {s.screens && <div class="step-imgs"><Screens screens={s.screens} desktop scroll /></div>}
+
         {s.images && (
           <div class:list={['imgs', 'step-imgs', s.stack ? 'stack' : `n${s.images.length}`]}>
             {s.images.map((src, n) => <Figure src={src} caption={s.captions?.[n]} stage={s.stack ? 'top' : 'center'} sizes={imgSizes(s.stack ? 1 : s.images!.length)} />)}

@@ -161,7 +161,7 @@ export const studies: Study[] = [
             label: 'Playground',
             text: 'Rozmowa z agentem, zanim porozmawia z pierwszym klientem. Jest w Lyro od pierwszej wersji.',
             items: [
-              { title: 'Test przed startem.', text: 'Rozmowa w live chacie albo przez e-mail, a obok panel Review: z jakich źródeł wiedzy, akcji i wskazówek agent skorzystał w odpowiedzi.', screens: [`${ly}/playground`], desktop: true },
+              { title: 'Test przed startem.', text: 'Rozmowa w live chacie albo przez e-mail, a obok panel Review: z jakich źródeł wiedzy, akcji i wskazówek agent skorzystał w odpowiedzi.', screens: [`${ly}/playground`, `${ly}/playground-email`], desktop: true, scroll: true },
             ],
           },
           {
@@ -301,7 +301,7 @@ export const studies: Study[] = [
             label: 'Playground',
             text: 'A conversation with the agent before it talks to the first customer. Part of Lyro since the first version.',
             items: [
-              { title: 'A test before launch.', text: 'A conversation in live chat or by email, with the Review panel alongside: which knowledge sources, actions and guidance the agent used in its answer.', screens: [`${ly}/playground`], desktop: true },
+              { title: 'A test before launch.', text: 'A conversation in live chat or by email, with the Review panel alongside: which knowledge sources, actions and guidance the agent used in its answer.', screens: [`${ly}/playground`, `${ly}/playground-email`], desktop: true, scroll: true },
             ],
           },
           {

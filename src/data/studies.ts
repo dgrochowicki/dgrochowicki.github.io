@@ -168,7 +168,7 @@ export const studies: Study[] = [
             label: 'Channels',
             text: 'Live chat, Messenger, Instagram, WhatsApp i e-mail.',
             items: [
-              { title: 'Kanały w menu, nie w ustawieniach.', text: 'Kanały były wcześniej schowane w Configure. Zaproponowałem wyniesienie ich do menu, żeby od razu było widać, gdzie agent jest dostępny i że można to ustawić.', screens: [`${ly}/channels`], desktop: true },
+              { title: 'Kanały w menu, nie w ustawieniach.', text: 'Kanały były wcześniej schowane w Configure. Zaproponowałem wyniesienie ich do menu, żeby od razu było widać, gdzie agent jest dostępny i że można to ustawić.', screens: [`${ly}/channels`, `${ly}/channels-email`], desktop: true, scroll: true },
             ],
           },
           {
@@ -306,7 +306,7 @@ export const studies: Study[] = [
             label: 'Channels',
             text: 'Live chat, Messenger, Instagram, WhatsApp and email.',
             items: [
-              { title: 'Channels in the menu, not in settings.', text: 'Channels used to be tucked away in Configure. I proposed moving them into the menu, so it is clear at a glance where the agent is available and that this can be set.', screens: [`${ly}/channels`], desktop: true },
+              { title: 'Channels in the menu, not in settings.', text: 'Channels used to be tucked away in Configure. I proposed moving them into the menu, so it is clear at a glance where the agent is available and that this can be set.', screens: [`${ly}/channels`, `${ly}/channels-email`], desktop: true, scroll: true },
             ],
           },
           {

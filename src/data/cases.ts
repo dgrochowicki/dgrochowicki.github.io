@@ -415,7 +415,7 @@ export const cases: CaseStudy[] = [
             list: [
               'Who Lyro is: name, company context, language and tone',
               'What Lyro knows about your company: knowledge sources',
-              'What Lyro knows about your products: product catalog',
+              'What Lyro knows about your products: product catalogue',
               'How Lyro behaves: testing answers',
               'Where Lyro responds: channels',
             ],

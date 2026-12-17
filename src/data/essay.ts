@@ -178,7 +178,7 @@ export const essay: { slug: string; content: L10n<EssayContent> } = {
       closingTitle: 'What surprised me most',
       closing: [
         'Two things. First, a lot depends on the ML team that develops the language model side. Designing an agent means constant coordination across several teams, not just interface work.',
-        'Second, the pace. Language models changed so fast that solutions from a year earlier started getting in our way. They could be done better and more universally, but before, the models simply couldn’t do it. So today, when designing for AI, I assume some decisions will soon need rethinking, and I try to make the product model able to handle that.',
+        'Second, the pace. Language models changed so fast that solutions from a year earlier started getting in our way. Now they could be done better and more generally; earlier, the models simply couldn’t handle it. So today, when designing for AI, I assume some decisions will soon need rethinking, and I try to make the product model able to handle that.',
       ],
     },
   },

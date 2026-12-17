@@ -19,7 +19,7 @@ const pl = lang === 'pl';
 const a = sections[lang].archive;
 const L = pl
   ? { note: 'Grafika, sprite’y i animacje: Dominik Grochowicki. Gry należą do wydawców, zrzuty pochodzą z archiwów w sieci.', close: 'Zamknij', prev: 'Poprzednie ekrany', next: 'Następne ekrany', sprites: 'Sprite’y', ui: 'Projekty interfejsu', anims: 'Animacje', role: 'Rola', client: 'Klient', genre: 'Gatunek', platform: 'Platforma', roleDefault: 'Grafik gier, projektant UI' }
-  : { note: 'Graphics, sprites and animation: Dominik Grochowicki. The games belong to their publishers; screenshots come from archives online.', close: 'Close', prev: 'Previous screens', next: 'Next screens', sprites: 'Sprites', ui: 'UI specs', anims: 'Animation', role: 'Role', client: 'Client', genre: 'Genre', platform: 'Platform', roleDefault: 'Game artist, UI designer' };
+  : { note: 'Graphics, sprites and animation: Dominik Grochowicki. The games belong to their publishers; screenshots come from online archives.', close: 'Close', prev: 'Previous screens', next: 'Next screens', sprites: 'Sprites', ui: 'UI specs', anims: 'Animation', role: 'Role', client: 'Client', genre: 'Genre', platform: 'Platform', roleDefault: 'Game artist, UI designer' };
 const src = (slug: string, n: number) => img(`games/${slug}/${String(n).padStart(2, '0')}`);
 const facts = (x: (typeof games)[number]) => [
   { title: L.role, text: x.role?.[lang] ?? L.roleDefault },

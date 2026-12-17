@@ -131,7 +131,7 @@ export const studies: Study[] = [
             type: 'decisions',
             divider: true,
             label: 'Kluczowe decyzje',
-            text: 'Pięć decyzji, które najbardziej zmieniły Lyro. Pełne historie są w osobnych case studies.',
+            text: 'Sześć decyzji, które najbardziej zmieniły Lyro. Pełne historie są w osobnych case studies.',
             items: [
               { title: 'Jedna wiedza, różni odbiorcy.', text: 'Zamiast osobnych baz wiedzy dla różnych klientów: Audiences, grupy budowane z kanałów i warunków. Baza zostaje jedna, a grupy tylko zawężają, kto widzi dane źródło. Później ten sam mechanizm trafił do Guidance, Procedures i Actions.', screens: ['audiences/add-audience'], desktop: true },
               { title: '„Oddaj człowiekowi” to nie jeden przycisk.', text: 'Prośba o człowieka o 3 w nocy to inna sytuacja niż w godzinach pracy. Handoff ma dwie warstwy: domyślne zachowanie zależne od tego, czy zespół jest online, i sytuacje szczególne opisane zwykłym językiem.', screens: ['agent-profile/handoff-full'], desktop: true },
@@ -166,7 +166,7 @@ export const studies: Study[] = [
       en: {
         label: 'B2B SaaS · AI',
         title: 'Lyro. An AI agent from its first version to a platform.',
-        summary: 'Lyro started as an agent that answers questions from a knowledge base. Today it is a platform: knowledge, behaviour, channels and data. I designed it from the first version for over three years.',
+        summary: 'Lyro started as an agent that answers questions from a knowledge base. Today it is a platform: knowledge, behaviour, channels and data. I designed it for over three years, starting with the first version.',
         meta: [
           { title: 'Role', text: 'Product designer, UX/UI' },
           { title: 'Team', text: 'PM, EM, QA, 3 BE, up to 4 FE' },
@@ -197,7 +197,7 @@ export const studies: Study[] = [
             items: [
               { title: 'Trust', text: 'Customers were afraid the AI would say something wrong to their customers. Before the agent talks to anyone, you have to show how it will answer.' },
               { title: 'Knowledge boundaries', text: 'The agent speaks for the business. It has to know what it does not know, and what it can say to whom.' },
-              { title: 'People in the loop', text: 'When the agent hands a conversation to a human agent, and what it does when nobody is there.' },
+              { title: 'People in the loop', text: 'When the agent hands a conversation over to a human, and what it does when no one is available.' },
               { title: 'Pace of change', text: 'Solutions from a year ago started getting in the way, because the models could already do more.' },
             ],
           },
@@ -219,7 +219,7 @@ export const studies: Study[] = [
             type: 'decisions',
             divider: true,
             label: 'Key decisions',
-            text: 'Five decisions that changed Lyro the most. The full stories are in separate case studies.',
+            text: 'Six decisions that changed Lyro the most. The full stories are in separate case studies.',
             items: [
               { title: 'One knowledge base, different audiences.', text: 'Instead of separate knowledge bases for different customers: Audiences, groups built from channels and conditions. The knowledge stays in one place, and groups only narrow down who sees a source. The same mechanism later went into Guidance, Procedures and Actions.', screens: ['audiences/add-audience'], desktop: true },
               { title: '“Hand over to a human” is not one button.', text: 'Asking for a human at 3 a.m. is a different situation than during working hours. Handoff has two layers: a default that depends on whether the team is online, and special situations described in plain language.', screens: ['agent-profile/handoff-full'], desktop: true },
@@ -243,7 +243,7 @@ export const studies: Study[] = [
             text: 'From the first version\nto an agent platform.',
             stats: [
               { value: '0→1', label: 'from the first version, over 3 years' },
-              { value: '72%', label: 'of conversations Lyro resolves without an agent (Tidio data, as of late 2026)' },
+              { value: '72%', label: 'of conversations Lyro resolves without a human agent (Tidio data, as of late 2026)' },
               { value: 'No. 1', label: 'in G2 AI CX Agent Evaluations 2026, 92% policy compliance' },
               { value: '300K+', label: 'businesses use Tidio' },
             ],
@@ -389,12 +389,12 @@ export const studies: Study[] = [
             type: 'effect',
             divider: true,
             label: 'Outcome',
-            text: 'In the stores since 2019.\nStill being developed',
+            text: 'In the stores since 2019.\nStill in development.',
             stats: [
               { value: '100K+ downloads', label: 'on Google Play' },
               { value: '4.5', label: 'Google Play (approx. 1.2K ratings)', stars: 4 },
               { value: '4.7', label: 'App Store', stars: 5 },
-              { value: '7 years on the market', label: 'still developed (version 6.x)' },
+              { value: '7 years on the market', label: 'still in development (version 6.x)' },
             ],
           },
           { type: 'reviews', joined: true, label: 'Reviews', items: [
@@ -487,7 +487,7 @@ export const studies: Study[] = [
       },
       en: {
         label: 'B2B SaaS · Web',
-        title: 'Coresender. Email sending where you can see every message.',
+        title: 'Coresender. Email delivery where every message is visible.',
         summary: 'A platform for sending and monitoring transactional and marketing emails via SMTP and API. I designed it from scratch: the app, the landing page and the design system.',
         meta: [
           { title: 'Role', text: 'Product designer, UX/UI' },
@@ -519,7 +519,7 @@ export const studies: Study[] = [
               { title: 'Scale of data', text: 'Millions of messages and events. You need to find one in seconds and understand what happened to it.' },
             ],
           },
-          { type: 'statement', divider: true, label: 'Goal', text: 'A tool that is comfortable and efficient. Setup without guesswork, the status of every message within reach.' },
+          { type: 'statement', divider: true, label: 'Goal', text: 'A tool that is easy and efficient to use. Setup without guesswork, the status of every message within reach.' },
           {
             type: 'decisions',
             divider: true,
@@ -528,7 +528,7 @@ export const studies: Study[] = [
             items: [
               { title: 'Setup as a list of steps.', text: 'Every organisation goes through manual verification. Instead of a block: a “Setup completed” bar, a list of four steps and a “Do it” button next to each missing one. The user always knows what’s left.', screens: [`${co}/setup`], desktop: true },
               { title: 'Every message has a history.', text: 'Status in the list, and in the details a timeline of events: accepted, delivered, opened, clicked.', screens: [`${co}/message-history`], desktop: true },
-              { title: 'An empty state that teaches.', text: 'No API keys isn’t an empty table, but an explanation of what they’re for, and one button.', screens: [`${co}/empty-api-keys`], desktop: true, half: true },
+              { title: 'An empty state that teaches.', text: 'With no API keys, you get an explanation of what they’re for and a single button, not an empty table.', screens: [`${co}/empty-api-keys`], desktop: true, half: true },
               { title: 'Numbers that tell you what to do.', text: 'Five deliverability metrics with a status colour, broken down by sending account below.', screens: [`${co}/statistics`], desktop: true, half: true },
               { title: 'Import without guesswork.', text: 'Column matching with a data preview and the state of each column: matched, skipped, unmatched.', screens: [`${co}/import`], desktop: true },
             ],

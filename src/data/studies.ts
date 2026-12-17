@@ -147,7 +147,7 @@ export const studies: Study[] = [
             items: [
               { title: 'Pięć części.', defs: [
                 { title: 'Guidance', text: 'Wskazówki komunikacji, np. ton głosu, pisane jako instrukcje.' },
-                { title: 'Handoff', text: 'Zasady oddawania rozmów ludziom. Prośba o człowieka o 3 w nocy to inna sytuacja niż w godzinach pracy, więc domyślne zachowanie zależy od tego, czy zespół jest online, a sytuacje szczególne opisuje się zwykłym językiem.' },
+                { title: 'Handoff', text: 'Zasady przekazywania rozmów ludzkim agentom. Prośba o pomoc człowieka o 3 w nocy to inna sytuacja niż w godzinach pracy. Dlatego domyślne zachowanie zależy od tego, czy zespół jest online, a wyjątki opisuje się zwykłym językiem.' },
                 { title: 'Proactive roles', text: 'Agent sam zaczyna rozmowę po zadanym wyzwalaczu.' },
                 { title: 'Procedures', text: 'Rozbudowane instrukcje krok po kroku, z warunkami opartymi na contact properties, handoffami, Actions i MCP.' },
                 { title: 'Actions & MCP', text: 'Połączenia z zewnętrznymi API.' },
@@ -285,7 +285,7 @@ export const studies: Study[] = [
             items: [
               { title: 'Five parts.', defs: [
                 { title: 'Guidance', text: 'Communication guidelines, e.g. tone of voice, written as instructions.' },
-                { title: 'Handoff', text: 'Rules for handing conversations over to people. Asking for a human at 3 a.m. is a different situation than during working hours, so the default depends on whether the team is online, and special situations are described in plain language.' },
+                { title: 'Handoff', text: 'Rules for handing conversations over to human agents. Asking for a human at 3 a.m. is a different situation than during working hours. So the default depends on whether the team is online, and exceptions are described in plain language.' },
                 { title: 'Proactive roles', text: 'The agent starts a conversation on a set trigger.' },
                 { title: 'Procedures', text: 'Detailed step-by-step instructions with conditions based on contact properties, handoffs, Actions and MCP.' },
                 { title: 'Actions & MCP', text: 'Connections to external APIs.' },

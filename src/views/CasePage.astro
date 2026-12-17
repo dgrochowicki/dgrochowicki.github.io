@@ -49,57 +49,100 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
           {c.processImages.map((src, n) => <div class:list={{ half: half(n) }}><Figure src={src} caption={c.processCaptions[n]} stage={c.processStages?.[n] ?? (portrait[n] ? 'center' : 'top')} /></div>)}
         </div>
       )}
-      {/* Bez linii nad Rozwiązaniem, gdy tuż nad nim są obrazy procesu: one już oddzielają bloki */}
-      <section class:list={['wrap', 'block', { 'has-divider': si > 0 && !(s.title === t.solution && c.processImages.length > 0) }]}>
-        <div class="row">
-          <h2 class="label">{s.title}</h2>
-          <div class="content">
-            {s.text?.map((p) => <p>{p}</p>)}
-            {s.list && <ul class="bullets">{s.list.map((l) => <li>{l}</li>)}</ul>}
-            {s.steps && !s.steps.some((st) => st.images) && (
-              <ol class:list={['steps', { decisions: si === keyIdx }]}>{s.steps.map((st, n) => <li><CaseStep step={st} n={n + 1} lang={lang} /></li>)}</ol>
-            )}
-            {s.steps?.some((st) => st.images) && <CaseStep step={s.steps[0]} n={1} lang={lang} />}
-            {s.note && <p class="note">{s.note}</p>}
-            {s.compare && (['before', 'after'] as const).map((k) => (
-              <div class:list={['state', k]}>
-                <span class="badge">{t[k]}</span>
-                <ul class="bullets">{s.compare![k].list.map((l) => <li>{l}</li>)}</ul>
-              </div>
+      {/* Kluczowe decyzje jak w nowym szablonie (Lyro, Coresender): obraz, pod nim tytuł | opis */}
+      {si === keyIdx ? (
+        <section class="wrap block has-divider">
+          <div class="row kd-head">
+            <h2 class="label">{s.title}</h2>
+            {s.text && <div class="content">{s.text.map((p) => <p>{p}</p>)}</div>}
+          </div>
+          <ol class="kd">
+            {s.steps!.map((st) => (
+              <li>
+                {st.images && (
+                  <div class:list={['imgs', `n${st.images.length}`]}>
+                    {/* Podpis tylko przy parach (np. Przed / Po); pojedynczy obraz opisuje tytuł decyzji */}
+                    {st.images.map((src, k) => <Figure src={src} caption={st.images!.length > 1 ? st.captions?.[k] : undefined} alt={st.captions?.[k]} stage={st.stage ?? 'center'} sizes={st.stage === 'bleed' || st.stage === 'modal' ? '(max-width: 860px) 720px, 1100px' : st.images!.length > 1 ? '(max-width: 860px) 100vw, 600px' : undefined} />)}
+                  </div>
+                )}
+                <div class="row">
+                  <h3 class="label">{st.title}</h3>
+                  <div class="content">
+                    <p>{st.text}</p>
+                    {(st.tradeoff || st.rejected || st.outcome) && (
+                      <div class="asides">
+                        {st.tradeoff && <p><strong>{t.tradeoff}:</strong> {st.tradeoff}</p>}
+                        {st.rejected && <p><strong>{t.rejected}:</strong> {st.rejected}</p>}
+                        {st.outcome && <p><strong>{t.outcomeLabel}:</strong> {st.outcome}</p>}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </li>
             ))}
+          </ol>
+          {s.note && <div class="row"><span></span><p class="content note">{s.note}</p></div>}
+          {s.images && (
+            <div class:list={['imgs', 'step-imgs', s.stack ? 'stack' : `n${s.images.length}`]}>
+              {s.images.map((src, n) => <Figure src={src} caption={s.captions?.[n]} stage={s.stack ? 'top' : 'center'} sizes={imgSizes(s.stack ? 1 : s.images!.length)} />)}
+            </div>
+          )}
+        </section>
+      ) : (
+        <Fragment>
+      {/* Bez linii nad Rozwiązaniem, gdy tuż nad nim są obrazy procesu: one już oddzielają bloki */}
+        <section class:list={['wrap', 'block', { 'has-divider': si > 0 && !(s.title === t.solution && c.processImages.length > 0) }]}>
+          <div class="row">
+            <h2 class="label">{s.title}</h2>
+            <div class="content">
+              {s.text?.map((p) => <p>{p}</p>)}
+              {s.list && <ul class="bullets">{s.list.map((l) => <li>{l}</li>)}</ul>}
+              {s.steps && !s.steps.some((st) => st.images) && (
+                <ol class:list={['steps', { decisions: si === keyIdx }]}>{s.steps.map((st, n) => <li><CaseStep step={st} n={n + 1} lang={lang} /></li>)}</ol>
+              )}
+              {s.steps?.some((st) => st.images) && <CaseStep step={s.steps[0]} n={1} lang={lang} />}
+              {s.note && <p class="note">{s.note}</p>}
+              {s.compare && (['before', 'after'] as const).map((k) => (
+                <div class:list={['state', k]}>
+                  <span class="badge">{t[k]}</span>
+                  <ul class="bullets">{s.compare![k].list.map((l) => <li>{l}</li>)}</ul>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-
-        {s.steps?.some((st) => st.images) && s.steps.map((st, n) => (
-          <Fragment>
-            {n > 0 && <div class="row next-step"><span></span><div class="content"><CaseStep step={st} n={n + 1} lang={lang} /></div></div>}
-            {st.images && (
-              <div class:list={['imgs', 'step-imgs', `n${st.images.length}`]}>
-                {st.images.map((src, k) => <Figure src={src} caption={st.captions?.[k]} stage={st.stage ?? 'center'} sizes={st.stage === 'bleed' || st.stage === 'modal' ? '(max-width: 860px) 720px, 1100px' : st.images!.length > 1 ? '(max-width: 860px) 100vw, 600px' : undefined} />)}
-              </div>
-            )}
-          </Fragment>
-        ))}
-
-        {s.compare && (
-          <div class="imgs step-imgs compare">
-            {/* Pary w kadrze jak „Jeden mechanizm zamiast dwóch”; nieparzysty ostatni obraz na całą szerokość */}
-            {(['before', 'after'] as const).flatMap((k) => s.compare![k].images.map((src) => ({ src, k }))).map(({ src, k }, n, all) => {
-              const alone = n === all.length - 1 && all.length % 2 === 1;
-              return <div class:list={{ alone }}><Figure src={src} caption={t[k]} stage={alone ? 'top' : 'bleed'} sizes={alone ? undefined : '(max-width: 860px) 720px, 1100px'} /></div>;
-            })}
-          </div>
-        )}
-
-        {s.screens && <div class="imgs step-imgs"><Screens screens={s.screens} desktop scroll /></div>}
-
-        {s.images && (
-          <div class:list={['imgs', 'step-imgs', s.stack ? 'stack' : `n${s.images.length}`]}>
-            {s.images.map((src, n) => <Figure src={src} caption={s.captions?.[n]} stage={s.stack ? 'top' : 'center'} sizes={imgSizes(s.stack ? 1 : s.images!.length)} />)}
-          </div>
-        )}
-
-      </section>
+  
+          {s.steps?.some((st) => st.images) && s.steps.map((st, n) => (
+            <Fragment>
+              {n > 0 && <div class="row next-step"><span></span><div class="content"><CaseStep step={st} n={n + 1} lang={lang} /></div></div>}
+              {st.images && (
+                <div class:list={['imgs', 'step-imgs', `n${st.images.length}`]}>
+                  {st.images.map((src, k) => <Figure src={src} caption={st.captions?.[k]} stage={st.stage ?? 'center'} sizes={st.stage === 'bleed' || st.stage === 'modal' ? '(max-width: 860px) 720px, 1100px' : st.images!.length > 1 ? '(max-width: 860px) 100vw, 600px' : undefined} />)}
+                </div>
+              )}
+            </Fragment>
+          ))}
+  
+          {s.compare && (
+            <div class="imgs step-imgs compare">
+              {/* Pary w kadrze jak „Jeden mechanizm zamiast dwóch”; nieparzysty ostatni obraz na całą szerokość */}
+              {(['before', 'after'] as const).flatMap((k) => s.compare![k].images.map((src) => ({ src, k }))).map(({ src, k }, n, all) => {
+                const alone = n === all.length - 1 && all.length % 2 === 1;
+                return <div class:list={{ alone }}><Figure src={src} caption={t[k]} stage={alone ? 'top' : 'bleed'} sizes={alone ? undefined : '(max-width: 860px) 720px, 1100px'} /></div>;
+              })}
+            </div>
+          )}
+  
+          {s.screens && <div class="imgs step-imgs"><Screens screens={s.screens} desktop scroll /></div>}
+  
+          {s.images && (
+            <div class:list={['imgs', 'step-imgs', s.stack ? 'stack' : `n${s.images.length}`]}>
+              {s.images.map((src, n) => <Figure src={src} caption={s.captions?.[n]} stage={s.stack ? 'top' : 'center'} sizes={imgSizes(s.stack ? 1 : s.images!.length)} />)}
+            </div>
+          )}
+  
+        </section>
+        </Fragment>
+      )}
       {s.title === t.problem && c.constraints && (
         <section class="wrap block joined">
           <div class="row">
@@ -216,6 +259,16 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
   .bullets { padding-left: 24px; display: flex; flex-direction: column; gap: 8px; }
   .bullets li::marker { color: var(--muted); }
   .content .bullets { margin-top: 0; }
+  /* Kluczowe decyzje: jak .decisions w StudyPage (64 między decyzjami, 12 obraz → tytuł | opis) */
+  .kd-head { margin-bottom: var(--space-group); }
+  .kd { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-block); }
+  .kd > li { display: flex; flex-direction: column; gap: 12px; }
+  .kd .imgs { margin-top: 0; }
+  .kd h3.label { margin: 0; }
+  .kd .content > p { margin: 0; }
+  .asides { display: flex; flex-direction: column; gap: 8px; margin-top: 24px; }
+  .asides p { margin: 0; }
+  .asides strong { font-weight: 600; }
   .steps { list-style: none; display: flex; flex-direction: column; gap: 24px; }
   .steps.decisions { gap: var(--space-step); }
   .note { margin-top: 24px; padding: 16px 16px; border-left: 4px solid var(--muted); background: var(--bg-soft); border-radius: 0 var(--radius-s) var(--radius-s) 0; font-size: var(--text-m); line-height: var(--text-m-lh); }

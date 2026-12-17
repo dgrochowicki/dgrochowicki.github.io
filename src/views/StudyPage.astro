@@ -77,7 +77,9 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
                   {d.title && (
                     <div class="row">
                       <h3 class="label">{d.tag && <span class="d-tag">{d.tag}</span>}{d.title}</h3>
-                      {d.list ? (
+                      {d.defs ? (
+                        <ul class="content items">{d.defs.map((x) => <li><strong>{x.title}</strong><p>{x.text}</p></li>)}</ul>
+                      ) : d.list ? (
                         <div class="content">
                           {d.text && <p>{d.text}</p>}
                           <ul class="d-list">{d.list.map((x) => <li>{x}</li>)}</ul>

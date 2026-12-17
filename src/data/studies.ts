@@ -23,7 +23,7 @@ import type { L10n } from '../lib/i18n';
 export type Review = { author: string; stars: number; text: string; col: number };
 
 /** Decyzja: kadr z ekranami, opcjonalnie galeria pod nim (24 px), opcjonalnie tytuł | opis; half = dwie obok siebie */
-export type Decision = { /** Przesuwany rząd ekranów (Screens scroll) */ scroll?: boolean; /** Mała etykieta nad tytułem (np. „Etap 1 · LLM”) */ tag?: string; title?: string; text?: string; /** Lista pod opisem (np. co się zmieniło) */ list?: string[]; /** Moduł zamiast obrazu: demo Suggestions, menu przed/po */ widget?: 'demo' | 'menus'; screens?: string[]; /** Zrzuty panelu (desktop) zamiast ekranów telefonu */ desktop?: boolean; gallery?: { images: string[]; caption?: string }; half?: boolean };
+export type Decision = { /** Przesuwany rząd ekranów (Screens scroll) */ scroll?: boolean; /** Mała etykieta nad tytułem (np. „Etap 1 · LLM”) */ tag?: string; title?: string; text?: string; /** Lista pod opisem (np. co się zmieniło) */ list?: string[]; /** Lista jak w Wyzwaniach: pogrubiony tytuł + opis */ defs?: { title: string; text: string }[]; /** Moduł zamiast obrazu: demo Suggestions, menu przed/po */ widget?: 'demo' | 'menus'; screens?: string[]; /** Zrzuty panelu (desktop) zamiast ekranów telefonu */ desktop?: boolean; gallery?: { images: string[]; caption?: string }; half?: boolean };
 
 export type Block = { divider?: boolean; /** Doklejony do poprzedniego bloku: bez linii, odstęp 64 zamiast 80 + 80 */ joined?: boolean; /** Bliżej poprzedniego bloku: bez linii, odstęp 80 zamiast 80 + 80 */ near?: boolean } & (
   | { type: 'text'; label: string; lead?: string; text: string[] }
@@ -137,7 +137,6 @@ export const studies: Study[] = [
             items: [
               { title: 'Data sources: źródła wiedzy.', text: 'Wszystko, z czego agent odpowiada, w jednej tabeli: Q&A dodane ręcznie albo zapisane z inboxa, strony internetowe, pliki PDF i CSV oraz Zendesk. Przy każdym źródle widać, czy korzysta z niego Lyro, czy Copilot, i dla jakiej grupy odbiorców jest dostępne. Przycisk Ask otwiera agenta, który pomaga zarządzać tą wiedzą.', screens: [`${ly}/data-sources`, `${ly}/ask`], desktop: true, scroll: true },
               { title: 'Suggestions: czego Lyro nie wiedział.', text: 'Pytania, na które agent nie znał odpowiedzi, z grupowaniem tych, które się powtarzają. Z każdej sugestii można od razu dodać brakującą wiedzę.', screens: [`${ly}/suggestions`], desktop: true, scroll: true },
-              { title: 'Pytania bez odpowiedzi uczą agenta.', text: 'Zamiast traktować je jako porażkę, zrobiliśmy z nich Suggestions: miejsce do uzupełniania wiedzy, z grupowaniem powtarzających się pytań. Agent sam pokazuje, czego mu brakuje.', widget: 'demo' },
             ],
           },
           {
@@ -146,15 +145,14 @@ export const studies: Study[] = [
             label: 'Behavior',
             text: 'Instrukcje, zasady i połączenia z innymi systemami.',
             items: [
-              { title: 'Pięć części.', list: [
-                'Guidance: wskazówki komunikacji, np. ton głosu, pisane jako instrukcje.',
-                'Handoff: zasady oddawania rozmów ludziom i instrukcje, jak to robić.',
-                'Proactive roles: agent sam zaczyna rozmowę po zadanym wyzwalaczu.',
-                'Procedures: rozbudowane instrukcje krok po kroku, z warunkami opartymi na contact properties, handoffami, Actions i MCP.',
-                'Actions & MCP: połączenia z zewnętrznymi API.',
-              ], screens: [`${ly}/procedures`], desktop: true },
-              { title: '„Oddaj człowiekowi” to nie jeden przycisk.', text: 'Prośba o człowieka o 3 w nocy to inna sytuacja niż w godzinach pracy. Handoff ma dwie warstwy: domyślne zachowanie zależne od tego, czy zespół jest online, i sytuacje szczególne opisane zwykłym językiem.', screens: [`${ly}/handoff`], desktop: true },
-              { title: 'Agent sam zaczyna rozmowę.', text: 'Proactive roles: agent odzywa się pierwszy, gdy zajdzie zadany wyzwalacz.', screens: [`${ly}/proactive-roles`], desktop: true },
+              { title: 'Pięć części.', defs: [
+                { title: 'Guidance', text: 'Wskazówki komunikacji, np. ton głosu, pisane jako instrukcje.' },
+                { title: 'Handoff', text: 'Zasady oddawania rozmów ludziom. Prośba o człowieka o 3 w nocy to inna sytuacja niż w godzinach pracy, więc domyślne zachowanie zależy od tego, czy zespół jest online, a sytuacje szczególne opisuje się zwykłym językiem.' },
+                { title: 'Proactive roles', text: 'Agent sam zaczyna rozmowę po zadanym wyzwalaczu.' },
+                { title: 'Procedures', text: 'Rozbudowane instrukcje krok po kroku, z warunkami opartymi na contact properties, handoffami, Actions i MCP.' },
+                { title: 'Actions & MCP', text: 'Połączenia z zewnętrznymi API.' },
+              ], screens: [`home/behavior`, `${ly}/handoff`, `${ly}/procedures`], desktop: true, scroll: true },
+              { title: 'Proactive roles: agent zaczyna pierwszy.', text: 'Osobny rodzaj zachowania: zamiast czekać na pytanie, agent sam odzywa się do klienta, gdy zajdzie zadany wyzwalacz.', screens: [`${ly}/proactive-roles`], desktop: true },
             ],
           },
           {
@@ -174,25 +172,22 @@ export const studies: Study[] = [
             ],
           },
           {
-            type: 'decisions',
+            type: 'items',
             divider: true,
             label: 'Configure',
-            text: 'Ustawienia agenta w trzech zakładkach.',
             items: [
-              { title: 'Trzy zakładki.', list: [
-                'General settings: imię, języki i dostęp do contact properties oraz działów.',
-                'Audiences: zarządzanie grupami odbiorców.',
-                'Copilot: podpowiedzi odpowiedzi dla konsultantów w inboxie i ich źródło, sama wiedza albo także ogólna wiedza modelu.',
-              ], screens: [`${ly}/inbox`], desktop: true },
-              { title: 'Jedna wiedza, różni odbiorcy.', text: 'Zamiast osobnych baz wiedzy dla różnych klientów: Audiences, grupy budowane z kanałów i warunków. Baza zostaje jedna, a grupy tylko zawężają, kto widzi dane źródło. Później ten sam mechanizm trafił do Guidance, Procedures i Actions.', screens: ['audiences/add-audience'], desktop: true },
-              { title: 'Profil na samej górze.', text: 'Tożsamość, sposób mówienia i współpraca z ludźmi w jednym miejscu, na górze nawigacji, z podglądem rozmowy. Koncepcja, niewdrożona przed moim odejściem.', screens: [`${ly}/profile`], desktop: true },
+              { title: 'General settings', text: 'Imię, języki i dostęp do contact properties oraz działów.' },
+              { title: 'Audiences', text: 'Zarządzanie grupami odbiorców. Zamiast osobnych baz wiedzy dla różnych klientów: grupy budowane z kanałów i warunków. Baza zostaje jedna, a grupy tylko zawężają, kto widzi dane źródło. Później ten sam mechanizm trafił do Guidance, Procedures i Actions.' },
+              { title: 'Copilot', text: 'Podpowiedzi odpowiedzi dla konsultantów w inboxie i ich źródło: sama wiedza albo także ogólna wiedza modelu.' },
             ],
           },
           {
             type: 'decisions',
             divider: true,
-            label: 'Cała struktura',
+            label: 'Kierunek rozwoju',
+            text: 'Ostatnia propozycja przed moim odejściem, oparta na feedbacku użytkowników, którzy gubili się między Configure a pozostałymi ustawieniami. Nie została wdrożona.',
             items: [
+              { title: 'Profil na samej górze.', text: 'Tożsamość, sposób mówienia i współpraca z ludźmi w jednym miejscu, na górze nawigacji, z podglądem rozmowy. Koncepcja, niewdrożona przed moim odejściem.', screens: [`${ly}/profile`], desktop: true },
               { title: 'Upraszczać model, nie interfejs.', text: 'Gdy użytkownik widzi pięć rzeczy tam, gdzie jest jedna, poprawki w UI nie pomogą. Po lewej menu z produkcji (stan na listopad 2026), po prawej moja propozycja, niewdrożona przed moim odejściem.', widget: 'menus', list: [
                 'Profile przeniesiony na górę, zaraz pod Hub. Configure znika z menu.',
                 'Guidance, Handoff i Procedures łączą się w Roles: jedno miejsce na to, co agent ma zrobić w danej sytuacji.',
@@ -206,7 +201,7 @@ export const studies: Study[] = [
             type: 'effect',
             divider: true,
             label: 'Efekt',
-            text: 'Od pierwszej wersji\ndo platformy agenta.',
+            text: 'Od pierwszej wersji\ndo członka zespołu.',
             stats: [
               { value: '0→1', label: 'od pierwszej wersji, ponad 3 lata' },
               { value: '72%', label: 'rozmów Lyro rozwiązuje bez udziału konsultanta (dane Tidio, stan na koniec 2026)' },
@@ -280,7 +275,6 @@ export const studies: Study[] = [
             items: [
               { title: 'Data sources: where knowledge comes from.', text: 'Everything the agent answers from, in one table: Q&As added by hand or saved from the inbox, web pages, PDF and CSV files, and Zendesk. Each source shows whether Lyro or Copilot uses it, and which audience it is available to. The Ask button opens an agent that helps manage this knowledge.', screens: [`${ly}/data-sources`, `${ly}/ask`], desktop: true, scroll: true },
               { title: 'Suggestions: what Lyro did not know.', text: 'Questions the agent could not answer, with repeated ones grouped together. Missing knowledge can be added straight from each suggestion.', screens: [`${ly}/suggestions`], desktop: true, scroll: true },
-              { title: 'Unanswered questions teach the agent.', text: 'Instead of treating them as failures, we turned them into Suggestions: a place to fill knowledge gaps, with repeated questions grouped together. The agent shows what it is missing.', widget: 'demo' },
             ],
           },
           {
@@ -289,15 +283,14 @@ export const studies: Study[] = [
             label: 'Behavior',
             text: 'Instructions, rules and connections to other systems.',
             items: [
-              { title: 'Five parts.', list: [
-                'Guidance: communication guidelines, e.g. tone of voice, written as instructions.',
-                'Handoff: rules for handing conversations over to people, and instructions on how to do it.',
-                'Proactive roles: the agent starts a conversation on a set trigger.',
-                'Procedures: detailed step-by-step instructions with conditions based on contact properties, handoffs, Actions and MCP.',
-                'Actions & MCP: connections to external APIs.',
-              ], screens: [`${ly}/procedures`], desktop: true },
-              { title: '“Hand over to a human” is not one button.', text: 'Asking for a human at 3 a.m. is a different situation than during working hours. Handoff has two layers: a default that depends on whether the team is online, and special situations described in plain language.', screens: [`${ly}/handoff`], desktop: true },
-              { title: 'The agent starts the conversation.', text: 'Proactive roles: the agent speaks first when a set trigger occurs.', screens: [`${ly}/proactive-roles`], desktop: true },
+              { title: 'Five parts.', defs: [
+                { title: 'Guidance', text: 'Communication guidelines, e.g. tone of voice, written as instructions.' },
+                { title: 'Handoff', text: 'Rules for handing conversations over to people. Asking for a human at 3 a.m. is a different situation than during working hours, so the default depends on whether the team is online, and special situations are described in plain language.' },
+                { title: 'Proactive roles', text: 'The agent starts a conversation on a set trigger.' },
+                { title: 'Procedures', text: 'Detailed step-by-step instructions with conditions based on contact properties, handoffs, Actions and MCP.' },
+                { title: 'Actions & MCP', text: 'Connections to external APIs.' },
+              ], screens: [`home/behavior`, `${ly}/handoff`, `${ly}/procedures`], desktop: true, scroll: true },
+              { title: 'Proactive roles: the agent goes first.', text: 'A different kind of behaviour: instead of waiting for a question, the agent reaches out to the customer when a set trigger occurs.', screens: [`${ly}/proactive-roles`], desktop: true },
             ],
           },
           {
@@ -317,25 +310,22 @@ export const studies: Study[] = [
             ],
           },
           {
-            type: 'decisions',
+            type: 'items',
             divider: true,
             label: 'Configure',
-            text: 'The agent’s settings in three tabs.',
             items: [
-              { title: 'Three tabs.', list: [
-                'General settings: name, languages and access to contact properties and departments.',
-                'Audiences: managing audience groups.',
-                'Copilot: reply suggestions for human agents in the inbox, and their source: knowledge only or also the model’s general knowledge.',
-              ], screens: [`${ly}/inbox`], desktop: true },
-              { title: 'One knowledge base, different audiences.', text: 'Instead of separate knowledge bases for different customers: Audiences, groups built from channels and conditions. The knowledge stays in one place, and groups only narrow down who sees a source. The same mechanism later went into Guidance, Procedures and Actions.', screens: ['audiences/add-audience'], desktop: true },
-              { title: 'The profile at the very top.', text: 'Identity, tone of voice and how it works with people in one place, at the top of the navigation, with a conversation preview. A concept, not shipped before I left.', screens: [`${ly}/profile`], desktop: true },
+              { title: 'General settings', text: 'Name, languages and access to contact properties and departments.' },
+              { title: 'Audiences', text: 'Managing audience groups. Instead of separate knowledge bases for different customers: groups built from channels and conditions. The knowledge stays in one place, and groups only narrow down who sees a source. The same mechanism later went into Guidance, Procedures and Actions.' },
+              { title: 'Copilot', text: 'Reply suggestions for human agents in the inbox, and their source: knowledge only or also the model’s general knowledge.' },
             ],
           },
           {
             type: 'decisions',
             divider: true,
-            label: 'The whole structure',
+            label: 'Where it was heading',
+            text: 'My last proposal before I left, based on feedback from users who got lost between Configure and the other settings. It was not shipped.',
             items: [
+              { title: 'The profile at the very top.', text: 'Identity, tone of voice and how it works with people in one place, at the top of the navigation, with a conversation preview. A concept, not shipped before I left.', screens: [`${ly}/profile`], desktop: true },
               { title: 'Simplify the model, not the interface.', text: 'When users see five things where there is one, UI fixes will not help. On the left, the menu in production as of November 2026; on the right, my proposal, not shipped before I left.', widget: 'menus', list: [
                 'Profile moves to the top, right below Hub. Configure leaves the menu.',
                 'Guidance, Handoff and Procedures merge into Roles: one place for what the agent should do in a given situation.',
@@ -349,7 +339,7 @@ export const studies: Study[] = [
             type: 'effect',
             divider: true,
             label: 'Outcome',
-            text: 'From the first version\nto an agent platform.',
+            text: 'From the first version\nto a member of the team.',
             stats: [
               { value: '0→1', label: 'from the first version, over 3 years' },
               { value: '72%', label: 'of conversations Lyro resolves without a human agent (Tidio data, as of late 2026)' },

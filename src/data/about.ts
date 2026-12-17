@@ -114,7 +114,7 @@ export const experience: L10n<Job[]> = {
       text: 'Strony internetowe, identyfikacje wizualne, materiały marketingowe i do druku, grafika do gier mobilnych.',
     },
     {
-      company: 'Gameleons, Cubezn New Media, InterActive Vision, Mind Beacon',
+      company: 'Gameleons, Cubenz New Media, InterActive Vision, Mind Beacon',
       role: 'Game Graphic Artist / UI Designer',
       years: '2001-2009',
       text: 'Grafika, animacje i interfejsy do gier na urządzenia mobilne.',
@@ -156,7 +156,7 @@ export const experience: L10n<Job[]> = {
       text: 'Websites, visual identities, marketing and print materials, graphics for mobile games.',
     },
     {
-      company: 'Gameleons, Cubezn New Media, InterActive Vision, Mind Beacon',
+      company: 'Gameleons, Cubenz New Media, InterActive Vision, Mind Beacon',
       role: 'Game Graphic Artist / UI Designer',
       years: '2001-2009',
       text: 'Graphics, animation and interfaces for mobile games.',

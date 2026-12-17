@@ -152,11 +152,15 @@ ul, ol { margin: 0; padding: 0; }
 }
 .btn-s:hover { color: var(--fg-1); background: var(--bg-soft); }
 .btn-s svg { width: 16px; height: 16px; }
+/* Mały przycisk z tekstem (np. powrót do portfolio): ikona + napis w jednej pigułce */
+.btn-s.with-text { gap: 4px; padding: 0 12px 0 8px; }
 .btn.primary { background: var(--fg); border-color: var(--fg); color: color-mix(in srgb, var(--bg) 90%, transparent); }
 .btn:hover { transform: translateY(-1px); }
-/* Hover: secondary dostaje delikatne tło, primary lekko jaśnieje. Żaden nie zmienia się w drugi */
-.btn.primary:hover { background: color-mix(in srgb, var(--fg) 85%, var(--bg)); border-color: transparent; }
-.btn:not(.primary):hover { background: var(--bg-soft); }
+/* Hover w kolorze akcentu (--link, fiolet): primary przechodzi w fiolet z miękką poświatą,
+   secondary dostaje fioletowy obrys, tekst i delikatne tło. Działa w obu motywach, bo --link ma wersję ciemną */
+.btn.primary:hover { background: var(--link); border-color: var(--link); box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--link) 70%, transparent); }
+.btn:not(.primary):hover { color: var(--link); border-color: var(--link); background: color-mix(in srgb, var(--link) 8%, transparent); }
+@media (prefers-reduced-motion: reduce) { .btn, .btn:hover { transition: none; transform: none; } }
 .btns { display: flex; gap: 12px; flex-wrap: wrap; }
 button.btn { background: none; font-family: inherit; cursor: pointer; }
 /* Przycisk pod listą kart (Pokaż więcej, Całe portfolio, Wszystkie gry): wyrównany do lewej, 40 od kart */

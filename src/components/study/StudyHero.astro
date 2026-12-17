@@ -8,7 +8,7 @@ const { lang, label, title, summary, meta, url } = Astro.props;
 const t = ui[lang];
 ---
 <header class="wrap hero">
-  <a class="back" href={href('portfolio', lang)}><span class="btn-s" aria-hidden="true">←</span>{t.navPortfolio}</a>
+  <a class="btn-s with-text back" href={href('portfolio', lang)}><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z"/></svg>{t.navPortfolio}</a>
   <p class="eyebrow">{label}</p>
   <h1>{title}</h1>
   <p class="lead">{summary}</p>
@@ -21,8 +21,6 @@ const t = ui[lang];
 
 <style>
   .hero { padding-top: var(--space-block); }
-  .back { display: inline-flex; align-items: center; gap: 8px; font-size: var(--text-m); line-height: var(--text-m-lh); font-weight: 600; color: var(--fg-1); text-decoration: none; }
-  .back:hover .btn-s { color: var(--fg-1); background: var(--bg-soft); }
   .hero .eyebrow { margin: var(--space-section) 0 24px; }
   .hero h1 { max-width: 1000px; }
   .hero .lead { margin: 24px 0 0; max-width: 800px; }

@@ -122,7 +122,6 @@ export const studies: Study[] = [
           },
           {
             type: 'decisions',
-            divider: true,
             label: 'Hub',
             text: 'Strona startowa agenta: pokazuje jego skuteczność i podpowiada kolejny krok.',
             items: [
@@ -270,7 +269,6 @@ export const studies: Study[] = [
           },
           {
             type: 'decisions',
-            divider: true,
             label: 'Hub',
             text: 'The agent’s home page: it shows how the agent performs and suggests the next step.',
             items: [

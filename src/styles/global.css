@@ -21,6 +21,7 @@
   --accent: #e4e0ff;
   --accent-fg: #040404;
   --link: #4f46e5;
+  --link-inv: #a5b4fc; /* fiolet na odwróconym tle (czarny przycisk w jasnym motywie) */
   --rating: #ffc400;                     /* gwiazdka oceny (opinie, wyniki w sklepach) */
 
   /* Typografia: 7 rozmiarów. h = nagłówki (600, -2%), text = treść (400) */
@@ -74,6 +75,7 @@
   --ink: 255 255 255;
   --bg: #040404;
   --link: #a5b4fc;
+  --link-inv: #4f46e5;
   color-scheme: dark;
 }
 
@@ -152,14 +154,20 @@ ul, ol { margin: 0; padding: 0; }
 }
 .btn-s:hover { color: var(--fg-1); background: var(--bg-soft); }
 .btn-s svg { width: 16px; height: 16px; }
-/* Mały przycisk z tekstem (np. powrót do portfolio): ikona + napis w jednej pigułce */
-.btn-s.with-text { gap: 4px; padding: 0 12px 0 8px; }
+/* Mały przycisk z tekstem (np. powrót do portfolio): ikona + napis w jednej pigułce; strzałka cofa się przy hoverze */
+.btn-s.with-text { gap: 4px; padding: 0 16px 0 12px; color: var(--fg-1); }
+.btn-s.with-text svg { transition: transform .2s; }
+.btn-s.with-text:hover svg { transform: translateX(-2px); }
+@media (prefers-reduced-motion: reduce) { .btn-s.with-text svg { transition: none; } }
 .btn.primary { background: var(--fg); border-color: var(--fg); color: color-mix(in srgb, var(--bg) 90%, transparent); }
 .btn:hover { transform: translateY(-1px); }
-/* Hover w kolorze akcentu (--link, fiolet): primary przechodzi w fiolet z miękką poświatą,
-   secondary dostaje fioletowy obrys, tekst i delikatne tło. Działa w obu motywach, bo --link ma wersję ciemną */
-.btn.primary:hover { background: var(--link); border-color: var(--link); box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--link) 70%, transparent); }
-.btn:not(.primary):hover { color: var(--link); border-color: var(--link); background: color-mix(in srgb, var(--link) 8%, transparent); }
+/* Hover: secondary dostaje delikatne tło, primary lekko jaśnieje. Żaden nie zmienia się w drugi.
+   Do tego napis „przelatuje” przez znaki ASCII jak portret na głównej (skrypt w Base.astro) */
+.btn.primary:hover { background: color-mix(in srgb, var(--fg) 85%, var(--bg)); border-color: transparent; }
+.btn:not(.primary):hover { background: var(--bg-soft); }
+/* Znaki w trakcie przelotu: fiolet linku; na czarnym primary jaśniejszy fiolet (--link-inv), żeby był widoczny */
+.btn .scr { color: var(--link); }
+.btn.primary .scr { color: var(--link-inv); }
 @media (prefers-reduced-motion: reduce) { .btn, .btn:hover { transition: none; transform: none; } }
 .btns { display: flex; gap: 12px; flex-wrap: wrap; }
 button.btn { background: none; font-family: inherit; cursor: pointer; }

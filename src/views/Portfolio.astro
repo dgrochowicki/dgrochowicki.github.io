@@ -61,8 +61,8 @@ const cats = (Object.keys(categories) as Category[]).filter((c) => list.some((p)
         <p>{L.moreText}</p>
       </header>
       <div class="filters" role="group">
-        <button class="tag active" data-filter="all">{t.all}</button>
-        {cats.map((c) => <button class="tag" data-filter={c}>{categories[c][lang]}</button>)}
+        <button class="btn-s active" type="button" data-filter="all">{t.all}</button>
+        {cats.map((c) => <button class="btn-s" type="button" data-filter={c}>{categories[c][lang]}</button>)}
       </div>
       <div class="cards-3 projects collapsed">
         {list.map((p, n) => <div class:list={['pitem', { extra: n >= SHOW }]} data-cat={p.category}><ProjectCard item={p} lang={lang} /></div>)}
@@ -109,6 +109,7 @@ const cats = (Object.keys(categories) as Category[]).filter((c) => list.some((p)
   .pitem[hidden] { display: none; }
   .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 40px; }
   .has-filters { margin-bottom: 32px; } /* opis → filtry 32, filtry → karty 40 */
-  .filters button { border: 1px solid transparent; cursor: pointer; font: inherit; font-size: var(--text-m); line-height: var(--text-m-lh); color: var(--fg-1); }
-  .filters button.active { background: var(--fg); color: var(--bg); }
+  /* Filtry jak mały przycisk (.btn-s): ta sama wysokość, obrys i krój; aktywny wypełniony */
+  .filters button { padding: 0 12px; }
+  .filters button.active { background: var(--fg); border-color: var(--fg); color: var(--bg); }
 </style>

@@ -103,14 +103,14 @@ const ogImage = new URL(asset('og.png'), siteUrl).href;
     </dialog>
 
     <script>
-      // Hover na .btn: litery napisu na chwilę zamieniają się w znaki ASCII (jak portret na głównej)
+      // Hover na .btn.primary: litery napisu na chwilę zamieniają się w znaki ASCII (jak portret na głównej)
       // i układają się z powrotem od lewej, ok. 0,4 s. Szerokość przycisku zablokowana na czas efektu.
       // Czytnik ekranu dostaje stały tekst (aria-label). prefers-reduced-motion: bez efektu.
       const GLY = '01<>/\\|{}[]*+#@%&$';
       const DUR = 400, STEP = 40;
       const esc = (c: string) => (c === '<' ? '&lt;' : c === '>' ? '&gt;' : c === '&' ? '&amp;' : c);
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.querySelectorAll<HTMLElement>('.btn').forEach((btn) => {
+        document.querySelectorAll<HTMLElement>('.btn.primary').forEach((btn) => {
           const node = [...btn.childNodes].find((n) => n.nodeType === 3 && n.textContent!.trim());
           if (!node) return;
           const text = node.textContent!;

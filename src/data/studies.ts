@@ -25,7 +25,7 @@ export type Review = { author: string; stars: number; text: string; col: number 
 /** Decyzja: kadr z ekranami, opcjonalnie galeria pod nim (24 px), opcjonalnie tytuł | opis; half = dwie obok siebie */
 export type Decision = { /** Przesuwany rząd ekranów (Screens scroll) */ scroll?: boolean; /** Mała etykieta nad tytułem (np. „Etap 1 · LLM”) */ tag?: string; title?: string; text?: string; /** Lista pod opisem (np. co się zmieniło) */ list?: string[]; /** Moduł zamiast obrazu: demo Suggestions, menu przed/po */ widget?: 'demo' | 'menus'; screens?: string[]; /** Zrzuty panelu (desktop) zamiast ekranów telefonu */ desktop?: boolean; gallery?: { images: string[]; caption?: string }; half?: boolean };
 
-export type Block = { divider?: boolean; /** Doklejony do poprzedniego bloku: bez linii, odstęp 64 zamiast 80 + 80 */ joined?: boolean } & (
+export type Block = { divider?: boolean; /** Doklejony do poprzedniego bloku: bez linii, odstęp 64 zamiast 80 + 80 */ joined?: boolean; /** Bliżej poprzedniego bloku: bez linii, odstęp 80 zamiast 80 + 80 */ near?: boolean } & (
   | { type: 'text'; label: string; lead?: string; text: string[] }
   | { type: 'items'; label: string; items: { title: string; text: string }[] }
   | { type: 'statement'; label: string; text: string }
@@ -122,6 +122,7 @@ export const studies: Study[] = [
           },
           {
             type: 'decisions',
+            near: true,
             label: 'Onboarding i Hub',
             text: 'Onboarding prowadzi przez konfigurację agenta w pięciu krokach: kim jest, co wie o firmie i produktach, jak się zachowuje i gdzie odpowiada. Potem Hub staje się stroną startową: pokazuje skuteczność agenta i podpowiada kolejny krok.',
             items: [
@@ -269,6 +270,7 @@ export const studies: Study[] = [
           },
           {
             type: 'decisions',
+            near: true,
             label: 'Onboarding and Hub',
             text: 'Onboarding walks through setting up the agent in five steps: who it is, what it knows about the company and its products, how it behaves and where it responds. After that the Hub becomes the home page: it shows how the agent performs and suggests the next step.',
             items: [

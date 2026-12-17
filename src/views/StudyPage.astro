@@ -35,7 +35,7 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
     </StudyHero>
 
     {c.blocks.map((b) => (
-      <section class:list={['wrap', 'block', `b-${b.type}`, { 'has-divider': b.divider, joined: b.joined }]}>
+      <section class:list={['wrap', 'block', `b-${b.type}`, { 'has-divider': b.divider, joined: b.joined, near: b.near }]}>
         {b.type === 'text' && (
           <div class="row">
             <h2 class="label">{b.label}</h2>
@@ -173,6 +173,8 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
   /* Blok doklejony (np. Wyzwania pod Problemem): razem 64 zamiast 80 + 80 */
   .block:has(+ .joined) { padding-bottom: 0; }
   .joined { padding-top: var(--space-block); }
+  /* Blok bliżej poprzedniego (np. Co projektowałem + Onboarding i Hub): razem 80 */
+  .block:has(+ .near) { padding-bottom: 0; }
   .has-divider::before {
     content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
     width: calc(min(100%, var(--max) + 2 * var(--pad)) - 2 * var(--pad)); border-top: 1px solid var(--line);

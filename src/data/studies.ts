@@ -125,7 +125,7 @@ export const studies: Study[] = [
             label: 'Hub',
             text: 'Strona startowa agenta: pokazuje jego skuteczność i podpowiada kolejny krok.',
             items: [
-              { title: 'Agent przedstawia się jak nowa osoba w zespole.', text: 'Onboarding w pierwszej osobie: „I’m joining your team. Set me up in a few minutes.”', screens: ['onboarding/setup'], desktop: true },
+              { title: 'Agent przedstawia się jak nowa osoba w zespole.', text: 'Onboarding w pierwszej osobie: „I’m joining your team. Set me up in a few minutes.”', screens: ['onboarding/setup', 'onboarding/hub'], desktop: true, scroll: true },
             ],
           },
           {
@@ -272,7 +272,7 @@ export const studies: Study[] = [
             label: 'Hub',
             text: 'The agent’s home page: it shows how the agent performs and suggests the next step.',
             items: [
-              { title: 'The agent introduces itself like a new teammate.', text: 'Onboarding in the first person: “I’m joining your team. Set me up in a few minutes.”', screens: ['onboarding/setup'], desktop: true },
+              { title: 'The agent introduces itself like a new teammate.', text: 'Onboarding in the first person: “I’m joining your team. Set me up in a few minutes.”', screens: ['onboarding/setup', 'onboarding/hub'], desktop: true, scroll: true },
             ],
           },
           {

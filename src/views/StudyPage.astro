@@ -78,7 +78,10 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
                     <div class="row">
                       <h3 class="label">{d.tag && <span class="d-tag">{d.tag}</span>}{d.title}</h3>
                       {d.defs ? (
-                        <ul class="content items">{d.defs.map((x) => <li><strong>{x.title}</strong><p>{x.text}</p></li>)}</ul>
+                        <div class="content">
+                          {d.text && <p>{d.text}</p>}
+                          <ul class="items">{d.defs.map((x) => <li><strong>{x.title}</strong><p>{x.text}</p></li>)}</ul>
+                        </div>
                       ) : d.list ? (
                         <div class="content">
                           {d.text && <p>{d.text}</p>}
@@ -187,6 +190,7 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
   .items { list-style: none; display: grid; gap: 24px; }
   .items strong { display: block; margin-bottom: 4px; }
   .items p { margin: 0; }
+  .content > p + .items { margin-top: 24px; }
   .statement { margin: 0; font-size: var(--h3); line-height: var(--h3-lh); font-weight: 600; color: var(--fg); }
 
   /* Kluczowe decyzje: obraz, pod nim tytuł | opis; half = dwie obok siebie */

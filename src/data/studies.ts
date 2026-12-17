@@ -190,13 +190,13 @@ export const studies: Study[] = [
             text: 'Ostatnia propozycja przed moim odejściem, oparta na feedbacku użytkowników, którzy gubili się między Configure a pozostałymi ustawieniami. Nie została wdrożona.',
             items: [
               { title: 'Profil na samej górze.', text: 'Tożsamość, sposób mówienia i współpraca z ludźmi w jednym miejscu, na górze nawigacji, z podglądem rozmowy. Koncepcja, niewdrożona przed moim odejściem.', screens: [`${ly}/profile`], desktop: true },
-              { title: 'Upraszczać model, nie interfejs.', text: 'Gdy użytkownik widzi pięć rzeczy tam, gdzie jest jedna, poprawki w UI nie pomogą. Po lewej menu z produkcji (stan na listopad 2026), po prawej moja propozycja, niewdrożona przed moim odejściem.', widget: 'menus', list: [
-                'Profile przeniesiony na górę, zaraz pod Hub. Configure znika z menu.',
-                'Guidance, Handoff i Procedures łączą się w Roles: jedno miejsce na to, co agent ma zrobić w danej sytuacji.',
-                'Actions & MCP wychodzą z Behavior jako Connectors & MCP, bo integracje nie są zachowaniem agenta.',
-                'Audiences, wcześniej w Configure, trafiają do Connectors & MCP, bo korzysta z nich cały agent.',
-                'Behavior ma dwie pozycje zamiast pięciu.',
-                'Na górze jedna pozycja więcej, ale każda ma jasny zakres i nic nie chowa się w ustawieniach.',
+              { title: 'Upraszczać model, nie interfejs.', text: 'Gdy użytkownik widzi pięć rzeczy tam, gdzie jest jedna, poprawki w UI nie pomogą. Po lewej menu z produkcji (stan na listopad 2026), po prawej moja propozycja, niewdrożona przed moim odejściem.', widget: 'menus', defs: [
+                { title: 'Profile', text: 'Przeniesiony na górę, zaraz pod Hub. Configure znika z menu.' },
+                { title: 'Roles', text: 'Guidance, Handoff i Procedures łączą się w jedno miejsce na to, co agent ma zrobić w danej sytuacji.' },
+                { title: 'Connectors & MCP', text: 'Actions & MCP wychodzą z Behavior, bo integracje nie są zachowaniem agenta.' },
+                { title: 'Audiences', text: 'Wcześniej w Configure, trafiają do Connectors & MCP, bo korzysta z nich cały agent.' },
+                { title: 'Behavior', text: 'Dwie pozycje zamiast pięciu.' },
+                { title: 'Najwyższy poziom', text: 'Jedna pozycja więcej, ale każda ma jasny zakres i nic nie chowa się w ustawieniach.' },
               ] },
             ],
           },
@@ -331,13 +331,13 @@ export const studies: Study[] = [
             text: 'My last proposal before I left, based on feedback from users who got lost between Configure and the other settings. It was not shipped.',
             items: [
               { title: 'The profile at the very top.', text: 'Identity, tone of voice and how it works with people in one place, at the top of the navigation, with a conversation preview. A concept, not shipped before I left.', screens: [`${ly}/profile`], desktop: true },
-              { title: 'Simplify the model, not the interface.', text: 'When users see five things where there is one, UI fixes will not help. On the left, the menu in production as of November 2026; on the right, my proposal, not shipped before I left.', widget: 'menus', list: [
-                'Profile moves to the top, right below Hub. Configure leaves the menu.',
-                'Guidance, Handoff and Procedures merge into Roles: one place for what the agent should do in a given situation.',
-                'Actions & MCP move out of Behavior as Connectors & MCP, because integrations are not the agent’s behaviour.',
-                'Audiences, previously in Configure, move to Connectors & MCP, because the whole agent uses them.',
-                'Behavior has two items instead of five.',
-                'One more item at the top level, but each has a clear scope and nothing hides in settings.',
+              { title: 'Simplify the model, not the interface.', text: 'When users see five things where there is one, UI fixes will not help. On the left, the menu in production as of November 2026; on the right, my proposal, not shipped before I left.', widget: 'menus', defs: [
+                { title: 'Profile', text: 'Moved to the top, right below Hub. Configure leaves the menu.' },
+                { title: 'Roles', text: 'Guidance, Handoff and Procedures merge into one place for what the agent should do in a given situation.' },
+                { title: 'Connectors & MCP', text: 'Actions & MCP move out of Behavior, because integrations are not the agent’s behaviour.' },
+                { title: 'Audiences', text: 'Previously in Configure, they move to Connectors & MCP, because the whole agent uses them.' },
+                { title: 'Behavior', text: 'Two items instead of five.' },
+                { title: 'Top level', text: 'One more item, but each has a clear scope and nothing hides in settings.' },
               ] },
             ],
           },

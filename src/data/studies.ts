@@ -76,7 +76,7 @@ export const studies: Study[] = [
     content: {
       pl: {
         label: 'SaaS B2B · AI',
-        title: 'Lyro. Agent AI od pierwszej wersji do platformy.',
+        title: 'Lyro: agent AI od pierwszej wersji do pełnoprawnego członka zespołu supportu.',
         summary: 'Lyro zaczynał jako agent, który odpowiada na pytania z bazy wiedzy. Dziś to platforma: wiedza, zachowanie, kanały i dane. Projektowałem go od pierwszej wersji przez ponad trzy lata.',
         meta: [
           { title: 'Rola', text: 'Product designer, UX/UI' },
@@ -220,7 +220,7 @@ export const studies: Study[] = [
       },
       en: {
         label: 'B2B SaaS · AI',
-        title: 'Lyro. An AI agent from its first version to a platform.',
+        title: 'Lyro: an AI agent from its first version to a full member of the support team.',
         summary: 'Lyro started as an agent that answers questions from a knowledge base. Today it is a platform: knowledge, behaviour, channels and data. I designed it for over three years, starting with the first version.',
         meta: [
           { title: 'Role', text: 'Product designer, UX/UI' },
@@ -446,7 +446,7 @@ export const studies: Study[] = [
       },
       en: {
         label: 'Mobile app · iOS and Android',
-        title: 'Child Reward: a mobile app for kids’ chores, routines and rewards.',
+        title: 'Child Reward: a mobile app for chores, routines and rewards for kids.',
         summary: 'An app for families where kids collect stars for chores and exchange them for rewards. I was responsible for product design, structure, flows, interface, visual identity and the illustrated characters.',
         meta: [
           { title: 'Role', text: 'Product / UI designer' },
@@ -528,7 +528,7 @@ export const studies: Study[] = [
     content: {
       pl: {
         label: 'SaaS B2B · Web',
-        title: 'Coresender. Wysyłka maili, w której widać każdą wiadomość.',
+        title: 'Coresender: platforma do wysyłki i monitorowania maili transakcyjnych i marketingowych.',
         summary: 'Platforma do wysyłki i monitorowania maili transakcyjnych i marketingowych przez SMTP i API. Zaprojektowałem ją od zera: panel, landing page i design system.',
         meta: [
           { title: 'Rola', text: 'Product designer, UX/UI' },
@@ -598,7 +598,7 @@ export const studies: Study[] = [
       },
       en: {
         label: 'B2B SaaS · Web',
-        title: 'Coresender. Email delivery where every message is visible.',
+        title: 'Coresender: a platform for sending and monitoring transactional and marketing email.',
         summary: 'A platform for sending and monitoring transactional and marketing emails via SMTP and API. I designed it from scratch: the app, the landing page and the design system.',
         meta: [
           { title: 'Role', text: 'Product designer, UX/UI' },

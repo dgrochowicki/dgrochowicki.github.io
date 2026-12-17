@@ -12,6 +12,6 @@ const { images, caption } = Astro.props;
 <style>
   .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .gallery :global(.fig a) { border-radius: var(--radius); overflow: hidden; }
-  .caption { margin: 12px 0 0; }
+  .caption { margin: 8px 0 0; font-size: var(--text-m); line-height: var(--text-m-lh); color: var(--muted); } /* jak figcaption w Figure */
   @media (max-width: 960px) { .gallery { grid-template-columns: 1fr; } }
 </style>

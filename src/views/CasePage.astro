@@ -189,12 +189,14 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
   blockquote { margin: 32px 0 0; padding-left: 20px; border-left: 4px solid var(--link); max-width: var(--text); }
   blockquote p { font-size: var(--h4); line-height: var(--h4-lh); letter-spacing: var(--tracking); margin: 0; }
   blockquote footer { color: var(--fg-2); font-size: var(--text-m); line-height: var(--text-m-lh); margin-top: 8px; }
-  @media (max-width: 860px) { .cards { grid-template-columns: 1fr; gap: 28px; } }
+  @media (max-width: 860px) { .cards { grid-template-columns: 1fr; gap: 24px; } }
+  /* Listy z kropkami: jak .d-list w StudyPage (wcięcie 24, odstęp 8, szare kropki, 12 od akapitu) */
   .bullets { padding-left: 24px; display: flex; flex-direction: column; gap: 8px; }
-  .content .bullets { margin-top: 4px; }
+  .bullets li::marker { color: var(--muted); }
+  .content .bullets { margin-top: 0; }
   .steps { list-style: none; display: flex; flex-direction: column; gap: 24px; }
   .steps.decisions { gap: var(--space-step); }
-  .note { margin-top: 24px; padding: 16px 16px; border-left: 4px solid var(--muted); background: var(--bg-soft); border-radius: 0 8px 8px 0; font-size: var(--text-m); line-height: var(--text-m-lh); }
+  .note { margin-top: 24px; padding: 16px 16px; border-left: 4px solid var(--muted); background: var(--bg-soft); border-radius: 0 var(--radius-s) var(--radius-s) 0; font-size: var(--text-m); line-height: var(--text-m-lh); }
 
   .imgs { display: grid; gap: 24px; margin-top: 8px; }
   .imgs.n2 { grid-template-columns: 1fr 1fr; }

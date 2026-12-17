@@ -31,17 +31,17 @@ const full = await getImage({ src: meta, width: Math.min(meta.width, 2400), form
   /* Pary obok siebie: ramki równej wysokości */
   .center { display: flex; flex-direction: column; height: 100%; }
   .center a { flex: 1; display: grid; place-items: center; padding: var(--space-inset); }
-  .center img { width: auto; max-width: 100%; border-radius: 8px; }
+  .center img { width: auto; max-width: 100%; border-radius: var(--radius-s); }
   /* Jak cover: obraz od góry, ucięty od dołu. top: szeroki, card: wąska karta na środku */
   .top a { padding: var(--space-inset) 5% 0; max-height: 676px; }
-  .top img { border-radius: 8px 8px 0 0; }
+  .top img { border-radius: var(--radius-s) var(--radius-s) 0 0; }
   .card a { padding: var(--space-inset) 5% 0; aspect-ratio: 1222 / 321; }
-  .card img { width: 66.6%; margin: 0 auto; border-radius: 8px 8px 0 0; box-shadow: 0 8px 32px rgb(4 4 4 / 0.08); }
+  .card img { width: 66.6%; margin: 0 auto; border-radius: var(--radius-s) var(--radius-s) 0 0; box-shadow: 0 8px 32px rgb(var(--ink) / 0.08); }
   @media (max-width: 860px) { .card a { aspect-ratio: 5 / 2; } .card img { width: 100%; } }
   /* Obraz od krawędzi: obwódka w kolorze tła ramki oddziela go od strony */
   .flush a { border: 1px solid var(--bg-soft); }
   .bleed a, .modal a { aspect-ratio: 450 / 516; padding: var(--space-inset) 0 0 var(--space-inset); }
-  .bleed img, .modal img { height: 104%; max-width: none; object-fit: cover; object-position: 0 0; border-radius: 8px 0 0 0; }
+  .bleed img, .modal img { height: 104%; max-width: none; object-fit: cover; object-position: 0 0; border-radius: var(--radius-s) 0 0 0; }
   .modal img { object-position: 30% 0; }
   figcaption { font-size: var(--text-m); line-height: var(--text-m-lh); color: var(--muted); margin-top: 8px; }
 </style>

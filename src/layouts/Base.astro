@@ -197,7 +197,7 @@ const ogImage = new URL(asset('og.png'), siteUrl).href;
   :global([data-theme='dark']) .i-moon { display: none; }
   @media (max-width: 600px) {
     .bar { gap: 8px; }
-    nav { gap: 9px; }
+    nav { gap: 8px; }
     .name-full { display: none; }
     .name-short { display: inline; }
     .cv-pdf { display: none; }
@@ -219,7 +219,7 @@ const ogImage = new URL(asset('og.png'), siteUrl).href;
   }
   dialog[open] { display: grid; place-items: center; }
   dialog::backdrop { background: rgb(4 4 4 / 0.92); }
-  dialog img { max-width: 94vw; max-height: 86vh; width: auto; border-radius: 8px; cursor: zoom-out; }
+  dialog img { max-width: 94vw; max-height: 86vh; width: auto; border-radius: var(--radius-s); cursor: zoom-out; }
   .lb-cap { position: fixed; bottom: 16px; left: 0; right: 0; text-align: center; color: rgb(255 255 255 / 0.7); font-size: var(--text-m); line-height: var(--text-m-lh); margin: 0; }
   .lb-close, .lb-nav {
     position: fixed; display: grid; place-items: center; padding: 0; background: rgb(255 255 255 / 0.12); color: #fff; border: 0; cursor: pointer;

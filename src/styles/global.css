@@ -49,6 +49,7 @@
 
   --radius: 16px;
   --radius-s: 8px;
+  --radius-m: 12px;   /* pudełka w diagramach, dymki czatu */
   --control-h: 44px;    /* przycisk: 12 + 20 (interlinia 14/20) + 12 */
   --control-h-s: 30px;  /* mały przycisk (EN, motyw), jak w Figmie */
   color-scheme: light;

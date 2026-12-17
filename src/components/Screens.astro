@@ -85,8 +85,7 @@ const items = await Promise.all(screens.map(async (k) => {
   .scroll.dragging { scroll-snap-type: none; cursor: grabbing; }
   .scroll.dragging .screen { cursor: grabbing; }
   .scroll :global(img) { user-select: none; -webkit-user-drag: none; }
-  /* Scroll z zrzutami panelu: każdy 900 na 1200 (75%), widać kawałek następnego; cały zrzut w kadrze */
+  /* Scroll z zrzutami panelu: każdy 1080 na 1200 (90%), ucięty od dołu jak pojedynczy zrzut; z prawej widać kawałek następnego */
   .desktop.scroll { padding-right: 0; }
-  .desktop.scroll .screen { width: 75%; }
-  .desktop.scroll .screen :global(img) { border-radius: var(--radius-s); }
+  .desktop.scroll .screen { width: 90%; }
 </style>

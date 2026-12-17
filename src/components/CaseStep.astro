@@ -1,12 +1,12 @@
 ---
 import type { Step } from '../data/cases';
 import { ui, type Lang } from '../lib/i18n';
+/** n zostaje w propsach (kolejność), ale bez fioletowego numeru: decyzje jak w nowych case'ach (Child Reward, Lyro) */
 interface Props { step: Step; n: number; lang: Lang }
-const { step, n, lang } = Astro.props;
+const { step, lang } = Astro.props;
 const t = ui[lang];
 ---
 <div class="step">
-  <span class="num">{n}</span>
   <div>
     <h3>{step.title}</h3>
     <p>{step.text}</p>
@@ -19,9 +19,7 @@ const t = ui[lang];
 </div>
 
 <style>
-  .step { display: grid; grid-template-columns: 32px 1fr; gap: 16px; }
-  .num { width: 32px; height: 32px; border-radius: 8px; background: var(--accent); color: var(--accent-fg); display: grid; place-items: center; font-family: var(--mono); font-weight: 400; font-size: var(--text-s); line-height: var(--text-s-lh); letter-spacing: 0; }
-  h3 { font-size: var(--text-l); line-height: var(--text-l-lh); letter-spacing: var(--tracking); margin: 4px 0 8px; }
+  h3 { font-size: var(--text-l); line-height: var(--text-l-lh); letter-spacing: var(--tracking); margin: 0 0 8px; }
   p { margin: 0; }
   /* Cena / Odrzucone / Co to dało: ten sam tekst co opis, oddzielony odstępem */
   .asides { display: flex; flex-direction: column; gap: 8px; margin-top: 24px; }

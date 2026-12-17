@@ -132,7 +132,7 @@ export const studies: Study[] = [
                 'Actions & MCP: połączenia z zewnętrznymi API.',
               ], screens: [`${ly}/procedures`], desktop: true },
               { title: 'Playground: test przed startem.', text: 'Rozmowa z agentem, zanim porozmawia z pierwszym klientem. Jest w Lyro od pierwszej wersji.' },
-              { title: 'Channels: gdzie rozmawia.', text: 'Live chat, Messenger, Instagram, WhatsApp i e-mail.', screens: [`${ly}/channels`], desktop: true },
+              { title: 'Channels: gdzie rozmawia.', text: 'Live chat, Messenger, Instagram, WhatsApp i e-mail. Kanały były wcześniej schowane w Configure. Zaproponowałem wyniesienie ich do menu, żeby od razu było widać, gdzie agent jest dostępny i że można to ustawić.', screens: [`${ly}/channels`], desktop: true },
               { title: 'Configure: ustawienia.', text: 'Trzy zakładki.', list: [
                 'General settings: imię, języki i dostęp do contact properties oraz działów.',
                 'Audiences: zarządzanie grupami odbiorców.',
@@ -240,7 +240,7 @@ export const studies: Study[] = [
                 'Actions & MCP: connections to external APIs.',
               ], screens: [`${ly}/procedures`], desktop: true },
               { title: 'Playground: a test before launch.', text: 'A conversation with the agent before it talks to the first customer. Part of Lyro since the first version.' },
-              { title: 'Channels: where it talks.', text: 'Live chat, Messenger, Instagram, WhatsApp and email.', screens: [`${ly}/channels`], desktop: true },
+              { title: 'Channels: where it talks.', text: 'Live chat, Messenger, Instagram, WhatsApp and email. Channels used to be tucked away in Configure. I proposed moving them into the menu, so it is clear at a glance where the agent is available and that this can be set.', screens: [`${ly}/channels`], desktop: true },
               { title: 'Configure: settings.', text: 'Three tabs.', list: [
                 'General settings: name, languages and access to contact properties and departments.',
                 'Audiences: managing audience groups.',

@@ -23,7 +23,7 @@ import type { L10n } from '../lib/i18n';
 export type Review = { author: string; stars: number; text: string; col: number };
 
 /** Decyzja: kadr z ekranami, opcjonalnie galeria pod nim (24 px), opcjonalnie tytuł | opis; half = dwie obok siebie */
-export type Decision = { /** Przesuwany rząd ekranów (Screens scroll) */ scroll?: boolean; /** Mała etykieta nad tytułem (np. „Etap 1 · LLM”) */ tag?: string; title?: string; text?: string; /** Lista pod opisem (np. co się zmieniło) */ list?: string[]; /** Lista jak w Wyzwaniach: pogrubiony tytuł + opis */ defs?: { title: string; text: string }[]; /** Moduł zamiast obrazu: demo Suggestions, menu przed/po */ widget?: 'demo' | 'menus'; screens?: string[]; /** Zrzuty panelu (desktop) zamiast ekranów telefonu */ desktop?: boolean; gallery?: { images: string[]; caption?: string }; half?: boolean };
+export type Decision = { /** Przesuwany rząd ekranów (Screens scroll) */ scroll?: boolean; /** Mała etykieta nad tytułem (np. „Etap 1 · LLM”) */ tag?: string; title?: string; text?: string; /** Lista pod opisem (np. co się zmieniło) */ list?: string[]; /** Lista jak w Wyzwaniach: pogrubiony tytuł + opis */ defs?: { title: string; text: string }[]; /** Moduł zamiast obrazu: demo Suggestions, menu przed/po */ widget?: 'menus'; screens?: string[]; /** Zrzuty panelu (desktop) zamiast ekranów telefonu */ desktop?: boolean; gallery?: { images: string[]; caption?: string }; half?: boolean };
 
 export type Block = { divider?: boolean; /** Doklejony do poprzedniego bloku: bez linii, odstęp 64 zamiast 80 + 80 */ joined?: boolean; /** Bliżej poprzedniego bloku: bez linii, odstęp 80 zamiast 80 + 80 */ near?: boolean } & (
   | { type: 'text'; label: string; lead?: string; text: string[] }
@@ -136,7 +136,7 @@ export const studies: Study[] = [
             text: 'Miejsce, w którym gromadzi się to, co Lyro wie. Na początku Lyro pobierało FAQ ze strony klienta i tworzyło z niego pary Q&A. Dziś użytkownik dodaje wiedzę z różnych źródeł, sprawdza w Suggestions, czego Lyro nie wiedział, i uzupełnia te braki. W Products agent zna zsynchronizowany katalog produktów, co przydaje się firmom, które sprzedają online.',
             items: [
               { title: 'Data sources', text: 'Źródła wiedzy. Wszystko, z czego agent odpowiada, w jednej tabeli: Q&A dodane ręcznie albo zapisane z inboxa, strony internetowe, pliki PDF i CSV oraz Zendesk. Przy każdym źródle widać, czy korzysta z niego Lyro, czy Copilot, i dla jakiej grupy odbiorców jest dostępne. Przycisk Ask otwiera agenta, który pomaga zarządzać tą wiedzą.', screens: [`${ly}/data-sources`, `${ly}/add-knowledge`, `${ly}/ask-start`, `${ly}/ask`], desktop: true, scroll: true },
-              { title: 'Suggestions', text: 'Czego Lyro nie wiedział. Pytania, na które agent nie znał odpowiedzi, z grupowaniem tych, które się powtarzają. Z każdej sugestii można od razu dodać brakującą wiedzę.', screens: [`${ly}/suggestions`], desktop: true, scroll: true },
+              { title: 'Suggestions', text: 'Czego Lyro nie wiedział. Pytania, na które agent nie znał odpowiedzi, z grupowaniem tych, które się powtarzają. Z każdej sugestii można od razu dodać brakującą wiedzę.', screens: [`${ly}/suggestions`, `${ly}/suggestions-review`], desktop: true, scroll: true },
             ],
           },
           {
@@ -277,7 +277,7 @@ export const studies: Study[] = [
             text: 'The place that holds what Lyro knows. At first Lyro pulled the FAQ from the customer’s website and turned it into Q&A pairs. Today users add knowledge from different sources, check in Suggestions what Lyro did not know, and fill those gaps. In Products the agent knows the synced product catalogue, which helps businesses that sell online.',
             items: [
               { title: 'Data sources', text: 'Where knowledge comes from. Everything the agent answers from, in one table: Q&As added by hand or saved from the inbox, web pages, PDF and CSV files, and Zendesk. Each source shows whether Lyro or Copilot uses it, and which audience it is available to. The Ask button opens an agent that helps manage this knowledge.', screens: [`${ly}/data-sources`, `${ly}/add-knowledge`, `${ly}/ask-start`, `${ly}/ask`], desktop: true, scroll: true },
-              { title: 'Suggestions', text: 'What Lyro did not know. Questions the agent could not answer, with repeated ones grouped together. Missing knowledge can be added straight from each suggestion.', screens: [`${ly}/suggestions`], desktop: true, scroll: true },
+              { title: 'Suggestions', text: 'What Lyro did not know. Questions the agent could not answer, with repeated ones grouped together. Missing knowledge can be added straight from each suggestion.', screens: [`${ly}/suggestions`, `${ly}/suggestions-review`], desktop: true, scroll: true },
             ],
           },
           {

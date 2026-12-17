@@ -11,7 +11,6 @@ import Screens from '../components/Screens.astro';
 import Gallery from '../components/Gallery.astro';
 import TidioCases from '../components/home/TidioCases.astro';
 import LyroMenus from '../components/lyro/LyroMenus.astro';
-import SuggestionsDemo from '../components/lyro/SuggestionsDemo.astro';
 import type { Study } from '../data/studies';
 import { hasImg } from '../lib/images';
 import { ui, type Lang } from '../lib/i18n';
@@ -71,7 +70,6 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
               {b.items.map((d) => (
                 <li class:list={{ half: d.half }}>
                   {d.screens && <Screens screens={d.screens} half={d.half} desktop={d.desktop} scroll={d.scroll} />}
-                  {d.widget === 'demo' && <SuggestionsDemo lang={lang} />}
                   {d.widget === 'menus' && <LyroMenus lang={lang} />}
                   {d.gallery && <div class="d-gallery"><Gallery images={d.gallery.images} caption={d.gallery.caption} /></div>}
                   {d.title && (

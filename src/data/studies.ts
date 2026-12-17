@@ -114,43 +114,90 @@ export const studies: Study[] = [
           },
           { type: 'statement', divider: true, label: 'Cel', text: 'Agent, któremu firma ufa i którego rozumie: wie, co umie, jak się zachowuje i co poprawić.' },
           {
+            type: 'text',
+            divider: true,
+            label: 'Co projektowałem',
+            lead: 'Ponad trzy lata w jednym produkcie.',
+            text: ['Przez ten czas Lyro urósł z jednej funkcji, odpowiedzi z FAQ pobranego ze strony klienta, do pełnej platformy agenta. Nie da się opisać wszystkiego, więc poniżej idę po obszarach produktu, tak jak układa je menu: czym jest dany obszar i jakie decyzje go ukształtowały. Pełne historie najważniejszych zmian są w osobnych case studies. Stan na listopad 2026.'],
+          },
+          {
             type: 'decisions',
             divider: true,
-            label: 'Jak zbudowany jest Lyro',
-            text: 'Lyro zaczynał od jednej funkcji: odpowiedzi z FAQ pobranego ze strony klienta. Dziś to pięć obszarów w menu, a Hub na górze pokazuje skuteczność agenta i podpowiada kolejny krok. Stan na listopad 2026.',
+            label: 'Hub',
+            text: 'Strona startowa agenta: pokazuje jego skuteczność i podpowiada kolejny krok.',
             items: [
-              { title: 'Knowledge: co agent wie.', text: 'Wiedza, z której agent odpowiada.', list: [
+              { title: 'Agent przedstawia się jak nowa osoba w zespole.', text: 'Onboarding w pierwszej osobie: „I’m joining your team. Set me up in a few minutes.”', screens: ['onboarding/setup'], desktop: true },
+            ],
+          },
+          {
+            type: 'decisions',
+            divider: true,
+            label: 'Knowledge',
+            text: 'Wiedza, z której agent odpowiada.',
+            items: [
+              { title: 'Skąd agent wie.', text: 'Na starcie Lyro pobierało FAQ ze strony klienta i tworzyło z niego pary Q&A. Dziś wiedza ma trzy części:', list: [
                 'Data sources: Q&A dodane ręcznie albo zapisane z inboxa, strony internetowe, pliki PDF i CSV oraz Zendesk.',
                 'Suggestions: pytania, na które agent nie znał odpowiedzi, czyli braki w wiedzy do uzupełnienia.',
                 'Products: synchronizacja katalogu produktów dla firm, które sprzedają online.',
               ], screens: [`${ly}/data-sources`], desktop: true },
-              { title: 'Behavior: jak się zachowuje.', text: 'Instrukcje, zasady i połączenia z innymi systemami.', list: [
+              { title: 'Pytania bez odpowiedzi uczą agenta.', text: 'Zamiast traktować je jako porażkę, zrobiliśmy z nich Suggestions: miejsce do uzupełniania wiedzy, z grupowaniem powtarzających się pytań. Agent sam pokazuje, czego mu brakuje.', widget: 'demo' },
+              { title: 'Suggestions.', text: 'Pytania bez odpowiedzi w panelu, gotowe do uzupełnienia.', screens: [`${ly}/suggestions`], desktop: true, half: true },
+              { title: 'Ask.', text: 'Agent, który pomaga zarządzać wiedzą Lyro.', screens: [`${ly}/ask`], desktop: true, half: true },
+            ],
+          },
+          {
+            type: 'decisions',
+            divider: true,
+            label: 'Behavior',
+            text: 'Instrukcje, zasady i połączenia z innymi systemami.',
+            items: [
+              { title: 'Pięć części.', list: [
                 'Guidance: wskazówki komunikacji, np. ton głosu, pisane jako instrukcje.',
                 'Handoff: zasady oddawania rozmów ludziom i instrukcje, jak to robić.',
                 'Proactive roles: agent sam zaczyna rozmowę po zadanym wyzwalaczu.',
                 'Procedures: rozbudowane instrukcje krok po kroku, z warunkami opartymi na contact properties, handoffami, Actions i MCP.',
                 'Actions & MCP: połączenia z zewnętrznymi API.',
               ], screens: [`${ly}/procedures`], desktop: true },
-              { title: 'Playground: test przed startem.', text: 'Rozmowa z agentem, zanim porozmawia z pierwszym klientem. Jest w Lyro od pierwszej wersji.' },
-              { title: 'Channels: gdzie rozmawia.', text: 'Live chat, Messenger, Instagram, WhatsApp i e-mail. Kanały były wcześniej schowane w Configure. Zaproponowałem wyniesienie ich do menu, żeby od razu było widać, gdzie agent jest dostępny i że można to ustawić.', screens: [`${ly}/channels`], desktop: true },
-              { title: 'Configure: ustawienia.', text: 'Trzy zakładki.', list: [
-                'General settings: imię, języki i dostęp do contact properties oraz działów.',
-                'Audiences: zarządzanie grupami odbiorców.',
-                'Copilot: podpowiedzi odpowiedzi dla konsultantów w inboxie i ich źródło, sama wiedza albo także ogólna wiedza modelu.',
-              ], screens: [`${ly}/inbox`], desktop: true },
+              { title: '„Oddaj człowiekowi” to nie jeden przycisk.', text: 'Prośba o człowieka o 3 w nocy to inna sytuacja niż w godzinach pracy. Handoff ma dwie warstwy: domyślne zachowanie zależne od tego, czy zespół jest online, i sytuacje szczególne opisane zwykłym językiem.', screens: [`${ly}/handoff`], desktop: true },
+              { title: 'Agent sam zaczyna rozmowę.', text: 'Proactive roles: agent odzywa się pierwszy, gdy zajdzie zadany wyzwalacz.', screens: [`${ly}/proactive-roles`], desktop: true },
+            ],
+          },
+          {
+            type: 'text',
+            divider: true,
+            label: 'Playground',
+            lead: 'Test przed startem.',
+            text: ['Rozmowa z agentem, zanim porozmawia z pierwszym klientem. Jest w Lyro od pierwszej wersji.'],
+          },
+          {
+            type: 'decisions',
+            divider: true,
+            label: 'Channels',
+            text: 'Live chat, Messenger, Instagram, WhatsApp i e-mail.',
+            items: [
+              { title: 'Kanały w menu, nie w ustawieniach.', text: 'Kanały były wcześniej schowane w Configure. Zaproponowałem wyniesienie ich do menu, żeby od razu było widać, gdzie agent jest dostępny i że można to ustawić.', screens: [`${ly}/channels`], desktop: true },
             ],
           },
           {
             type: 'decisions',
             divider: true,
-            label: 'Kluczowe decyzje',
-            text: 'Sześć decyzji, które najbardziej zmieniły Lyro. Pełne historie są w osobnych case studies.',
+            label: 'Configure',
+            text: 'Ustawienia agenta w trzech zakładkach.',
             items: [
+              { title: 'Trzy zakładki.', list: [
+                'General settings: imię, języki i dostęp do contact properties oraz działów.',
+                'Audiences: zarządzanie grupami odbiorców.',
+                'Copilot: podpowiedzi odpowiedzi dla konsultantów w inboxie i ich źródło, sama wiedza albo także ogólna wiedza modelu.',
+              ], screens: [`${ly}/inbox`], desktop: true },
               { title: 'Jedna wiedza, różni odbiorcy.', text: 'Zamiast osobnych baz wiedzy dla różnych klientów: Audiences, grupy budowane z kanałów i warunków. Baza zostaje jedna, a grupy tylko zawężają, kto widzi dane źródło. Później ten sam mechanizm trafił do Guidance, Procedures i Actions.', screens: ['audiences/add-audience'], desktop: true },
-              { title: '„Oddaj człowiekowi” to nie jeden przycisk.', text: 'Prośba o człowieka o 3 w nocy to inna sytuacja niż w godzinach pracy. Handoff ma dwie warstwy: domyślne zachowanie zależne od tego, czy zespół jest online, i sytuacje szczególne opisane zwykłym językiem.', screens: [`${ly}/handoff`], desktop: true },
-              { title: 'Pytania bez odpowiedzi uczą agenta.', text: 'Zamiast traktować je jako porażkę, zrobiliśmy z nich Suggestions: miejsce do uzupełniania wiedzy, z grupowaniem powtarzających się pytań. Agent sam pokazuje, czego mu brakuje.', widget: 'demo' },
-              { title: 'Agent przedstawia się jak nowa osoba w zespole.', text: 'Onboarding w pierwszej osobie: „I’m joining your team. Set me up in a few minutes.”', screens: ['onboarding/setup'], desktop: true, half: true },
-              { title: 'Profil na samej górze.', text: 'Tożsamość, sposób mówienia i współpraca z ludźmi w jednym miejscu, na górze nawigacji, z podglądem rozmowy. Koncepcja, niewdrożona przed moim odejściem.', screens: [`${ly}/profile`], desktop: true, half: true },
+              { title: 'Profil na samej górze.', text: 'Tożsamość, sposób mówienia i współpraca z ludźmi w jednym miejscu, na górze nawigacji, z podglądem rozmowy. Koncepcja, niewdrożona przed moim odejściem.', screens: [`${ly}/profile`], desktop: true },
+            ],
+          },
+          {
+            type: 'decisions',
+            divider: true,
+            label: 'Cała struktura',
+            items: [
               { title: 'Upraszczać model, nie interfejs.', text: 'Gdy użytkownik widzi pięć rzeczy tam, gdzie jest jedna, poprawki w UI nie pomogą. Po lewej menu z produkcji (stan na listopad 2026), po prawej moja propozycja, niewdrożona przed moim odejściem.', widget: 'menus', list: [
                 'Profile przeniesiony na górę, zaraz pod Hub. Configure znika z menu.',
                 'Guidance, Handoff i Procedures łączą się w Roles: jedno miejsce na to, co agent ma zrobić w danej sytuacji.',
@@ -160,13 +207,6 @@ export const studies: Study[] = [
               ] },
             ],
           },
-          {
-            type: 'text',
-            divider: true,
-            label: 'Lyro dziś',
-            text: ['Proactive roles, które same zaczynają rozmowę, Suggestions z pytaniami bez odpowiedzi i Ask, agent, który pomaga zarządzać wiedzą Lyro.'],
-          },
-          { type: 'gallery', images: [`${ly}/proactive-roles`, `${ly}/suggestions`, `${ly}/ask`] },
           {
             type: 'effect',
             divider: true,
@@ -222,43 +262,90 @@ export const studies: Study[] = [
           },
           { type: 'statement', divider: true, label: 'Goal', text: 'An agent a business trusts and understands: it knows what it can do, how it behaves and what to improve.' },
           {
+            type: 'text',
+            divider: true,
+            label: 'What I designed',
+            lead: 'Over three years in one product.',
+            text: ['In that time Lyro grew from a single feature, answers from the FAQ pulled from the customer’s website, into a full agent platform. There is no way to describe everything, so below I go through the product area by area, in the order of the menu: what each area is and which decisions shaped it. The full stories of the most important changes are in separate case studies. As of November 2026.'],
+          },
+          {
             type: 'decisions',
             divider: true,
-            label: 'How Lyro is built',
-            text: 'Lyro started with a single feature: answers from the FAQ pulled from the customer\'s website. Today it is five areas in the menu, with the Hub at the top showing how the agent performs and suggesting the next step. As of November 2026.',
+            label: 'Hub',
+            text: 'The agent’s home page: it shows how the agent performs and suggests the next step.',
             items: [
-              { title: 'Knowledge: what the agent knows.', text: 'The knowledge the agent answers from.', list: [
+              { title: 'The agent introduces itself like a new teammate.', text: 'Onboarding in the first person: “I’m joining your team. Set me up in a few minutes.”', screens: ['onboarding/setup'], desktop: true },
+            ],
+          },
+          {
+            type: 'decisions',
+            divider: true,
+            label: 'Knowledge',
+            text: 'The knowledge the agent answers from.',
+            items: [
+              { title: 'Where the agent’s knowledge comes from.', text: 'At launch Lyro pulled the FAQ from the customer’s website and turned it into Q&A pairs. Today knowledge has three parts:', list: [
                 'Data sources: Q&As added by hand or saved from the inbox, web pages, PDF and CSV files, and Zendesk.',
                 'Suggestions: questions the agent could not answer, the gaps in knowledge to fill.',
                 'Products: product catalogue sync for businesses that sell online.',
               ], screens: [`${ly}/data-sources`], desktop: true },
-              { title: 'Behavior: how it acts.', text: 'Instructions, rules and connections to other systems.', list: [
+              { title: 'Unanswered questions teach the agent.', text: 'Instead of treating them as failures, we turned them into Suggestions: a place to fill knowledge gaps, with repeated questions grouped together. The agent shows what it is missing.', widget: 'demo' },
+              { title: 'Suggestions.', text: 'Unanswered questions in the panel, ready to be filled in.', screens: [`${ly}/suggestions`], desktop: true, half: true },
+              { title: 'Ask.', text: 'An agent that helps manage Lyro’s knowledge.', screens: [`${ly}/ask`], desktop: true, half: true },
+            ],
+          },
+          {
+            type: 'decisions',
+            divider: true,
+            label: 'Behavior',
+            text: 'Instructions, rules and connections to other systems.',
+            items: [
+              { title: 'Five parts.', list: [
                 'Guidance: communication guidelines, e.g. tone of voice, written as instructions.',
                 'Handoff: rules for handing conversations over to people, and instructions on how to do it.',
                 'Proactive roles: the agent starts a conversation on a set trigger.',
                 'Procedures: detailed step-by-step instructions with conditions based on contact properties, handoffs, Actions and MCP.',
                 'Actions & MCP: connections to external APIs.',
               ], screens: [`${ly}/procedures`], desktop: true },
-              { title: 'Playground: a test before launch.', text: 'A conversation with the agent before it talks to the first customer. Part of Lyro since the first version.' },
-              { title: 'Channels: where it talks.', text: 'Live chat, Messenger, Instagram, WhatsApp and email. Channels used to be tucked away in Configure. I proposed moving them into the menu, so it is clear at a glance where the agent is available and that this can be set.', screens: [`${ly}/channels`], desktop: true },
-              { title: 'Configure: settings.', text: 'Three tabs.', list: [
-                'General settings: name, languages and access to contact properties and departments.',
-                'Audiences: managing audience groups.',
-                'Copilot: reply suggestions for human agents in the inbox, and their source: knowledge only or also the model\'s general knowledge.',
-              ], screens: [`${ly}/inbox`], desktop: true },
+              { title: '“Hand over to a human” is not one button.', text: 'Asking for a human at 3 a.m. is a different situation than during working hours. Handoff has two layers: a default that depends on whether the team is online, and special situations described in plain language.', screens: [`${ly}/handoff`], desktop: true },
+              { title: 'The agent starts the conversation.', text: 'Proactive roles: the agent speaks first when a set trigger occurs.', screens: [`${ly}/proactive-roles`], desktop: true },
+            ],
+          },
+          {
+            type: 'text',
+            divider: true,
+            label: 'Playground',
+            lead: 'A test before launch.',
+            text: ['A conversation with the agent before it talks to the first customer. Part of Lyro since the first version.'],
+          },
+          {
+            type: 'decisions',
+            divider: true,
+            label: 'Channels',
+            text: 'Live chat, Messenger, Instagram, WhatsApp and email.',
+            items: [
+              { title: 'Channels in the menu, not in settings.', text: 'Channels used to be tucked away in Configure. I proposed moving them into the menu, so it is clear at a glance where the agent is available and that this can be set.', screens: [`${ly}/channels`], desktop: true },
             ],
           },
           {
             type: 'decisions',
             divider: true,
-            label: 'Key decisions',
-            text: 'Six decisions that changed Lyro the most. The full stories are in separate case studies.',
+            label: 'Configure',
+            text: 'The agent’s settings in three tabs.',
             items: [
+              { title: 'Three tabs.', list: [
+                'General settings: name, languages and access to contact properties and departments.',
+                'Audiences: managing audience groups.',
+                'Copilot: reply suggestions for human agents in the inbox, and their source: knowledge only or also the model’s general knowledge.',
+              ], screens: [`${ly}/inbox`], desktop: true },
               { title: 'One knowledge base, different audiences.', text: 'Instead of separate knowledge bases for different customers: Audiences, groups built from channels and conditions. The knowledge stays in one place, and groups only narrow down who sees a source. The same mechanism later went into Guidance, Procedures and Actions.', screens: ['audiences/add-audience'], desktop: true },
-              { title: '“Hand over to a human” is not one button.', text: 'Asking for a human at 3 a.m. is a different situation than during working hours. Handoff has two layers: a default that depends on whether the team is online, and special situations described in plain language.', screens: [`${ly}/handoff`], desktop: true },
-              { title: 'Unanswered questions teach the agent.', text: 'Instead of treating them as failures, we turned them into Suggestions: a place to fill knowledge gaps, with repeated questions grouped together. The agent shows what it is missing.', widget: 'demo' },
-              { title: 'The agent introduces itself like a new teammate.', text: 'Onboarding in the first person: “I’m joining your team. Set me up in a few minutes.”', screens: ['onboarding/setup'], desktop: true, half: true },
-              { title: 'The profile at the very top.', text: 'Identity, tone of voice and how it works with people in one place, at the top of the navigation, with a conversation preview. A concept, not shipped before I left.', screens: [`${ly}/profile`], desktop: true, half: true },
+              { title: 'The profile at the very top.', text: 'Identity, tone of voice and how it works with people in one place, at the top of the navigation, with a conversation preview. A concept, not shipped before I left.', screens: [`${ly}/profile`], desktop: true },
+            ],
+          },
+          {
+            type: 'decisions',
+            divider: true,
+            label: 'The whole structure',
+            items: [
               { title: 'Simplify the model, not the interface.', text: 'When users see five things where there is one, UI fixes will not help. On the left, the menu in production as of November 2026; on the right, my proposal, not shipped before I left.', widget: 'menus', list: [
                 'Profile moves to the top, right below Hub. Configure leaves the menu.',
                 'Guidance, Handoff and Procedures merge into Roles: one place for what the agent should do in a given situation.',
@@ -268,13 +355,6 @@ export const studies: Study[] = [
               ] },
             ],
           },
-          {
-            type: 'text',
-            divider: true,
-            label: 'Lyro today',
-            text: ['Proactive roles that start conversations on their own, Suggestions with unanswered questions, and Ask, an agent that helps manage Lyro’s knowledge.'],
-          },
-          { type: 'gallery', images: [`${ly}/proactive-roles`, `${ly}/suggestions`, `${ly}/ask`] },
           {
             type: 'effect',
             divider: true,

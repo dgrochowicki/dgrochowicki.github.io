@@ -1,7 +1,8 @@
 ---
 /**
- * Menu Lyro: dziś (produkcja) obok propozycji. Kadr w kolorze projektu (--tint), dwa zrzuty po 316 px
- * z podpisem nad każdym. Zastępuje interaktywne zakładki (LyroIA).
+ * Menu Lyro: dziś (produkcja) obok propozycji. Dwie ramki w kolorze projektu (--tint) obok siebie,
+ * w każdej zrzut menu 316 px (przycięty pod linkami), podpis pod ramką (jak w Figure).
+ * Zastąpiło dawne interaktywne zakładki.
  */
 import { Image } from 'astro:assets';
 import { img } from '../../lib/images';
@@ -17,16 +18,17 @@ const items = [
 <div class="menus">
   {items.map((m) => (
     <figure>
+      <div class="frame"><Image src={img(m.key)} alt={m.label} widths={[316, 632]} sizes="316px" loading="lazy" /></div>
       <figcaption>{m.label}</figcaption>
-      <Image src={img(m.key)} alt={m.label} widths={[316, 632]} sizes="316px" loading="lazy" />
     </figure>
   ))}
 </div>
 
 <style>
-  .menus { display: flex; justify-content: center; gap: 40px; padding: 40px 24px 0; border-radius: var(--radius); background: linear-gradient(180deg, var(--tint), color-mix(in srgb, var(--tint) 40%, var(--bg))); overflow: hidden; }
-  figure { margin: 0; width: 316px; display: flex; flex-direction: column; gap: 16px; }
-  figcaption { font: 400 var(--text-m)/var(--text-m-lh) var(--mono); letter-spacing: 0; color: var(--fg-2); min-height: calc(2 * var(--text-m-lh)); }
-  img { display: block; width: 100%; height: auto; border-radius: var(--radius-s) var(--radius-s) 0 0; box-shadow: 0 8px 24px -12px rgb(var(--ink) / 0.25); }
-  @media (max-width: 600px) { .menus { gap: 16px; padding: 24px 16px 0; } figure { width: 50%; } }
+  .menus { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  figure { margin: 0; }
+  .frame { display: flex; justify-content: center; padding: 40px 24px 0; overflow: hidden; border-radius: var(--radius); background: linear-gradient(180deg, var(--tint), color-mix(in srgb, var(--tint) 40%, var(--bg))); }
+  img { display: block; width: 316px; max-width: 100%; height: auto; align-self: flex-start; border-radius: var(--radius-s) var(--radius-s) 0 0; box-shadow: 0 8px 24px -12px rgb(var(--ink) / 0.25); }
+  figcaption { margin-top: 8px; font-size: var(--text-m); line-height: var(--text-m-lh); color: var(--muted); }
+  @media (max-width: 600px) { .menus { gap: 16px; } .frame { padding: 24px 16px 0; } }
 </style>

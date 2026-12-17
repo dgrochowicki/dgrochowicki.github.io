@@ -119,7 +119,7 @@ export const studies: Study[] = [
             label: 'Ewolucja',
             text: 'Cztery etapy, które zmieniały kształt produktu. Napędzali je klienci, nowe możliwości modeli i nowe kanały.',
             items: [
-              { tag: 'Etap 1 · LLM', title: 'Odpowiedzi z wiedzy.', text: 'Lyro odpowiada na podstawie Q&A, stron i plików. Od początku z Playgroundem, w którym można sprawdzić agenta, zanim porozmawia z pierwszym klientem.', screens: [`${ly}/data-sources`], desktop: true },
+              { tag: 'Etap 1 · LLM', title: 'Odpowiedzi z wiedzy.', text: 'Na starcie Lyro pobierało FAQ ze strony klienta i tworzyło z niego pary Q&A. Dziś wiedzę agenta zasila się z kilku źródeł: Q&A dodanych ręcznie albo zapisanych z inboxa, stron internetowych oraz plików PDF i CSV. Od początku z Playgroundem, w którym można sprawdzić agenta, zanim porozmawia z pierwszym klientem.', screens: [`${ly}/data-sources`], desktop: true },
               { tag: 'Etap 2 · Klienci', title: 'Zachowanie i ludzie.', text: 'Guidance i Handoff: klienci chcieli kontrolować nie tylko to, co agent wie, ale też jak się zachowuje i kiedy oddaje rozmowę ludziom. Obok powstał Copilot, który podpowiada odpowiedzi konsultantom w inboxie.', screens: [`${ly}/inbox`], desktop: true },
               { tag: 'Etap 3 · Klienci', title: 'Procedury.', text: 'Procedures krok po kroku i Audiences wspólne dla całego agenta.', screens: [`${ly}/procedures`], desktop: true, half: true },
               { tag: 'Etap 3 · Kanały', title: 'Pięć kanałów.', text: 'Wyjście poza live chat: Messenger, Instagram, WhatsApp i e-mail.', screens: [`${ly}/channels`], desktop: true, half: true },
@@ -213,7 +213,7 @@ export const studies: Study[] = [
             label: 'Evolution',
             text: 'Four stages that changed the shape of the product, driven by customers, new model capabilities and new channels.',
             items: [
-              { tag: 'Stage 1 · LLM', title: 'Answers from knowledge.', text: 'Lyro answers from Q&A, web pages and files. From the start with a Playground to test the agent before it talks to the first customer.', screens: [`${ly}/data-sources`], desktop: true },
+              { tag: 'Stage 1 · LLM', title: 'Answers from knowledge.', text: 'At launch Lyro pulled the FAQ from the customer\'s website and turned it into Q&A pairs. Today the agent\'s knowledge is fed from several sources: Q&As added by hand or saved from the inbox, web pages, and PDF and CSV files. From the start with a Playground to test the agent before it talks to the first customer.', screens: [`${ly}/data-sources`], desktop: true },
               { tag: 'Stage 2 · Customers', title: 'Behaviour and people.', text: 'Guidance and Handoff: customers wanted to control not only what the agent knows, but also how it behaves and when it hands over to people. Alongside came Copilot, which suggests replies to human agents in the inbox.', screens: [`${ly}/inbox`], desktop: true },
               { tag: 'Stage 3 · Customers', title: 'Procedures.', text: 'Step-by-step Procedures and Audiences shared across the whole agent.', screens: [`${ly}/procedures`], desktop: true, half: true },
               { tag: 'Stage 3 · Channels', title: 'Five channels.', text: 'Beyond live chat: Messenger, Instagram, WhatsApp and email.', screens: [`${ly}/channels`], desktop: true, half: true },

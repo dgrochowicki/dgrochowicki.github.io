@@ -90,7 +90,7 @@ export const studies: Study[] = [
             label: 'Kontekst i background',
             lead: 'Pierwszy agent AI w Tidio.',
             text: [
-              'Tidio to platforma do obsługi klienta, z której korzysta ponad 300 tys. firm. Lyro był pierwszym konwersacyjnym agentem AI w firmie i najszybciej rosnącym produktem w jej historii. Rozmawia z klientami w imieniu firmy: odpowiada na podstawie dodanej wiedzy i instrukcji, a gdy trzeba, oddaje rozmowę ludziom.',
+              'Tidio to platforma do obsługi klienta, z której korzysta ponad 300 tys. firm. Automatyzację obsługi klienta rozwijaliśmy tam na chatbotach, aż przyszła rewolucja: pojawiły się pierwsze duże modele językowe. Lyro był odpowiedzią na tę zmianę, pierwszym konwersacyjnym agentem AI w firmie i najszybciej rosnącym produktem w jej historii. Rozmawia z klientami w imieniu firmy: odpowiada na podstawie dodanej wiedzy i instrukcji, a gdy trzeba, oddaje rozmowę ludziom.',
               'Projektowałem go od pierwszej wersji: strukturę produktu, kolejne funkcje i dane, które mówią, co poprawić.',
             ],
           },
@@ -238,7 +238,7 @@ export const studies: Study[] = [
             label: 'Context and background',
             lead: "Tidio's first AI agent.",
             text: [
-              "Tidio is a customer service platform used by 300K+ businesses. Lyro was the company's first conversational AI agent and the fastest-growing product in its history. It talks to customers on behalf of a business: it answers from the knowledge and instructions it was given and, when needed, hands the conversation over to people.",
+              "Tidio is a customer service platform used by 300K+ businesses. We built customer service automation there on chatbots, until a revolution came: the first large language models. Lyro was the answer to that shift, the company's first conversational AI agent and the fastest-growing product in its history. It talks to customers on behalf of a business: it answers from the knowledge and instructions it was given and, when needed, hands the conversation over to people.",
               'I designed it from the first version: the product structure, the features that followed and the data that shows what to improve.',
             ],
           },

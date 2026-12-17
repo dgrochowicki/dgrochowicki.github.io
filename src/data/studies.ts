@@ -152,7 +152,7 @@ export const studies: Study[] = [
                 { title: 'Procedures', text: 'Rozbudowane instrukcje krok po kroku, z warunkami opartymi na contact properties, handoffami, Actions i MCP.' },
                 { title: 'Actions & MCP', text: 'Połączenia z zewnętrznymi API.' },
               ], screens: [`home/behavior`, `${ly}/handoff`, `${ly}/procedures`], desktop: true, scroll: true },
-              { title: 'Proactive roles: agent zaczyna pierwszy.', text: 'Osobny rodzaj zachowania: zamiast czekać na pytanie, agent sam odzywa się do klienta, gdy zajdzie zadany wyzwalacz.', screens: [`${ly}/proactive-roles`], desktop: true },
+              { title: 'Proactive roles: agent zaczyna pierwszy.', text: 'Osobny rodzaj zachowania: zamiast czekać na pytanie, agent sam odzywa się do klienta, gdy zajdzie zadany wyzwalacz.', screens: [`${ly}/proactive-roles`, `${ly}/proactive-editor`], desktop: true, scroll: true },
             ],
           },
           {
@@ -290,7 +290,7 @@ export const studies: Study[] = [
                 { title: 'Procedures', text: 'Detailed step-by-step instructions with conditions based on contact properties, handoffs, Actions and MCP.' },
                 { title: 'Actions & MCP', text: 'Connections to external APIs.' },
               ], screens: [`home/behavior`, `${ly}/handoff`, `${ly}/procedures`], desktop: true, scroll: true },
-              { title: 'Proactive roles: the agent goes first.', text: 'A different kind of behaviour: instead of waiting for a question, the agent reaches out to the customer when a set trigger occurs.', screens: [`${ly}/proactive-roles`], desktop: true },
+              { title: 'Proactive roles: the agent goes first.', text: 'A different kind of behaviour: instead of waiting for a question, the agent reaches out to the customer when a set trigger occurs.', screens: [`${ly}/proactive-roles`, `${ly}/proactive-editor`], desktop: true, scroll: true },
             ],
           },
           {

@@ -145,6 +145,7 @@ ul, ol { margin: 0; padding: 0; }
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   height: var(--control-h); padding: 0 20px; border-radius: 999px; border: 1px solid var(--line-control);
   font-weight: 600; font-size: var(--text-m); line-height: var(--text-m-lh); text-decoration: none; color: var(--fg-1); transition: .15s;
+  white-space: nowrap; overflow: hidden; /* znaki ASCII przy hoverze są szersze od liter: napis nie łamie się i nie wychodzi poza przycisk */
 }
 /* Mały przycisk (EN, motyw, powrót): jeden komponent w headerze, stopce i case study */
 .btn-s {

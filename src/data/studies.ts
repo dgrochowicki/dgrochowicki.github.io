@@ -178,7 +178,7 @@ export const studies: Study[] = [
             divider: true,
             label: 'Configure',
             items: [
-              { title: 'General settings', text: 'Imię, języki i dostęp do contact properties oraz działów.' },
+              { title: 'General settings', text: 'Imię, języki i dostęp do contact properties oraz departamentów.' },
               { title: 'Audiences', text: 'Zarządzanie grupami odbiorców. Zamiast osobnych baz wiedzy dla różnych klientów: grupy budowane z kanałów i warunków. Baza zostaje jedna, a grupy tylko zawężają, kto widzi dane źródło. Później ten sam mechanizm trafił do Guidance, Procedures i Actions.' },
               { title: 'Copilot', text: 'Podpowiedzi odpowiedzi dla konsultantów w inboxie i ich źródło: sama wiedza albo także ogólna wiedza modelu.' },
             ],

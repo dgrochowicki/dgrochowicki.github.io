@@ -14,7 +14,7 @@ export function getStaticPaths() {
     ...studies.map((item) => ({ params: { slug: item.slug }, props: { kind: 'study' as const, item } })),
     // Projekt z nowym case study (studies.ts) nie dostaje już starej strony galerii
     ...projectPages.filter((p) => !studies.some((s) => s.slug === p.slug)).map((item) => ({ params: { slug: item.slug }, props: { kind: 'project' as const, item } })),
-    { params: { slug: essay.slug }, props: { kind: 'essay' as const, item: essay } },
+    // Esej ukryty (17.12.2026): treść przeniesiona do case'a Lyro, plik zostaje w src/data/essay.ts
   ];
 }
 const { kind, item } = Astro.props as any;

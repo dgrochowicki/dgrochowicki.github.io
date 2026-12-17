@@ -31,7 +31,8 @@ const meta = [
   ...(c.team ? [{ title: t.team, text: c.team.join(', ') }] : c.teamNote ? [{ title: t.team, text: c.teamNote }] : []),
   ...(c.year ? [{ title: pl ? 'Data' : 'Date', text: c.year }] : []),
 ];
-const lessonIdx = essay.content[lang].lessons.findIndex((l) => l.cases?.includes(item.slug));
+// Esej ukryty: bez linku pod Wnioskiem. Żeby przywrócić, zamień -1 z powrotem na wyszukiwanie lekcji.
+const lessonIdx: number = -1; // essay.content[lang].lessons.findIndex((l) => l.cases?.includes(item.slug));
 const relLesson = lessonIdx >= 0 ? essay.content[lang].lessons[lessonIdx] : undefined;
 const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(max-width: 1248px) 100vw, 1200px');
 ---

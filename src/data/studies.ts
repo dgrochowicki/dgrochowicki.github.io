@@ -90,7 +90,7 @@ export const studies: Study[] = [
             label: 'Kontekst i background',
             lead: 'Pierwszy agent AI w Tidio.',
             text: [
-              'Tidio to platforma do obsługi klienta, z której korzysta ponad 300 tys. firm. Automatyzację obsługi klienta rozwijaliśmy tam na chatbotach, aż przyszła rewolucja: pojawiły się pierwsze duże modele językowe. Lyro był odpowiedzią na tę zmianę, pierwszym konwersacyjnym agentem AI w firmie i najszybciej rosnącym produktem w jej historii. Rozmawia z klientami w imieniu firmy: odpowiada na podstawie dodanej wiedzy i instrukcji, a gdy trzeba, oddaje rozmowę ludziom.',
+              'Tidio to platforma do obsługi klienta, z której korzysta ponad 300 tys. firm. Wcześniej automatyzowaliśmy obsługę klienta za pomocą chatbotów. Potem nadeszła rewolucja: pojawiły się pierwsze duże modele językowe. Lyro był odpowiedzią na tę zmianę, pierwszym konwersacyjnym agentem AI w firmie i najszybciej rosnącym produktem w jej historii. Rozmawia z klientami w imieniu firmy: odpowiada na podstawie dodanej wiedzy i instrukcji, a gdy trzeba, oddaje rozmowę ludziom.',
               'Projektowałem go od pierwszej wersji: strukturę produktu, kolejne funkcje i dane, które mówią, co poprawić.',
             ],
           },

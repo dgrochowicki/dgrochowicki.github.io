@@ -135,10 +135,9 @@ export const studies: Study[] = [
             label: 'Knowledge',
             text: 'Miejsce, w którym gromadzi się to, co Lyro wie. Na początku Lyro pobierało FAQ ze strony klienta i tworzyło z niego pary Q&A. Dziś użytkownik dodaje wiedzę z różnych źródeł, sprawdza w Suggestions, czego Lyro nie wiedział, i uzupełnia te braki. W Products agent zna zsynchronizowany katalog produktów, co przydaje się firmom, które sprzedają online.',
             items: [
-              { title: 'Data sources: źródła wiedzy.', text: 'Wszystko, z czego agent odpowiada, w jednej tabeli: Q&A dodane ręcznie albo zapisane z inboxa, strony internetowe, pliki PDF i CSV oraz Zendesk. Przy każdym źródle widać, czy korzysta z niego Lyro, czy Copilot, i dla jakiej grupy odbiorców jest dostępne.', screens: [`${ly}/data-sources`], desktop: true, scroll: true },
+              { title: 'Data sources: źródła wiedzy.', text: 'Wszystko, z czego agent odpowiada, w jednej tabeli: Q&A dodane ręcznie albo zapisane z inboxa, strony internetowe, pliki PDF i CSV oraz Zendesk. Przy każdym źródle widać, czy korzysta z niego Lyro, czy Copilot, i dla jakiej grupy odbiorców jest dostępne. Przycisk Ask otwiera agenta, który pomaga zarządzać tą wiedzą.', screens: [`${ly}/data-sources`, `${ly}/ask`], desktop: true, scroll: true },
               { title: 'Suggestions: czego Lyro nie wiedział.', text: 'Pytania, na które agent nie znał odpowiedzi, z grupowaniem tych, które się powtarzają. Z każdej sugestii można od razu dodać brakującą wiedzę.', screens: [`${ly}/suggestions`], desktop: true, scroll: true },
               { title: 'Pytania bez odpowiedzi uczą agenta.', text: 'Zamiast traktować je jako porażkę, zrobiliśmy z nich Suggestions: miejsce do uzupełniania wiedzy, z grupowaniem powtarzających się pytań. Agent sam pokazuje, czego mu brakuje.', widget: 'demo' },
-              { title: 'Ask.', text: 'Agent, który pomaga zarządzać wiedzą Lyro.', screens: [`${ly}/ask`], desktop: true },
             ],
           },
           {
@@ -279,10 +278,9 @@ export const studies: Study[] = [
             label: 'Knowledge',
             text: 'The place that holds what Lyro knows. At first Lyro pulled the FAQ from the customer’s website and turned it into Q&A pairs. Today users add knowledge from different sources, check in Suggestions what Lyro did not know, and fill those gaps. In Products the agent knows the synced product catalogue, which helps businesses that sell online.',
             items: [
-              { title: 'Data sources: where knowledge comes from.', text: 'Everything the agent answers from, in one table: Q&As added by hand or saved from the inbox, web pages, PDF and CSV files, and Zendesk. Each source shows whether Lyro or Copilot uses it, and which audience it is available to.', screens: [`${ly}/data-sources`], desktop: true, scroll: true },
+              { title: 'Data sources: where knowledge comes from.', text: 'Everything the agent answers from, in one table: Q&As added by hand or saved from the inbox, web pages, PDF and CSV files, and Zendesk. Each source shows whether Lyro or Copilot uses it, and which audience it is available to. The Ask button opens an agent that helps manage this knowledge.', screens: [`${ly}/data-sources`, `${ly}/ask`], desktop: true, scroll: true },
               { title: 'Suggestions: what Lyro did not know.', text: 'Questions the agent could not answer, with repeated ones grouped together. Missing knowledge can be added straight from each suggestion.', screens: [`${ly}/suggestions`], desktop: true, scroll: true },
               { title: 'Unanswered questions teach the agent.', text: 'Instead of treating them as failures, we turned them into Suggestions: a place to fill knowledge gaps, with repeated questions grouped together. The agent shows what it is missing.', widget: 'demo' },
-              { title: 'Ask.', text: 'An agent that helps manage Lyro’s knowledge.', screens: [`${ly}/ask`], desktop: true },
             ],
           },
           {

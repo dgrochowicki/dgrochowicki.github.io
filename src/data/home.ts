@@ -123,7 +123,7 @@ export const tidioCases: { slug?: string; image: string; title: L10n }[] = [
   { slug: 'lyro-knowledge', image: 'knowledge/after', title: { pl: 'Knowledge', en: 'Knowledge' } },
   { image: 'home/behavior', title: { pl: 'Behavior, Procedures', en: 'Behavior, Procedures' } },
   { slug: 'lyro-onboarding', image: 'onboarding/setup', title: { pl: 'Onboarding', en: 'Onboarding' } },
-  { slug: 'lyro-agent-profile', image: 'agent-profile/profile', title: { pl: 'Profile', en: 'Profile' } },
+  { slug: 'lyro-agent-profile', image: 'studies/lyro/profile', title: { pl: 'Profile', en: 'Profile' } },
   { slug: 'lyro-audiences', image: 'audiences/configure', title: { pl: 'Audiences', en: 'Audiences' } },
 ];
 

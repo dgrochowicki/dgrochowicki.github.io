@@ -481,7 +481,7 @@ export const cases: CaseStudy[] = [
   // ───────────────────────────── 03 AGENT PROFILE
   {
     slug: 'lyro-agent-profile',
-    cover: 'agent-profile/profile',
+    cover: 'studies/lyro/profile',
     content: {
       pl: {
         label: 'Tidio · Lyro AI Agent',

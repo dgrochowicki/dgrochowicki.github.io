@@ -77,7 +77,7 @@ export const studies: Study[] = [
       pl: {
         label: 'SaaS B2B · AI',
         title: 'Lyro: agent AI od pierwszej wersji do pełnoprawnego członka zespołu supportu.',
-        summary: 'Lyro zaczynał jako agent, który odpowiada na pytania z bazy wiedzy. Dziś to platforma: wiedza, zachowanie, kanały i dane. Projektowałem go od pierwszej wersji przez ponad trzy lata.',
+        summary: 'Lyro zaczynał jako agent, który odpowiada na pytania z bazy wiedzy. Dziś to pełnoprawny członek zespołu supportu: ma wiedzę, zasady zachowania, kanały i dane o skuteczności. Projektowałem go od pierwszej wersji przez ponad trzy lata.',
         meta: [
           { title: 'Rola', text: 'Product designer, UX/UI' },
           { title: 'Zespół', text: 'PM, EM, QA, 3 BE, do 4 FE' },
@@ -118,7 +118,7 @@ export const studies: Study[] = [
             divider: true,
             label: 'Co projektowałem',
             lead: 'Ponad trzy lata w jednym produkcie.',
-            text: ['Przez ten czas Lyro urósł z jednej funkcji, odpowiedzi z FAQ pobranego ze strony klienta, do pełnej platformy agenta. Nie da się opisać wszystkiego, więc poniżej idę po obszarach produktu, tak jak układa je menu: czym jest dany obszar i jakie decyzje go ukształtowały. Pełne historie najważniejszych zmian są w osobnych case studies. Stan na listopad 2026.'],
+            text: ['Przez ten czas Lyro urósł z jednej funkcji, odpowiedzi z FAQ pobranego ze strony klienta, do agenta, który działa jak członek zespołu. Nie da się opisać wszystkiego, więc poniżej idę po obszarach produktu, tak jak układa je menu: czym jest dany obszar i jakie decyzje go ukształtowały. Pełne historie najważniejszych zmian są w osobnych case studies. Stan na listopad 2026.'],
           },
           {
             type: 'decisions',
@@ -133,7 +133,7 @@ export const studies: Study[] = [
             type: 'decisions',
             divider: true,
             label: 'Knowledge',
-            text: 'Miejsce, w którym gromadzi się to, co Lyro wie. Na początku Lyro pobierało FAQ ze strony klienta i tworzyło z niego pary Q&A. Dziś użytkownik dodaje wiedzę z różnych źródeł, sprawdza w Suggestions, czego Lyro nie wiedział, i uzupełnia te braki. W Products agent zna zsynchronizowany katalog produktów, co przydaje się firmom, które sprzedają online.',
+            text: 'Miejsce, w którym gromadzi się to, co Lyro wie. Na początku Lyro pobierało FAQ ze strony klienta i tworzyło z niego pary Q&A. Dziś użytkownik dodaje wiedzę z różnych źródeł, sprawdza w Suggestions, czego Lyro nie wiedział, i uzupełnia te braki.',
             items: [
               { title: 'Data sources', text: 'Źródła wiedzy. Wszystko, z czego agent odpowiada, w jednej tabeli: Q&A dodane ręcznie albo zapisane z inboxa, strony internetowe, pliki PDF i CSV oraz Zendesk. Przy każdym źródle widać, czy korzysta z niego Lyro, czy Copilot, i dla jakiej grupy odbiorców jest dostępne. Przycisk Ask otwiera agenta, który pomaga zarządzać tą wiedzą.', screens: [`${ly}/data-sources`, `${ly}/add-knowledge`, `${ly}/ask-start`, `${ly}/ask`], desktop: true, scroll: true },
               { title: 'Suggestions', text: 'Czego Lyro nie wiedział. Pytania, na które agent nie znał odpowiedzi, z grupowaniem tych, które się powtarzają. Z każdej sugestii można od razu dodać brakującą wiedzę.', screens: [`${ly}/suggestions`, `${ly}/suggestions-review`], desktop: true, scroll: true },
@@ -218,7 +218,7 @@ export const studies: Study[] = [
       en: {
         label: 'B2B SaaS · AI',
         title: 'Lyro: an AI agent from its first version to a full member of the support team.',
-        summary: 'Lyro started as an agent that answers questions from a knowledge base. Today it is a platform: knowledge, behaviour, channels and data. I designed it for over three years, starting with the first version.',
+        summary: 'Lyro started as an agent that answers questions from a knowledge base. Today it is a full member of the support team: it has knowledge, rules of behaviour, channels and data on how well it performs. I designed it for over three years, starting with the first version.',
         meta: [
           { title: 'Role', text: 'Product designer, UX/UI' },
           { title: 'Team', text: 'PM, EM, QA, 3 BE, up to 4 FE' },
@@ -259,7 +259,7 @@ export const studies: Study[] = [
             divider: true,
             label: 'What I designed',
             lead: 'Over three years in one product.',
-            text: ['In that time Lyro grew from a single feature, answers from the FAQ pulled from the customer’s website, into a full agent platform. There is no way to describe everything, so below I go through the product area by area, in the order of the menu: what each area is and which decisions shaped it. The full stories of the most important changes are in separate case studies. As of November 2026.'],
+            text: ['In that time Lyro grew from a single feature, answers from the FAQ pulled from the customer’s website, into an agent that works like a member of the team. There is no way to describe everything, so below I go through the product area by area, in the order of the menu: what each area is and which decisions shaped it. The full stories of the most important changes are in separate case studies. As of November 2026.'],
           },
           {
             type: 'decisions',
@@ -274,7 +274,7 @@ export const studies: Study[] = [
             type: 'decisions',
             divider: true,
             label: 'Knowledge',
-            text: 'The place that holds what Lyro knows. At first Lyro pulled the FAQ from the customer’s website and turned it into Q&A pairs. Today users add knowledge from different sources, check in Suggestions what Lyro did not know, and fill those gaps. In Products the agent knows the synced product catalogue, which helps businesses that sell online.',
+            text: 'The place that holds what Lyro knows. At first Lyro pulled the FAQ from the customer’s website and turned it into Q&A pairs. Today users add knowledge from different sources, check in Suggestions what Lyro did not know, and fill those gaps.',
             items: [
               { title: 'Data sources', text: 'Where knowledge comes from. Everything the agent answers from, in one table: Q&As added by hand or saved from the inbox, web pages, PDF and CSV files, and Zendesk. Each source shows whether Lyro or Copilot uses it, and which audience it is available to. The Ask button opens an agent that helps manage this knowledge.', screens: [`${ly}/data-sources`, `${ly}/add-knowledge`, `${ly}/ask-start`, `${ly}/ask`], desktop: true, scroll: true },
               { title: 'Suggestions', text: 'What Lyro did not know. Questions the agent could not answer, with repeated ones grouped together. Missing knowledge can be added straight from each suggestion.', screens: [`${ly}/suggestions`, `${ly}/suggestions-review`], desktop: true, scroll: true },

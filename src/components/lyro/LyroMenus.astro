@@ -1,0 +1,32 @@
+---
+/**
+ * Menu Lyro: dziś (produkcja) obok propozycji. Kadr w kolorze projektu (--tint), dwa zrzuty po 316 px
+ * z podpisem nad każdym. Zastępuje interaktywne zakładki (LyroIA).
+ */
+import { Image } from 'astro:assets';
+import { img } from '../../lib/images';
+import type { Lang } from '../../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const pl = lang === 'pl';
+const items = [
+  { key: 'studies/lyro/menu-before', label: pl ? 'Dziś: menu na produkcji' : 'Today: the menu in production' },
+  { key: 'studies/lyro/menu-after', label: pl ? 'Propozycja: kierunek, który zostawiłem zespołowi' : 'Proposal: the direction I left with the team' },
+];
+---
+<div class="menus">
+  {items.map((m) => (
+    <figure>
+      <figcaption>{m.label}</figcaption>
+      <Image src={img(m.key)} alt={m.label} widths={[316, 632]} sizes="316px" loading="lazy" />
+    </figure>
+  ))}
+</div>
+
+<style>
+  .menus { display: flex; justify-content: center; gap: 40px; padding: 40px 24px 0; border-radius: var(--radius); background: linear-gradient(180deg, var(--tint), color-mix(in srgb, var(--tint) 40%, var(--bg))); overflow: hidden; }
+  figure { margin: 0; width: 316px; display: flex; flex-direction: column; gap: 16px; }
+  figcaption { font: 400 var(--text-m)/var(--text-m-lh) var(--mono); letter-spacing: 0; color: var(--fg-2); min-height: calc(2 * var(--text-m-lh)); }
+  img { display: block; width: 100%; height: auto; border-radius: var(--radius-s) var(--radius-s) 0 0; box-shadow: 0 8px 24px -12px rgb(var(--ink) / 0.25); }
+  @media (max-width: 600px) { .menus { gap: 16px; padding: 24px 16px 0; } figure { width: 50%; } }
+</style>

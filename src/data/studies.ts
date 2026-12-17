@@ -23,7 +23,7 @@ import type { L10n } from '../lib/i18n';
 export type Review = { author: string; stars: number; text: string; col: number };
 
 /** Decyzja: kadr z ekranami, opcjonalnie galeria pod nim (24 px), opcjonalnie tytuł | opis; half = dwie obok siebie */
-export type Decision = { /** Przesuwany rząd ekranów (Screens scroll) */ scroll?: boolean; /** Mała etykieta nad tytułem (np. „Etap 1 · LLM”) */ tag?: string; title?: string; text?: string; /** Moduł interaktywny zamiast obrazu */ widget?: 'demo' | 'ia'; screens?: string[]; /** Zrzuty panelu (desktop) zamiast ekranów telefonu */ desktop?: boolean; gallery?: { images: string[]; caption?: string }; half?: boolean };
+export type Decision = { /** Przesuwany rząd ekranów (Screens scroll) */ scroll?: boolean; /** Mała etykieta nad tytułem (np. „Etap 1 · LLM”) */ tag?: string; title?: string; text?: string; /** Lista pod opisem (np. co się zmieniło) */ list?: string[]; /** Moduł zamiast obrazu: demo Suggestions, menu przed/po */ widget?: 'demo' | 'menus'; screens?: string[]; /** Zrzuty panelu (desktop) zamiast ekranów telefonu */ desktop?: boolean; gallery?: { images: string[]; caption?: string }; half?: boolean };
 
 export type Block = { divider?: boolean; /** Doklejony do poprzedniego bloku: bez linii, odstęp 64 zamiast 80 + 80 */ joined?: boolean } & (
   | { type: 'text'; label: string; lead?: string; text: string[] }
@@ -138,7 +138,13 @@ export const studies: Study[] = [
               { title: 'Pytania bez odpowiedzi uczą agenta.', text: 'Zamiast traktować je jako porażkę, zrobiliśmy z nich Suggestions: miejsce do uzupełniania wiedzy, z grupowaniem powtarzających się pytań. Agent sam pokazuje, czego mu brakuje.', widget: 'demo' },
               { title: 'Agent przedstawia się jak nowa osoba w zespole.', text: 'Onboarding w pierwszej osobie: „I’m joining your team. Set me up in a few minutes.”', screens: ['onboarding/setup'], desktop: true, half: true },
               { title: 'Profil na samej górze.', text: 'Tożsamość, sposób mówienia i współpraca z ludźmi w jednym miejscu, na górze nawigacji, z podglądem rozmowy. Koncepcja, niewdrożona przed moim odejściem.', screens: ['agent-profile/profile'], desktop: true, half: true },
-              { title: 'Upraszczać model, nie interfejs.', text: 'Gdy użytkownik widzi pięć rzeczy tam, gdzie jest jedna, poprawki w UI nie pomogą. Przełącz etapy i zobacz, jak zmieniała się nawigacja.', widget: 'ia' },
+              { title: 'Upraszczać model, nie interfejs.', text: 'Gdy użytkownik widzi pięć rzeczy tam, gdzie jest jedna, poprawki w UI nie pomogą. Po lewej menu, które dziś jest na produkcji, po prawej moja propozycja, niewdrożona przed moim odejściem.', widget: 'menus', list: [
+                'Profile przeniesiony na górę, zaraz pod Hub. Configure znika z menu.',
+                'Guidance, Handoff i Procedures łączą się w Roles: jedno miejsce na to, co agent ma zrobić w danej sytuacji.',
+                'Actions & MCP wychodzą z Behavior jako Connectors & MCP, bo integracje nie są zachowaniem agenta.',
+                'Audiences, wcześniej w Configure, trafiają do Connectors & MCP, bo korzysta z nich cały agent.',
+                'Behavior ma dwie pozycje zamiast pięciu.',
+              ] },
             ],
           },
           {
@@ -226,7 +232,13 @@ export const studies: Study[] = [
               { title: 'Unanswered questions teach the agent.', text: 'Instead of treating them as failures, we turned them into Suggestions: a place to fill knowledge gaps, with repeated questions grouped together. The agent shows what it is missing.', widget: 'demo' },
               { title: 'The agent introduces itself like a new teammate.', text: 'Onboarding in the first person: “I’m joining your team. Set me up in a few minutes.”', screens: ['onboarding/setup'], desktop: true, half: true },
               { title: 'The profile at the very top.', text: 'Identity, tone of voice and how it works with people in one place, at the top of the navigation, with a conversation preview. A concept, not shipped before I left.', screens: ['agent-profile/profile'], desktop: true, half: true },
-              { title: 'Simplify the model, not the interface.', text: 'When users see five things where there is one, UI fixes will not help. Switch the stages to see how the navigation changed.', widget: 'ia' },
+              { title: 'Simplify the model, not the interface.', text: 'When users see five things where there is one, UI fixes will not help. On the left, the menu in production today; on the right, my proposal, not shipped before I left.', widget: 'menus', list: [
+                'Profile moves to the top, right below Hub. Configure leaves the menu.',
+                'Guidance, Handoff and Procedures merge into Roles: one place for what the agent should do in a given situation.',
+                'Actions & MCP move out of Behavior as Connectors & MCP, because integrations are not the agent’s behaviour.',
+                'Audiences, previously in Configure, move to Connectors & MCP, because the whole agent uses them.',
+                'Behavior has two items instead of five.',
+              ] },
             ],
           },
           {

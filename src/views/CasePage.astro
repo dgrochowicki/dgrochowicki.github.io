@@ -162,6 +162,8 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
 <style>
   /* Kolor kadru okładki: jak w case'ie Lyro */
   [data-study='tidio'] { --tint: #e0e7ff; }
+  /* Zrzuty z aplikacji: niebieskie tło jak kadry w case'ie Lyro; materiały robocze (proces) zostają na szarym */
+  .imgs:not(.process) :global(.stage a) { background: linear-gradient(180deg, var(--tint), color-mix(in srgb, var(--tint) 20%, transparent)); }
 
   /* Bloki jak w nowym szablonie: 80 u góry i u dołu, linia na szerokość treści; doklejony blok 64 bez linii */
   .block { position: relative; padding-top: var(--space-section); padding-bottom: var(--space-section); }

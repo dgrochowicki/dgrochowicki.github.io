@@ -482,7 +482,7 @@ export const cases: CaseStudy[] = [
       pl: {
         label: 'Tidio · Lyro AI Agent',
         cardLine: 'Nawigacja · Model mentalny',
-        title: 'Profil agenta zamiast zakładek ustawień',
+        title: 'Profil agenta na górze nawigacji',
         summary: 'Przebudowa modelu mentalnego Lyro i nawigacji: ustawienia ułożone wokół tego, kim jest agent i jak pracuje z zespołem.',
         role: 'Product Designer',
         scope: ['Analiza', 'Model nawigacji', 'Prototypy HTML', 'UI', 'Testy z użytkownikami'],
@@ -553,7 +553,7 @@ export const cases: CaseStudy[] = [
       en: {
         label: 'Tidio · Lyro AI Agent',
         cardLine: 'Navigation · Mental model',
-        title: 'An agent profile instead of settings tabs',
+        title: 'The agent profile at the top of the navigation',
         summary: "Rebuilding Lyro's mental model and navigation: settings organised around who the agent is and how it works with the team.",
         role: 'Product Designer',
         scope: ['Analysis', 'Navigation model', 'HTML prototypes', 'UI', 'User testing'],

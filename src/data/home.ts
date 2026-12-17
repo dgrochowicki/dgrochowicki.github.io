@@ -112,8 +112,8 @@ export const featured: Featured[] = [
     image: 'home/child-reward',
     frame: 'cover',
     content: {
-      pl: { meta: 'Smyk · 2020', title: 'Child Reward: aplikacja mobilna do obowiązków, rutyn i nagród dla dzieci', tags: 'iOS, Android · 100K+ pobrań · 4,5 w Google Play · 4,7 w App Store' },
-      en: { meta: 'Smyk · 2020', title: 'Child Reward: a mobile app for chores, routines and rewards for kids', tags: 'iOS, Android · 100K+ downloads · 4.5 on Google Play · 4.7 on the App Store' },
+      pl: { meta: 'Smyk · 2019', title: 'Child Reward: aplikacja mobilna do obowiązków, rutyn i nagród dla dzieci', tags: 'iOS, Android · 100K+ pobrań · 4,6 w Google Play · 4,7 w App Store' },
+      en: { meta: 'Smyk · 2019', title: 'Child Reward: a mobile app for chores, routines and rewards for kids', tags: 'iOS, Android · 100K+ downloads · 4.6 on Google Play · 4.7 on the App Store' },
     },
   },
 ];

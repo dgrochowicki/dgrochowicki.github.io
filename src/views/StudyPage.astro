@@ -192,9 +192,9 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
   /* Kluczowe decyzje: obraz, pod nim tytuł | opis; half = dwie obok siebie */
   .decisions-head { margin-bottom: var(--space-section); } /* 80: ważny wstęp przed kadrami */
   .decisions { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-block) 24px; }
-  .decisions li { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 12px; }
+  .decisions > li { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 12px; }
   .d-gallery { margin-top: 12px; } /* kadr → galeria 24 (12 + 12) */
-  .decisions li.half { grid-column: auto; }
+  .decisions > li.half { grid-column: auto; }
   .decisions h3.label { margin: 0; }
   .decisions .content { margin: 0; }
   /* Etykieta etapu nad tytułem decyzji */
@@ -240,7 +240,7 @@ const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
 
   @media (max-width: 960px) {
     .decisions { grid-template-columns: 1fr; }
-    .decisions li.half { grid-column: 1 / -1; }
+    .decisions > li.half { grid-column: 1 / -1; }
     .effect { grid-template-columns: 1fr; }
   }
 </style>

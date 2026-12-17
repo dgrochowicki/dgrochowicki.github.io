@@ -190,7 +190,7 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
       </Fragment>
     ))}
 
-    <section class="wrap block has-divider">
+    <section class:list={['wrap', 'block', 'has-divider', { 'lesson-tight': c.goal }]}>
       <div class="row">
         <h2 class="label">{t.lesson}</h2>
         <div class="content">
@@ -207,7 +207,8 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
     </section>
 
     {c.goal && (
-      <section class="wrap block has-divider">
+      /* Efekt pod Wnioskiem: bez linii, razem 80 */
+      <section class="wrap block">
         <div class="row">
           <h2 class="label">{t.effect}</h2>
           <div class="content"><p class="effect-text">{c.effect}</p></div>
@@ -269,6 +270,7 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
   .asides { display: flex; flex-direction: column; gap: 8px; margin-top: 24px; }
   .asides p { margin: 0; }
   .asides strong { font-weight: 600; }
+  .lesson-tight { padding-bottom: 0; }
   .steps { list-style: none; display: flex; flex-direction: column; gap: 24px; }
   .steps.decisions { gap: var(--space-step); }
   .note { margin-top: 24px; padding: 16px 16px; border-left: 4px solid var(--muted); background: var(--bg-soft); border-radius: 0 var(--radius-s) var(--radius-s) 0; font-size: var(--text-m); line-height: var(--text-m-lh); }

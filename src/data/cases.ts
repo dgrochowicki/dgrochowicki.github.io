@@ -480,163 +480,7 @@ export const cases: CaseStudy[] = [
     },
   },
 
-  // ───────────────────────────── 03 AGENT PROFILE
-  {
-    slug: 'lyro-agent-profile',
-    cover: 'studies/lyro/profile',
-    content: {
-      pl: {
-        label: 'Tidio · Lyro AI Agent',
-        cardLine: 'Nawigacja · Model mentalny',
-        title: 'Profile: agent jako członek zespołu',
-        summary: 'Przebudowa modelu mentalnego Lyro i nawigacji: ustawienia ułożone wokół tego, kim jest agent i jak pracuje z zespołem.',
-        role: 'Product Designer',
-        scope: ['Analiza', 'Model nawigacji', 'Prototypy HTML', 'UI', 'Testy z użytkownikami'],
-        team: ['PM', 'EM', 'QA', '2–3 BE', '2–4 FE'],
-        year: '2026',
-        effect: 'Koncepcja trafiła do dalszych planów, ale zakończyłem pracę w Tidio, zanim przyszła kolej na jej wdrożenie.',
-        goal: 'Przewidywalna konfiguracja agenta i mniej zgłoszeń do supportu o to, gdzie są jego ustawienia, bez przebudowy całego backendu.',
-        processImages: ['agent-profile/process-1', 'agent-profile/process-2', 'agent-profile/process-3'],
-        processCaptions: ['Obecna nawigacja, model mentalny i nowa struktura', 'Dokument roboczy (wersja 17): diagnoza i model agenta', 'Ten sam dokument: mapowanie, ryzyka i plan walidacji'],
-        sections: [
-          {
-            title: 'Problem',
-            text: [
-              'Lyro rósł funkcja po funkcji: część ustawień trafiała do Configure, inne do Behavior. Ze zgłoszeń do supportu Tidio wiedzieliśmy, że użytkownicy gubili się w tym, gdzie znajdują się ustawienia agenta. Guidance, Handoff, Procedures, Actions, Audiences, kanały: każda funkcja dokładała własne miejsce w nawigacji, aż model produktu przestał być czytelny zarówno dla nowych, jak i obecnych klientów.',
-            ],
-          },
-          {
-            title: 'Rozwiązanie',
-            text: [
-              'Nowy model ułożony z perspektywy użytkownika i onboardingu: profil agenta, który go przedstawia (nazwa, języki, ton), sposób, w jaki agent współpracuje z ludzkim zespołem, oraz podstawowe ustawienia domyślne, np. handoff. Kolejne wersje sprawdzaliśmy na klikalnych prototypach HTML.',
-            ],
-          },
-          {
-            title: 'Kluczowe decyzje',
-            steps: [
-              {
-                title: 'Profil zamiast zakładek z ustawieniami',
-                text: 'Zamiast zakładek jest profil: tożsamość, powitanie, kontekst firmy (generowany ze strony), język i ton. Copilot przeniesiony poza Lyro, bo to narzędzie dla konsultantów, a nie część agenta.',
-                images: ['agent-profile/profile-edit'],
-                captions: ['Edycja tożsamości agenta'],
-                stage: 'top',
-              },
-              {
-                title: '„How Lyro works with your team” w jednym miejscu',
-                text: 'Kiedy agent odpowiada, kogo pomija (wykluczone audiences) i jak przekazuje rozmowy. Wszystko w jednym miejscu, ale osobno dla live chatu i e-maili. Domyślny handoff działa, gdy klient prosi o człowieka.',
-              },
-              {
-                title: 'Podgląd obok ustawień',
-                text: 'Zmiana powitania, tonu czy języka jest od razu widoczna w podglądzie rozmowy. Użytkownik widzi efekt, zanim agent porozmawia z klientem.',
-                images: ['agent-profile/profile'],
-                captions: ['Profil agenta z podglądem rozmowy'],
-                stage: 'top',
-              },
-            ],
-          },
-          {
-            title: 'Przed i po',
-            compare: {
-              before: {
-                list: [
-                  'Configure z zakładkami General (tożsamość, opis firmy, język, dostęp do danych), Audiences i Copilot: ustawienia zupełnie różnej natury w jednym miejscu',
-                  'To, jak i kiedy agent odpowiada oraz przekazuje rozmowy, było w innych miejscach: Handoff, Channels',
-                ],
-                images: ['agent-profile/configure-full', 'agent-profile/handoff-full'],
-              },
-              after: {
-                list: [
-                  'Kim jest: nazwa, tożsamość AI, powitanie i kontekst firmy generowany ze strony',
-                  'Jak mówi: język domyślny, obsługiwane języki, ton',
-                  'Jak pracuje z zespołem: kiedy odpowiada, wykluczone audiences i domyślny handoff, osobno dla live chatu i e-maili',
-                  'Podgląd rozmowy obok ustawień',
-                  'Copilot przeniesiony poza Lyro',
-                ],
-                images: ['agent-profile/profile-team'],
-              },
-            },
-          },
-        ],
-        lesson: 'Nawigacja to nie lista funkcji, tylko model tego, jak użytkownik rozumie produkt. Warto go projektować od początku, zanim funkcji przybędzie.',
-      },
-      en: {
-        label: 'Tidio · Lyro AI Agent',
-        cardLine: 'Navigation · Mental model',
-        title: 'Profile: the agent as a teammate',
-        summary: "Rebuilding Lyro's mental model and navigation: settings organised around who the agent is and how it works with the team.",
-        role: 'Product Designer',
-        scope: ['Analysis', 'Navigation model', 'HTML prototypes', 'UI', 'User testing'],
-        team: ['PM', 'EM', 'QA', '2–3 BE', '2–4 FE'],
-        year: '2026',
-        effect: 'Planned for a later stage, but I left Tidio before it came up for implementation.',
-        goal: 'Predictable agent configuration and fewer support tickets asking where its settings live, without rebuilding the entire backend.',
-        processImages: ['agent-profile/process-1', 'agent-profile/process-2', 'agent-profile/process-3'],
-        processCaptions: ['Current navigation, mental model and new structure', 'Working doc (version 17): diagnosis and agent model', 'Same doc: mapping, risks and validation plan'],
-        sections: [
-          {
-            title: 'Problem',
-            text: [
-              "Lyro grew feature by feature: some settings landed in Configure, others in Behavior. Support tickets showed that users got lost looking for agent settings. Guidance, Handoff, Procedures, Actions, Audiences, channels: each added its own place in the navigation until the product model was no longer clear to new or existing customers.",
-            ],
-          },
-          {
-            title: 'Solution',
-            text: [
-              'A new model built from the user’s and onboarding perspective: an agent profile that introduces it (name, languages, tone), how the agent works with the human team, and core defaults such as handoff. We validated each version on clickable HTML prototypes.',
-            ],
-          },
-          {
-            title: 'Key decisions',
-            steps: [
-              {
-                title: 'A profile instead of settings tabs',
-                text: 'Instead of tabs, a profile: identity, greeting, company context (generated from the website), language and tone. Copilot moved out of Lyro, because it is a tool for human agents, not part of the AI agent.',
-                images: ['agent-profile/profile-edit'],
-                captions: ['Editing the agent’s identity'],
-                stage: 'top',
-              },
-              {
-                title: '“How Lyro works with your team” in one place',
-                text: 'When the agent responds, whom it skips (excluded audiences) and how it hands over conversations. All in one place, but separately for live chat and email. Default handoff kicks in when a customer asks for a human.',
-              },
-              {
-                title: 'Preview next to settings',
-                text: 'Changing the greeting, tone or language is instantly visible in a conversation preview. Users see the result before the agent talks to a customer.',
-                images: ['agent-profile/profile'],
-                captions: ['Agent profile with conversation preview'],
-                stage: 'top',
-              },
-            ],
-          },
-          {
-            title: 'Before and after',
-            compare: {
-              before: {
-                list: [
-                  'Configure with General (identity, company description, language, data access), Audiences and Copilot tabs: settings of a completely different nature in one place',
-                  'How and when the agent responds and hands over lived elsewhere: Handoff, Channels',
-                ],
-                images: ['agent-profile/configure-full', 'agent-profile/handoff-full'],
-              },
-              after: {
-                list: [
-                  'Who it is: name, AI identity, greeting and company context generated from the website',
-                  'How it talks: default language, supported languages, tone',
-                  'How it works with the team: when it responds, excluded audiences and default handoff, separately for live chat and email',
-                  'Conversation preview next to the settings',
-                  'Copilot moved out of Lyro',
-                ],
-                images: ['agent-profile/profile-team'],
-              },
-            },
-          },
-        ],
-        lesson: 'Navigation isn’t a list of features. It’s a model of how users understand the product. Design it early, before the features pile up.',
-      },
-    },
-  },
-
-  // ───────────────────────────── 04 KNOWLEDGE
+  // ───────────────────────────── 03 KNOWLEDGE
   {
     slug: 'lyro-knowledge',
     cover: 'knowledge/after',
@@ -804,6 +648,162 @@ export const cases: CaseStudy[] = [
           },
         ],
         lesson: 'When users see five things where there is one, the problem isn’t the UI. It’s the model. Simplifying the model simplifies everything built on top of it.',
+      },
+    },
+  },
+
+  // ───────────────────────────── 04 AGENT PROFILE
+  {
+    slug: 'lyro-agent-profile',
+    cover: 'studies/lyro/profile',
+    content: {
+      pl: {
+        label: 'Tidio · Lyro AI Agent',
+        cardLine: 'Nawigacja · Model mentalny',
+        title: 'Profile: agent jako członek zespołu',
+        summary: 'Przebudowa modelu mentalnego Lyro i nawigacji: ustawienia ułożone wokół tego, kim jest agent i jak pracuje z zespołem.',
+        role: 'Product Designer',
+        scope: ['Analiza', 'Model nawigacji', 'Prototypy HTML', 'UI', 'Testy z użytkownikami'],
+        team: ['PM', 'EM', 'QA', '2–3 BE', '2–4 FE'],
+        year: '2026',
+        effect: 'Koncepcja trafiła do dalszych planów, ale zakończyłem pracę w Tidio, zanim przyszła kolej na jej wdrożenie.',
+        goal: 'Przewidywalna konfiguracja agenta i mniej zgłoszeń do supportu o to, gdzie są jego ustawienia, bez przebudowy całego backendu.',
+        processImages: ['agent-profile/process-1', 'agent-profile/process-2', 'agent-profile/process-3'],
+        processCaptions: ['Obecna nawigacja, model mentalny i nowa struktura', 'Dokument roboczy (wersja 17): diagnoza i model agenta', 'Ten sam dokument: mapowanie, ryzyka i plan walidacji'],
+        sections: [
+          {
+            title: 'Problem',
+            text: [
+              'Lyro rósł funkcja po funkcji: część ustawień trafiała do Configure, inne do Behavior. Ze zgłoszeń do supportu Tidio wiedzieliśmy, że użytkownicy gubili się w tym, gdzie znajdują się ustawienia agenta. Guidance, Handoff, Procedures, Actions, Audiences, kanały: każda funkcja dokładała własne miejsce w nawigacji, aż model produktu przestał być czytelny zarówno dla nowych, jak i obecnych klientów.',
+            ],
+          },
+          {
+            title: 'Rozwiązanie',
+            text: [
+              'Nowy model ułożony z perspektywy użytkownika i onboardingu: profil agenta, który go przedstawia (nazwa, języki, ton), sposób, w jaki agent współpracuje z ludzkim zespołem, oraz podstawowe ustawienia domyślne, np. handoff. Kolejne wersje sprawdzaliśmy na klikalnych prototypach HTML.',
+            ],
+          },
+          {
+            title: 'Kluczowe decyzje',
+            steps: [
+              {
+                title: 'Profil zamiast zakładek z ustawieniami',
+                text: 'Zamiast zakładek jest profil: tożsamość, powitanie, kontekst firmy (generowany ze strony), język i ton. Copilot przeniesiony poza Lyro, bo to narzędzie dla konsultantów, a nie część agenta.',
+                images: ['agent-profile/profile-edit'],
+                captions: ['Edycja tożsamości agenta'],
+                stage: 'top',
+              },
+              {
+                title: '„How Lyro works with your team” w jednym miejscu',
+                text: 'Kiedy agent odpowiada, kogo pomija (wykluczone audiences) i jak przekazuje rozmowy. Wszystko w jednym miejscu, ale osobno dla live chatu i e-maili. Domyślny handoff działa, gdy klient prosi o człowieka.',
+              },
+              {
+                title: 'Podgląd obok ustawień',
+                text: 'Zmiana powitania, tonu czy języka jest od razu widoczna w podglądzie rozmowy. Użytkownik widzi efekt, zanim agent porozmawia z klientem.',
+                images: ['agent-profile/profile'],
+                captions: ['Profil agenta z podglądem rozmowy'],
+                stage: 'top',
+              },
+            ],
+          },
+          {
+            title: 'Przed i po',
+            compare: {
+              before: {
+                list: [
+                  'Configure z zakładkami General (tożsamość, opis firmy, język, dostęp do danych), Audiences i Copilot: ustawienia zupełnie różnej natury w jednym miejscu',
+                  'To, jak i kiedy agent odpowiada oraz przekazuje rozmowy, było w innych miejscach: Handoff, Channels',
+                ],
+                images: ['agent-profile/configure-full', 'agent-profile/handoff-full'],
+              },
+              after: {
+                list: [
+                  'Kim jest: nazwa, tożsamość AI, powitanie i kontekst firmy generowany ze strony',
+                  'Jak mówi: język domyślny, obsługiwane języki, ton',
+                  'Jak pracuje z zespołem: kiedy odpowiada, wykluczone audiences i domyślny handoff, osobno dla live chatu i e-maili',
+                  'Podgląd rozmowy obok ustawień',
+                  'Copilot przeniesiony poza Lyro',
+                ],
+                images: ['agent-profile/profile-team'],
+              },
+            },
+          },
+        ],
+        lesson: 'Nawigacja to nie lista funkcji, tylko model tego, jak użytkownik rozumie produkt. Warto go projektować od początku, zanim funkcji przybędzie.',
+      },
+      en: {
+        label: 'Tidio · Lyro AI Agent',
+        cardLine: 'Navigation · Mental model',
+        title: 'Profile: the agent as a teammate',
+        summary: "Rebuilding Lyro's mental model and navigation: settings organised around who the agent is and how it works with the team.",
+        role: 'Product Designer',
+        scope: ['Analysis', 'Navigation model', 'HTML prototypes', 'UI', 'User testing'],
+        team: ['PM', 'EM', 'QA', '2–3 BE', '2–4 FE'],
+        year: '2026',
+        effect: 'Planned for a later stage, but I left Tidio before it came up for implementation.',
+        goal: 'Predictable agent configuration and fewer support tickets asking where its settings live, without rebuilding the entire backend.',
+        processImages: ['agent-profile/process-1', 'agent-profile/process-2', 'agent-profile/process-3'],
+        processCaptions: ['Current navigation, mental model and new structure', 'Working doc (version 17): diagnosis and agent model', 'Same doc: mapping, risks and validation plan'],
+        sections: [
+          {
+            title: 'Problem',
+            text: [
+              "Lyro grew feature by feature: some settings landed in Configure, others in Behavior. Support tickets showed that users got lost looking for agent settings. Guidance, Handoff, Procedures, Actions, Audiences, channels: each added its own place in the navigation until the product model was no longer clear to new or existing customers.",
+            ],
+          },
+          {
+            title: 'Solution',
+            text: [
+              'A new model built from the user’s and onboarding perspective: an agent profile that introduces it (name, languages, tone), how the agent works with the human team, and core defaults such as handoff. We validated each version on clickable HTML prototypes.',
+            ],
+          },
+          {
+            title: 'Key decisions',
+            steps: [
+              {
+                title: 'A profile instead of settings tabs',
+                text: 'Instead of tabs, a profile: identity, greeting, company context (generated from the website), language and tone. Copilot moved out of Lyro, because it is a tool for human agents, not part of the AI agent.',
+                images: ['agent-profile/profile-edit'],
+                captions: ['Editing the agent’s identity'],
+                stage: 'top',
+              },
+              {
+                title: '“How Lyro works with your team” in one place',
+                text: 'When the agent responds, whom it skips (excluded audiences) and how it hands over conversations. All in one place, but separately for live chat and email. Default handoff kicks in when a customer asks for a human.',
+              },
+              {
+                title: 'Preview next to settings',
+                text: 'Changing the greeting, tone or language is instantly visible in a conversation preview. Users see the result before the agent talks to a customer.',
+                images: ['agent-profile/profile'],
+                captions: ['Agent profile with conversation preview'],
+                stage: 'top',
+              },
+            ],
+          },
+          {
+            title: 'Before and after',
+            compare: {
+              before: {
+                list: [
+                  'Configure with General (identity, company description, language, data access), Audiences and Copilot tabs: settings of a completely different nature in one place',
+                  'How and when the agent responds and hands over lived elsewhere: Handoff, Channels',
+                ],
+                images: ['agent-profile/configure-full', 'agent-profile/handoff-full'],
+              },
+              after: {
+                list: [
+                  'Who it is: name, AI identity, greeting and company context generated from the website',
+                  'How it talks: default language, supported languages, tone',
+                  'How it works with the team: when it responds, excluded audiences and default handoff, separately for live chat and email',
+                  'Conversation preview next to the settings',
+                  'Copilot moved out of Lyro',
+                ],
+                images: ['agent-profile/profile-team'],
+              },
+            },
+          },
+        ],
+        lesson: 'Navigation isn’t a list of features. It’s a model of how users understand the product. Design it early, before the features pile up.',
       },
     },
   },

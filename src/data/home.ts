@@ -89,8 +89,8 @@ export const featured: Featured[] = [
   {
     key: 'lyro',
     href: 'portfolio/lyro',
-    image: 'audiences/configure',
-    frame: 'ui',
+    image: 'home/lyro',
+    frame: 'cover',
     content: {
       pl: { meta: 'Tidio · Lyro AI Agent · 2023–2026', title: 'Lyro: agent AI od pierwszej wersji do pełnoprawnego członka zespołu supportu' },
       en: { meta: 'Tidio · Lyro AI Agent · 2023–2026', title: 'Lyro: an AI agent from its first version to a full member of the support team' },

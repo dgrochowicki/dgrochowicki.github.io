@@ -71,8 +71,7 @@ const se = 'studies/sendria';
 export const studies: Study[] = [
   {
     slug: 'lyro',
-    cover: `${ly}/hub`,
-    coverScreens: true,
+    cover: `${ly}/cover`,
     name: 'Lyro AI Agent',
     content: {
       pl: {
@@ -123,7 +122,7 @@ export const studies: Study[] = [
               { tag: 'Etap 1 · LLM', title: 'Odpowiedzi z wiedzy.', text: 'Lyro odpowiada na podstawie Q&A, stron i plików. Od początku z Playgroundem, w którym można sprawdzić agenta, zanim porozmawia z pierwszym klientem.', screens: [`${ly}/data-sources`], desktop: true },
               { tag: 'Etap 2 · Klienci', title: 'Zachowanie i ludzie.', text: 'Guidance i Handoff: klienci chcieli kontrolować nie tylko to, co agent wie, ale też jak się zachowuje i kiedy oddaje rozmowę ludziom. Obok powstał Copilot, który podpowiada odpowiedzi konsultantom w inboxie.', screens: [`${ly}/inbox`], desktop: true },
               { tag: 'Etap 3 · Klienci', title: 'Procedury.', text: 'Procedures krok po kroku i Audiences wspólne dla całego agenta.', screens: [`${ly}/procedures`], desktop: true, half: true },
-              { tag: 'Etap 3 · Kanały', title: 'Pięć kanałów.', text: 'Wyjście poza live chat: Messenger, Instagram, WhatsApp i e-mail.', screens: [`${ly}/channel-email`], desktop: true, half: true },
+              { tag: 'Etap 3 · Kanały', title: 'Pięć kanałów.', text: 'Wyjście poza live chat: Messenger, Instagram, WhatsApp i e-mail.', screens: [`${ly}/channels`], desktop: true, half: true },
               { tag: 'Etap 4 · Dane', title: 'Agent, który mówi, co poprawić.', text: 'Hub i analityka pokazują skuteczność agenta i podpowiadają kolejny krok: które pytania zostały bez odpowiedzi i co poprawić w wiedzy.', screens: [`${ly}/analytics`], desktop: true },
             ],
           },
@@ -134,7 +133,7 @@ export const studies: Study[] = [
             text: 'Sześć decyzji, które najbardziej zmieniły Lyro. Pełne historie są w osobnych case studies.',
             items: [
               { title: 'Jedna wiedza, różni odbiorcy.', text: 'Zamiast osobnych baz wiedzy dla różnych klientów: Audiences, grupy budowane z kanałów i warunków. Baza zostaje jedna, a grupy tylko zawężają, kto widzi dane źródło. Później ten sam mechanizm trafił do Guidance, Procedures i Actions.', screens: ['audiences/add-audience'], desktop: true },
-              { title: '„Oddaj człowiekowi” to nie jeden przycisk.', text: 'Prośba o człowieka o 3 w nocy to inna sytuacja niż w godzinach pracy. Handoff ma dwie warstwy: domyślne zachowanie zależne od tego, czy zespół jest online, i sytuacje szczególne opisane zwykłym językiem.', screens: ['agent-profile/handoff-full'], desktop: true },
+              { title: '„Oddaj człowiekowi” to nie jeden przycisk.', text: 'Prośba o człowieka o 3 w nocy to inna sytuacja niż w godzinach pracy. Handoff ma dwie warstwy: domyślne zachowanie zależne od tego, czy zespół jest online, i sytuacje szczególne opisane zwykłym językiem.', screens: [`${ly}/handoff`], desktop: true },
               { title: 'Pytania bez odpowiedzi uczą agenta.', text: 'Zamiast traktować je jako porażkę, zrobiliśmy z nich Suggestions: miejsce do uzupełniania wiedzy, z grupowaniem powtarzających się pytań. Agent sam pokazuje, czego mu brakuje.', widget: 'demo' },
               { title: 'Agent przedstawia się jak nowa osoba w zespole.', text: 'Onboarding w pierwszej osobie: „I’m joining your team. Set me up in a few minutes.”', screens: ['onboarding/setup'], desktop: true, half: true },
               { title: 'Profil na samej górze.', text: 'Tożsamość, sposób mówienia i współpraca z ludźmi w jednym miejscu, na górze nawigacji, z podglądem rozmowy. Koncepcja, niewdrożona przed moim odejściem.', screens: [`${ly}/profile`], desktop: true, half: true },
@@ -217,7 +216,7 @@ export const studies: Study[] = [
               { tag: 'Stage 1 · LLM', title: 'Answers from knowledge.', text: 'Lyro answers from Q&A, web pages and files. From the start with a Playground to test the agent before it talks to the first customer.', screens: [`${ly}/data-sources`], desktop: true },
               { tag: 'Stage 2 · Customers', title: 'Behaviour and people.', text: 'Guidance and Handoff: customers wanted to control not only what the agent knows, but also how it behaves and when it hands over to people. Alongside came Copilot, which suggests replies to human agents in the inbox.', screens: [`${ly}/inbox`], desktop: true },
               { tag: 'Stage 3 · Customers', title: 'Procedures.', text: 'Step-by-step Procedures and Audiences shared across the whole agent.', screens: [`${ly}/procedures`], desktop: true, half: true },
-              { tag: 'Stage 3 · Channels', title: 'Five channels.', text: 'Beyond live chat: Messenger, Instagram, WhatsApp and email.', screens: [`${ly}/channel-email`], desktop: true, half: true },
+              { tag: 'Stage 3 · Channels', title: 'Five channels.', text: 'Beyond live chat: Messenger, Instagram, WhatsApp and email.', screens: [`${ly}/channels`], desktop: true, half: true },
               { tag: 'Stage 4 · Data', title: 'An agent that tells you what to improve.', text: 'The Hub and analytics show how the agent performs and suggest the next step: which questions went unanswered and what to improve in the knowledge.', screens: [`${ly}/analytics`], desktop: true },
             ],
           },
@@ -228,7 +227,7 @@ export const studies: Study[] = [
             text: 'Six decisions that changed Lyro the most. The full stories are in separate case studies.',
             items: [
               { title: 'One knowledge base, different audiences.', text: 'Instead of separate knowledge bases for different customers: Audiences, groups built from channels and conditions. The knowledge stays in one place, and groups only narrow down who sees a source. The same mechanism later went into Guidance, Procedures and Actions.', screens: ['audiences/add-audience'], desktop: true },
-              { title: '“Hand over to a human” is not one button.', text: 'Asking for a human at 3 a.m. is a different situation than during working hours. Handoff has two layers: a default that depends on whether the team is online, and special situations described in plain language.', screens: ['agent-profile/handoff-full'], desktop: true },
+              { title: '“Hand over to a human” is not one button.', text: 'Asking for a human at 3 a.m. is a different situation than during working hours. Handoff has two layers: a default that depends on whether the team is online, and special situations described in plain language.', screens: [`${ly}/handoff`], desktop: true },
               { title: 'Unanswered questions teach the agent.', text: 'Instead of treating them as failures, we turned them into Suggestions: a place to fill knowledge gaps, with repeated questions grouped together. The agent shows what it is missing.', widget: 'demo' },
               { title: 'The agent introduces itself like a new teammate.', text: 'Onboarding in the first person: “I’m joining your team. Set me up in a few minutes.”', screens: ['onboarding/setup'], desktop: true, half: true },
               { title: 'The profile at the very top.', text: 'Identity, tone of voice and how it works with people in one place, at the top of the navigation, with a conversation preview. A concept, not shipped before I left.', screens: [`${ly}/profile`], desktop: true, half: true },

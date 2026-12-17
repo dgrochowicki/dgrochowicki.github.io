@@ -116,14 +116,28 @@ export const studies: Study[] = [
           {
             type: 'decisions',
             divider: true,
-            label: 'Ewolucja',
-            text: 'Cztery etapy, które zmieniały kształt produktu. Napędzali je klienci, nowe możliwości modeli i nowe kanały.',
+            label: 'Jak zbudowany jest Lyro',
+            text: 'Lyro zaczynał od jednej funkcji: odpowiedzi z FAQ pobranego ze strony klienta. Dziś to pięć obszarów w menu, a Hub na górze pokazuje skuteczność agenta i podpowiada kolejny krok. Stan na listopad 2026.',
             items: [
-              { tag: 'Etap 1 · LLM', title: 'Odpowiedzi z wiedzy.', text: 'Na starcie Lyro pobierało FAQ ze strony klienta i tworzyło z niego pary Q&A. Dziś wiedzę agenta zasila się z kilku źródeł: Q&A dodanych ręcznie albo zapisanych z inboxa, stron internetowych, plików PDF i CSV oraz Zendeska. Od początku z Playgroundem, w którym można sprawdzić agenta, zanim porozmawia z pierwszym klientem.', screens: [`${ly}/data-sources`], desktop: true },
-              { tag: 'Etap 2 · Klienci', title: 'Zachowanie i ludzie.', text: 'Guidance i Handoff: klienci chcieli kontrolować nie tylko to, co agent wie, ale też jak się zachowuje i kiedy oddaje rozmowę ludziom. Obok powstał Copilot, który podpowiada odpowiedzi konsultantom w inboxie.', screens: [`${ly}/inbox`], desktop: true },
-              { tag: 'Etap 3 · Klienci', title: 'Procedury.', text: 'Procedures krok po kroku i Audiences wspólne dla całego agenta.', screens: [`${ly}/procedures`], desktop: true, half: true },
-              { tag: 'Etap 3 · Kanały', title: 'Pięć kanałów.', text: 'Wyjście poza live chat: Messenger, Instagram, WhatsApp i e-mail.', screens: [`${ly}/channels`], desktop: true, half: true },
-              { tag: 'Etap 4 · Dane', title: 'Agent, który mówi, co poprawić.', text: 'Hub i analityka pokazują skuteczność agenta i podpowiadają kolejny krok: które pytania zostały bez odpowiedzi i co poprawić w wiedzy.', screens: [`${ly}/analytics`], desktop: true },
+              { title: 'Knowledge: co agent wie.', text: 'Wiedza, z której agent odpowiada.', list: [
+                'Data sources: Q&A dodane ręcznie albo zapisane z inboxa, strony internetowe, pliki PDF i CSV oraz Zendesk.',
+                'Suggestions: pytania, na które agent nie znał odpowiedzi, czyli braki w wiedzy do uzupełnienia.',
+                'Products: synchronizacja katalogu produktów dla firm, które sprzedają online.',
+              ], screens: [`${ly}/data-sources`], desktop: true },
+              { title: 'Behavior: jak się zachowuje.', text: 'Instrukcje, zasady i połączenia z innymi systemami.', list: [
+                'Guidance: wskazówki komunikacji, np. ton głosu, pisane jako instrukcje.',
+                'Handoff: zasady oddawania rozmów ludziom i instrukcje, jak to robić.',
+                'Proactive roles: agent sam zaczyna rozmowę po zadanym wyzwalaczu.',
+                'Procedures: rozbudowane instrukcje krok po kroku, z warunkami opartymi na contact properties, handoffami, Actions i MCP.',
+                'Actions & MCP: połączenia z zewnętrznymi API.',
+              ], screens: [`${ly}/procedures`], desktop: true },
+              { title: 'Playground: test przed startem.', text: 'Rozmowa z agentem, zanim porozmawia z pierwszym klientem. Jest w Lyro od pierwszej wersji.' },
+              { title: 'Channels: gdzie rozmawia.', text: 'Live chat, Messenger, Instagram, WhatsApp i e-mail.', screens: [`${ly}/channels`], desktop: true },
+              { title: 'Configure: ustawienia.', text: 'Trzy zakładki.', list: [
+                'General settings: imię, języki i dostęp do contact properties oraz działów.',
+                'Audiences: zarządzanie grupami odbiorców.',
+                'Copilot: podpowiedzi odpowiedzi dla konsultantów w inboxie i ich źródło, sama wiedza albo także ogólna wiedza modelu.',
+              ], screens: [`${ly}/inbox`], desktop: true },
             ],
           },
           {
@@ -210,14 +224,28 @@ export const studies: Study[] = [
           {
             type: 'decisions',
             divider: true,
-            label: 'Evolution',
-            text: 'Four stages that changed the shape of the product, driven by customers, new model capabilities and new channels.',
+            label: 'How Lyro is built',
+            text: 'Lyro started with a single feature: answers from the FAQ pulled from the customer\'s website. Today it is five areas in the menu, with the Hub at the top showing how the agent performs and suggesting the next step. As of November 2026.',
             items: [
-              { tag: 'Stage 1 · LLM', title: 'Answers from knowledge.', text: 'At launch Lyro pulled the FAQ from the customer\'s website and turned it into Q&A pairs. Today the agent\'s knowledge is fed from several sources: Q&As added by hand or saved from the inbox, web pages, PDF and CSV files, and Zendesk. From the start with a Playground to test the agent before it talks to the first customer.', screens: [`${ly}/data-sources`], desktop: true },
-              { tag: 'Stage 2 · Customers', title: 'Behaviour and people.', text: 'Guidance and Handoff: customers wanted to control not only what the agent knows, but also how it behaves and when it hands over to people. Alongside came Copilot, which suggests replies to human agents in the inbox.', screens: [`${ly}/inbox`], desktop: true },
-              { tag: 'Stage 3 · Customers', title: 'Procedures.', text: 'Step-by-step Procedures and Audiences shared across the whole agent.', screens: [`${ly}/procedures`], desktop: true, half: true },
-              { tag: 'Stage 3 · Channels', title: 'Five channels.', text: 'Beyond live chat: Messenger, Instagram, WhatsApp and email.', screens: [`${ly}/channels`], desktop: true, half: true },
-              { tag: 'Stage 4 · Data', title: 'An agent that tells you what to improve.', text: 'The Hub and analytics show how the agent performs and suggest the next step: which questions went unanswered and what to improve in the knowledge.', screens: [`${ly}/analytics`], desktop: true },
+              { title: 'Knowledge: what the agent knows.', text: 'The knowledge the agent answers from.', list: [
+                'Data sources: Q&As added by hand or saved from the inbox, web pages, PDF and CSV files, and Zendesk.',
+                'Suggestions: questions the agent could not answer, the gaps in knowledge to fill.',
+                'Products: product catalogue sync for businesses that sell online.',
+              ], screens: [`${ly}/data-sources`], desktop: true },
+              { title: 'Behavior: how it acts.', text: 'Instructions, rules and connections to other systems.', list: [
+                'Guidance: communication guidelines, e.g. tone of voice, written as instructions.',
+                'Handoff: rules for handing conversations over to people, and instructions on how to do it.',
+                'Proactive roles: the agent starts a conversation on a set trigger.',
+                'Procedures: detailed step-by-step instructions with conditions based on contact properties, handoffs, Actions and MCP.',
+                'Actions & MCP: connections to external APIs.',
+              ], screens: [`${ly}/procedures`], desktop: true },
+              { title: 'Playground: a test before launch.', text: 'A conversation with the agent before it talks to the first customer. Part of Lyro since the first version.' },
+              { title: 'Channels: where it talks.', text: 'Live chat, Messenger, Instagram, WhatsApp and email.', screens: [`${ly}/channels`], desktop: true },
+              { title: 'Configure: settings.', text: 'Three tabs.', list: [
+                'General settings: name, languages and access to contact properties and departments.',
+                'Audiences: managing audience groups.',
+                'Copilot: reply suggestions for human agents in the inbox, and their source: knowledge only or also the model\'s general knowledge.',
+              ], screens: [`${ly}/inbox`], desktop: true },
             ],
           },
           {

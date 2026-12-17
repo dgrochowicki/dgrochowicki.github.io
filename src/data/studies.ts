@@ -122,10 +122,10 @@ export const studies: Study[] = [
           },
           {
             type: 'decisions',
-            label: 'Hub',
-            text: 'Strona startowa agenta: pokazuje jego skuteczność i podpowiada kolejny krok.',
+            label: 'Onboarding i Hub',
+            text: 'Onboarding prowadzi przez konfigurację agenta w pięciu krokach: kim jest, co wie o firmie i produktach, jak się zachowuje i gdzie odpowiada. Potem Hub staje się stroną startową: pokazuje skuteczność agenta i podpowiada kolejny krok.',
             items: [
-              { title: 'Agent przedstawia się jak nowa osoba w zespole.', text: 'Onboarding w pierwszej osobie: „I’m joining your team. Set me up in a few minutes.”', screens: ['onboarding/setup', 'onboarding/hub'], desktop: true, scroll: true },
+              { title: 'Agent jak nowa osoba w zespole.', text: 'Onboarding w pierwszej osobie: „I’m joining your team. Set me up in a few minutes.”', screens: ['onboarding/setup', 'onboarding/hub'], desktop: true, scroll: true },
             ],
           },
           {
@@ -269,10 +269,10 @@ export const studies: Study[] = [
           },
           {
             type: 'decisions',
-            label: 'Hub',
-            text: 'The agent’s home page: it shows how the agent performs and suggests the next step.',
+            label: 'Onboarding and Hub',
+            text: 'Onboarding walks through setting up the agent in five steps: who it is, what it knows about the company and its products, how it behaves and where it responds. After that the Hub becomes the home page: it shows how the agent performs and suggests the next step.',
             items: [
-              { title: 'The agent introduces itself like a new teammate.', text: 'Onboarding in the first person: “I’m joining your team. Set me up in a few minutes.”', screens: ['onboarding/setup', 'onboarding/hub'], desktop: true, scroll: true },
+              { title: 'The agent as a new teammate.', text: 'Onboarding in the first person: “I’m joining your team. Set me up in a few minutes.”', screens: ['onboarding/setup', 'onboarding/hub'], desktop: true, scroll: true },
             ],
           },
           {

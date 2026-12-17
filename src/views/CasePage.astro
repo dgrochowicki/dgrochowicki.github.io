@@ -49,7 +49,8 @@ const imgSizes = (n: number) => (n > 1 ? '(max-width: 860px) 100vw, 600px' : '(m
           {c.processImages.map((src, n) => <div class:list={{ half: half(n) }}><Figure src={src} caption={c.processCaptions[n]} stage={c.processStages?.[n] ?? (portrait[n] ? 'center' : 'top')} /></div>)}
         </div>
       )}
-      <section class:list={['wrap', 'block', { 'has-divider': si > 0 }]}>
+      {/* Bez linii nad Rozwiązaniem, gdy tuż nad nim są obrazy procesu: one już oddzielają bloki */}
+      <section class:list={['wrap', 'block', { 'has-divider': si > 0 && !(s.title === t.solution && c.processImages.length > 0) }]}>
         <div class="row">
           <h2 class="label">{s.title}</h2>
           <div class="content">

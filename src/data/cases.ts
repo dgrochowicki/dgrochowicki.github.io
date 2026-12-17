@@ -499,7 +499,7 @@ export const cases: CaseStudy[] = [
           {
             title: 'Problem',
             text: [
-              'Lyro rósł funkcja po funkcji: część ustawień trafiała do Configure, inne do Behavior. Ze zgłoszeń do customer supportu Tidio wiedzieliśmy, że użytkownicy gubili się w tym, gdzie znajdują się ustawienia agenta. Behavior, Guidance, Handoff, Procedures, Actions, Audiences, kanały: każda funkcja dokładała własne miejsce w nawigacji, aż model produktu przestał być czytelny zarówno dla nowych, jak i obecnych klientów.',
+              'Lyro rósł funkcja po funkcji: część ustawień trafiała do Configure, inne do Behavior. Ze zgłoszeń do supportu Tidio wiedzieliśmy, że użytkownicy gubili się w tym, gdzie znajdują się ustawienia agenta. Guidance, Handoff, Procedures, Actions, Audiences, kanały: każda funkcja dokładała własne miejsce w nawigacji, aż model produktu przestał być czytelny zarówno dla nowych, jak i obecnych klientów.',
               'Celem było uproszczenie struktury tak, żeby konfiguracja agenta była przewidywalna, bez przebudowy całego backendu.',
             ],
           },
@@ -570,7 +570,7 @@ export const cases: CaseStudy[] = [
           {
             title: 'Problem',
             text: [
-              "Lyro grew feature by feature: some settings landed in Configure, others in Behavior. Support tickets showed that users got lost looking for agent settings. Behavior, Guidance, Handoff, Procedures, Actions, Audiences, channels: each added its own place in the navigation until the product model was no longer clear to new or existing customers.",
+              "Lyro grew feature by feature: some settings landed in Configure, others in Behavior. Support tickets showed that users got lost looking for agent settings. Guidance, Handoff, Procedures, Actions, Audiences, channels: each added its own place in the navigation until the product model was no longer clear to new or existing customers.",
               'The goal was to simplify the structure so configuring the agent became predictable, without rebuilding the entire backend.',
             ],
           },

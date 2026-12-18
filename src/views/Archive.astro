@@ -61,11 +61,11 @@ const facts = (x: (typeof games)[number]) => [
           <div class="group">
             <div class="row" data-row>
               {x.video && (() => {
-                const m = src(x.slug, x.cover ?? 1);
+                const m = src(x.slug, x.screens);
                 return (
                   <a class="card video" href={`https://www.youtube.com/watch?v=${x.video}`} target="_blank" rel="noopener" aria-label={`${L.video}: ${x.title}`}>
                     <img src={m.src} width={m.width} height={m.height} alt="" loading="lazy" />
-                    <span class="play"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M234.49,111.07,90.41,22.94A20,20,0,0,0,60,39.87V216.13a20,20,0,0,0,30.41,16.93l144.08-88.13a19.82,19.82,0,0,0,0-33.86ZM84,208.85V47.15L216.16,128Z"/></svg></span>
+                    <span class="play"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></span>
                   </a>
                 );
               })()}
@@ -189,10 +189,11 @@ const facts = (x: (typeof games)[number]) => [
   .card img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
   /* Karta filmu (pierwsza w karuzeli): ekran z gry przyciemniony, ikona play na środku, klik otwiera YouTube */
   .video { position: relative; display: block; }
-  .video::after { content: ''; position: absolute; inset: 0; background: rgb(4 4 4 / 0.4); transition: background 0.2s; }
-  .video:hover::after { background: rgb(4 4 4 / 0.2); }
-  .play { position: absolute; z-index: 1; inset: 0; margin: auto; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 999px; background: var(--bg); color: var(--fg); }
-  .play svg { width: 24px; height: 24px; margin-left: 4px; }
+  .video::after { content: ''; position: absolute; inset: 0; background: rgb(4 4 4 / 0.2); }
+  /* Ikona wypełniona (Phosphor Fill); w viewBox trójkąt leży 24/256 w prawo od środka, co daje optyczne wyśrodkowanie */
+  .play { position: absolute; z-index: 1; inset: 0; margin: auto; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 999px; background: rgb(4 4 4 / 0.6); color: #fff; transition: background 0.2s; }
+  .video:hover .play { background: rgb(4 4 4 / 0.8); }
+  .play svg { width: 24px; height: 24px; }
   .nav { display: flex; gap: 8px; }
   .nav[hidden] { display: none; }
   .nav .btn-s { padding: 0 16px; border-color: var(--line-control); }

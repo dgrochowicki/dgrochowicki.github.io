@@ -337,14 +337,10 @@ export const games: Game[] = [
       'A dice game at a table in a pirate tavern, with dialogue between rounds. The player travels from tavern to tavern, collects ducats and finally enters the Tournament of Three Skulls. There are also Liar’s Dice and hot seat modes. Opponents are characters assembled from parts that blink, talk and react to the result. Released in Polish as Piracka szulerka.',
     ),
     anims: [
-      { file: 'captain-talk', label: g('Kapitan, mówi', 'Captain, talking') },
-      { file: 'captain-react', label: g('Kapitan, reakcja', 'Captain, reaction') },
-      { file: 'green-talk', label: g('Pirat w zielonym, mówi', 'Pirate in green, talking') },
-      { file: 'green-react', label: g('Pirat w zielonym, reakcja', 'Pirate in green, reaction') },
-      { file: 'bandana-talk', label: g('Pirat w chuście, mówi', 'Pirate in a bandana, talking') },
-      { file: 'bandana-react', label: g('Pirat w chuście, reakcja', 'Pirate in a bandana, reaction') },
-      { file: 'woman-talk', label: g('Piratka, mówi', 'Pirate woman, talking') },
-      { file: 'woman-react', label: g('Piratka, reakcja', 'Pirate woman, reaction') },
+      { file: 'captain', label: g('Kapitan', 'Captain') },
+      { file: 'green', label: g('Pirat w zielonym', 'Pirate in green') },
+      { file: 'bandana', label: g('Pirat w chuście', 'Pirate in a bandana') },
+      { file: 'woman', label: g('Piratka', 'Pirate woman') },
     ],
     effects: [
       { file: 'dice', label: g('Kość, turlanie', 'Die, rolling') },

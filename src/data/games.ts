@@ -40,7 +40,7 @@ export const games: Game[] = [
       'Nowa odsłona 4x4 Extreme Rally, tym razem rajd dookoła świata. Trasy po szutrze i asfalcie z przejazdami kolejowymi, wyścigi nocą w świetle reflektorów, wybór i tuning samochodów oraz nitro.',
       'A new instalment of 4x4 Extreme Rally, this time a rally around the world. Gravel and tarmac tracks with railway crossings, night races lit by headlights, car selection and tuning, and nitro.',
     ) },
-  { slug: 'viki-vans', video: '4Ummi3sc52Y', title: 'Viki Vans: Codename Prometheus', client: 'Gameleons', year: '2006', genre: g('Platformówka akcji', 'Action platformer'), screens: 5, cover: 2,
+  { slug: 'viki-vans', video: '4Ummi3sc52Y', poster: 2, title: 'Viki Vans: Codename Prometheus', client: 'Gameleons', year: '2006', genre: g('Platformówka akcji', 'Action platformer'), screens: 5, cover: 2,
     text: g(
       'Viki Vans to gra akcji osadzona w świecie Xyber Mech. Wciel się w Viki Vans, wojowniczkę, która szuka prawdy i wolności. Poprowadź ją przez ruiny opuszczonego miasta i skomplikowany system podziemnych tuneli do tajnych archiwów Dominium. Przeniknij niezauważona do kompleksu i odkryj prawdę, która wstrząśnie cywilizacją. Spraw, by Dominium pożałowało, że cię skrzywdziło.',
       'Viki Vans is an action game set in the Xyber Mech World. Become Viki Vans, a warrior in search of truth and freedom. Guide her through the ruins of a deserted city and its complicated system of underground tunnels towards the secret archives of the Dominium. Infiltrate the complex unseen to find the truth which will shake civilization. Make the Dominium regret they ever wronged you.',

@@ -323,6 +323,15 @@ export const games: Game[] = [
       { file: 'sleep', label: g('Sen', 'Sleep') },
       { file: 'kaboom', label: g('Wybuch', 'Explosion') },
     ] },
+  { slug: 'formula-extreme', title: 'Formula Extreme', client: 'Gameleons', year: '2008', genre: racing, screens: 4, cover: 4,
+    text: g(
+      'Wyścigi bolidów. Kwalifikacje decydują o polu startowym, a potem ściga się z rywalami na wymagających torach. Pit stop trzeba wykorzystać z głową, żeby nie stracić cennego czasu, a ustawienia bolidu pozwalają wycisnąć maksymalną prędkość. Gra miała dwie wersje: Formula Extreme (2007) z widokiem zza bolidu i Formula Extreme 08 (2008) z widokiem z kokpitu. Sprite’y pochodzą z drugiej.',
+      'Formula racing. Qualifying decides the starting position, then you race your rivals on demanding tracks. The pit stop has to be used wisely so you don’t lose precious time, and the car settings let you squeeze out maximum speed. The game had two versions: Formula Extreme (2007) with a view from behind the car, and Formula Extreme 08 (2008) with a cockpit view. The sprites come from the latter.',
+    ),
+    anims: [
+      { file: 'wheel', label: g('Kierownica, skręt', 'Steering wheel, turn') },
+      { file: 'tyre', label: g('Opona, obrót', 'Tyre, spin') },
+    ] },
 ];
 
 /** Tytuł z rokiem w nawiasie, np. „Viki Vans (2006)”: rok daje kontekst, że to gry sprzed lat. */

@@ -86,7 +86,7 @@ export const games: Game[] = [
       { file: 'cage', label: g('Uwolnienie przyjaciela', 'Freeing a friend') },
       { file: 'poof', label: g('Bonus', 'Pick-up') },
     ] },
-  { slug: 'euro-football', video: 'YfzZGOH9fAQ', title: 'Euro Football', client: 'Gameleons', year: '2008', genre: sport, screens: 4, cover: 2,
+  { slug: 'euro-football', video: 'YfzZGOH9fAQ', title: 'Euro Football', client: 'Gameleons', year: '2008', genre: sport, screens: 7, cover: 2, poster: 3,
     text: g(
       'Szybka piłka nożna widziana z góry. Zawodnicy mają pasek siły: wślizgi, podania, strzały i bieg z piłką go zużywają i zwiększają ryzyko kontuzji, a siła wraca, gdy zawodnik nie ma piłki. Formację można zmienić w przerwie, a mocno kontuzjowani i wyrzuceni z boiska już nie wracają, więc drużyna gra w osłabieniu do końca meczu. 16 drużyn, trzy tryby gry i mecze z innym graczem przez Bluetooth. Zawodnicy są składani z rąk i nóg, wymiennych głów i koszulki rysowanej jako prostokąt w kolorze drużyny, a nie rysowani osobno: telefony miały mało miejsca na grafikę, a chcieliśmy więcej różnych zawodników.',
       'Fast top-down football. Players have a stamina bar: slide tackles, passes, shots and running with the ball drain it and raise the risk of injury, and it recovers when the player is off the ball. The formation can be changed at the break, and badly injured or sent-off players don’t come back, so the team plays a man down until the final whistle. 16 teams, three game modes and matches against another player over Bluetooth. Players are assembled from arms and legs, interchangeable heads and a shirt drawn as a rectangle in the team colour, instead of drawn one by one: phones had little room for graphics, and we wanted more distinct players.',

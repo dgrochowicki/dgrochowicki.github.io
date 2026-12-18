@@ -189,6 +189,10 @@ export const games: Game[] = [
       { file: 'green', label: g('Zielone auto', 'Green car') },
     ] },
   { slug: 'bubu', title: 'Bubu: The Great Escape', client: 'Gameleons', year: '2004', genre: g('Przygodowa', 'Adventure'), screens: 8, cover: 4,
+    text: g(
+      'Przygodówka o Bubu, zielonym stworku z kosmosu, który zgubił drogę do domu i wylądował na planecie Bombadoo. Gdy zaczął pytać tubylców o drogę na Zyxerion TB456, uznali go za wariata i zamknęli w szpitalu psychiatrycznym. Trzeba z niego uciec: szpital ma trzy piętra, piwnicę i ponad 15 pomieszczeń, wiele zamkniętych na klucz, a po korytarzach krążą strażnicy, lekarze i pacjenci. Walczyć można, ale lepiej ich przechytrzyć, na przykład przebraniem albo zatrutą pizzą. Przedmioty trzeba znajdować, łączyć i używać we właściwych miejscach, a dialogi są pełne humoru i aluzji. Wydawca reklamował ją jako pierwszą prawdziwą przygodówkę na telefon.',
+      'An adventure about Bubu, a green creature from outer space who got lost on the way home and landed on the planet Bombadoo. When he asked the locals the way to Zyxerion TB456, they declared him a lunatic and locked him in a psychiatric hospital. Now he has to escape: the hospital has three floors, a basement and over 15 rooms, many of them locked, and the corridors are full of guards, doctors and patients. Fighting is possible, but outsmarting them works better, with a disguise or a poisoned pizza, for example. Items have to be found, combined and used in the right places, and the dialogue is full of humour and allusions. The publisher billed it as the first real adventure game for a mobile phone.',
+    ),
     anims: [
       { file: 'bubu-walk', label: g('Bubu, chód', 'Bubu, walk') },
       { file: 'guard-walk', label: g('Strażnik, chód', 'Guard, walk') },

@@ -276,6 +276,8 @@ export const games: Game[] = [
     anims: [
       { file: 'run-front', label: g('Zawodnik, bieg', 'Player, run') },
       { file: 'run-side', label: g('Zawodnik, bieg w bok', 'Player, run sideways') },
+      { file: 'run-diag-down', label: g('Zawodnik, bieg na ukos w dół', 'Player, run diagonally down') },
+      { file: 'run-diag-up', label: g('Zawodnik, bieg na ukos w górę', 'Player, run diagonally up') },
       { file: 'kick', label: g('Zawodnik, strzał', 'Player, kick') },
       { file: 'ball', label: g('Piłka', 'Ball') },
       { file: 'corner-flag', label: g('Chorągiewka rożna', 'Corner flag') },

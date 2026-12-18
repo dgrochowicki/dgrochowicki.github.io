@@ -106,7 +106,7 @@ export const games: Game[] = [
       { file: 'ball', label: g('Piłka', 'Ball') },
       { file: 'corner-flag', label: g('Chorągiewka rożna', 'Corner flag') },
     ] },
-  { slug: 'red-bull-x-fighters', title: 'Red Bull X-Fighters', client: 'Gameleons', year: '2007', genre: sport, screens: 3, cover: 2,
+  { slug: 'red-bull-x-fighters', title: 'Red Bull X-Fighters', client: 'Gameleons', year: '2007', genre: sport, screens: 9, cover: 3,
     text: g(
       'Freestyle motocross na licencji zawodów Red Bull X-Fighters 2007, rozgrywanych na arenie Plaza de Toros de Las Ventas w Madrycie. Skoki z ramp i ewolucje w powietrzu przed pełnymi trybunami, bez szkody dla zdrowia i bez wstawania z kanapy.',
       'Freestyle motocross licensed from the Red Bull X-Fighters 2007 event, held at the Plaza de Toros de Las Ventas arena in Madrid. Ramp jumps and aerial tricks in front of packed stands, with no risk to your health and without leaving the couch.',

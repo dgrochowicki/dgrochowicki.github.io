@@ -300,8 +300,8 @@ export const games: Game[] = [
     ] },
   { slug: 'block-n-roll', title: "Block'N Roll", client: 'Gameleons', year: '2008', genre: g('Logiczna', 'Puzzle'), screens: 2, cover: 2,
     text: g(
-      'Gra logiczna, w której turla się kolorową kostkę po izometrycznej planszy. Pola planszy i klocki mają specjalne właściwości, a po drodze jest dużo bonusów. Dwóch graczy może zagrać w trybach Duel i Debel.',
-      'A puzzle game about rolling a coloured cube across an isometric board. Board fields and blocks have special properties, and there are plenty of bonuses along the way. Two players can play in the Duel and Debel modes.',
+      'Gra logiczna dla lubiących trudne zadania: turla się kolorowe kostki po izometrycznej planszy i układa z nich grupy w tych samych kolorach, żeby zdobywać punkty. Pola planszy i klocki mają specjalne właściwości, a po drodze jest dużo bonusów. Można grać samemu albo w pojedynku dla dwóch graczy.',
+      'A puzzle game for anyone who likes a tough challenge: roll coloured cubes across an isometric board and group them by colour to score points. Board fields and blocks have special properties, and there are plenty of bonuses along the way. Play alone or in a duel for two players.',
     ),
     anims: [
       { file: 'red-jump', label: g('Czerwona kulka, skok', 'Red ball, jump') },

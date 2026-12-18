@@ -22,6 +22,8 @@ export type Game = {
   text?: L10n;
   screens: number; /** Numer ekranu z gry na okładkę karty (zamiast ekranu tytułowego); plik cover.* ma pierwszeństwo */ cover?: number;
   anims?: { file: string; label: L10n }[];
+  /** ID filmu na YouTube (kanał Gameleons): pierwsza karta karuzeli z ikoną play otwiera film */
+  video?: string;
 };
 
 const g = (pl: string, en: string): L10n => ({ pl, en });
@@ -36,7 +38,7 @@ export const games: Game[] = [
       'Nowa odsłona 4x4 Extreme Rally, tym razem rajd dookoła świata. Trasy po szutrze i asfalcie z przejazdami kolejowymi, wyścigi nocą w świetle reflektorów, wybór i tuning samochodów oraz nitro.',
       'A new instalment of 4x4 Extreme Rally, this time a rally around the world. Gravel and tarmac tracks with railway crossings, night races lit by headlights, car selection and tuning, and nitro.',
     ) },
-  { slug: 'viki-vans', title: 'Viki Vans: Codename Prometheus', client: 'Gameleons', year: '2006', genre: g('Platformówka akcji', 'Action platformer'), screens: 5, cover: 2,
+  { slug: 'viki-vans', video: '4Ummi3sc52Y', title: 'Viki Vans: Codename Prometheus', client: 'Gameleons', year: '2006', genre: g('Platformówka akcji', 'Action platformer'), screens: 5, cover: 2,
     text: g(
       'Viki Vans to gra akcji osadzona w świecie Xyber Mech. Wciel się w Viki Vans, wojowniczkę, która szuka prawdy i wolności. Poprowadź ją przez ruiny opuszczonego miasta i skomplikowany system podziemnych tuneli do tajnych archiwów Dominium. Przeniknij niezauważona do kompleksu i odkryj prawdę, która wstrząśnie cywilizacją. Spraw, by Dominium pożałowało, że cię skrzywdziło.',
       'Viki Vans is an action game set in the Xyber Mech World. Become Viki Vans, a warrior in search of truth and freedom. Guide her through the ruins of a deserted city and its complicated system of underground tunnels towards the secret archives of the Dominium. Infiltrate the complex unseen to find the truth which will shake civilization. Make the Dominium regret they ever wronged you.',
@@ -137,7 +139,7 @@ export const games: Game[] = [
       { file: 'soldier-shoot', label: g('Żołnierz, strzał', 'Soldier, shooting') },
       { file: 'soldier-bazooka', label: g('Żołnierz z bazooką', 'Bazooka soldier') },
     ] },
-  { slug: 'alpha-zone', title: 'Alpha Zone', client: 'Gameleons', year: '2005', genre: g('Strzelanka 3D (FPS)', '3D shooter (FPS)'), screens: 5, cover: 3,
+  { slug: 'alpha-zone', video: 'kPexSnpaokg', title: 'Alpha Zone', client: 'Gameleons', year: '2005', genre: g('Strzelanka 3D (FPS)', '3D shooter (FPS)'), screens: 5, cover: 3,
     anims: [
       { file: 'soldier-walk', label: g('Żołnierz, chód', 'Soldier, walk') },
       { file: 'soldier-death', label: g('Żołnierz, śmierć', 'Soldier, death') },
@@ -150,7 +152,7 @@ export const games: Game[] = [
       { file: 'minigun', label: g('Minigun', 'Minigun') },
       { file: 'plasma', label: g('Działo plazmowe', 'Plasma gun') },
     ] },
-  { slug: '4x4-extreme-rally', title: '4x4 Extreme Rally', client: 'Gameleons', year: '2006', genre: racing, screens: 4, cover: 3,
+  { slug: '4x4-extreme-rally', video: 'aQLj4Rxncoo', title: '4x4 Extreme Rally', client: 'Gameleons', year: '2006', genre: racing, screens: 4, cover: 3,
     text: g(
       'Gra rajdowa z trzema trybami rozgrywki i 27 trasami w trzech malowniczych sceneriach. Cztery samochody z tuningiem, nawierzchnie, które zmieniają prowadzenie auta, dynamiczna pogoda, animowane tła i cienie. W trybie Bluetooth można ścigać się ze znajomymi.',
       'A rally game with three game modes and 27 tracks across three scenic settings. Four tunable cars, track surfaces that change how the car handles, dynamic weather, animated backgrounds and shadows. Bluetooth mode lets you race your friends.',
@@ -198,7 +200,7 @@ export const games: Game[] = [
       { file: 'splash', label: g('Plusk', 'Splash') },
       { file: 'fire', label: g('Ogień', 'Fire') },
     ] },
-  { slug: 'pirates-den', title: "Pirates' Den", client: 'Gameleons', year: '2008', genre: g('Gra w kości', 'Dice game'), screens: 5, cover: 3,
+  { slug: 'pirates-den', video: 'i65Jw-Cds9E', title: "Pirates' Den", client: 'Gameleons', year: '2008', genre: g('Gra w kości', 'Dice game'), screens: 5, cover: 3,
     text: g(
       'Gra w kości przy stole w pirackiej tawernie, z dialogami między rozgrywkami. W polskiej wersji wydana jako Piracka szulerka.',
       'A dice game at a table in a pirate tavern, with dialogue between rounds. Released in Polish as Piracka szulerka.',
@@ -208,7 +210,7 @@ export const games: Game[] = [
       'Gra 4x4 Extreme Rally z 2006 roku, wydana w nowej odsłonie 3D. Dziś to nic nadzwyczajnego, ale wówczas 3D na telefonie komórkowym to był ogromny skok technologiczny. To były czasy PlayStation 2, a my mieliśmy do dyspozycji ekran 176 × 208 pikseli.',
       '4x4 Extreme Rally from 2006, released as a new 3D edition. Nothing special today, but back then 3D on a mobile phone was a huge technological leap. This was the PlayStation 2 era, and we had a 176 × 208 pixel screen to work with.',
     ) },
-  { slug: 'swords-of-fury', title: 'Swords of Fury', client: 'Gameleons', year: '2006', genre: g('Hack and slash', 'Hack and slash'), screens: 4, cover: 3,
+  { slug: 'swords-of-fury', video: '-HH2DbRYXm0', title: 'Swords of Fury', client: 'Gameleons', year: '2006', genre: g('Hack and slash', 'Hack and slash'), screens: 4, cover: 3,
     text: g(
       'Mroczny hack and slash: pradawne zło budzi się po tysiącu lat snu. Do wyboru dwie postacie: Thardenis walczy mieczem, a Glapharoc rzuca czary z laski. 12 lokacji (cmentarze, lochy, zamki, świątynie), klucze do sekretnych bram, 25 rodzajów przeciwników z bossami, czary i kombosy w trzech stopniach mocy oraz tryb wspólnej gry przez Bluetooth.',
       'A dark hack and slash: an ancient evil wakes from a thousand-year sleep. Two playable characters: Thardenis fights with a sword, Glapharoc casts spells from a staff. 12 locations (cemeteries, dungeons, castles, temples), keys to secret gates, 25 enemy types including bosses, spells and combos with three power levels, and a Bluetooth co-op mode.',
@@ -216,7 +218,7 @@ export const games: Game[] = [
     anims: [
       { file: 'warlock-attack', label: g('Glapharoc, atak', 'Glapharoc, attack') },
     ] },
-  { slug: 'euro-football', title: 'Euro Football', client: 'Gameleons', year: '2008', genre: sport, screens: 4, cover: 2,
+  { slug: 'euro-football', video: 'YfzZGOH9fAQ', title: 'Euro Football', client: 'Gameleons', year: '2008', genre: sport, screens: 4, cover: 2,
     text: g(
       'Szybka piłka nożna widziana z góry. Zawodnicy mają pasek siły: wślizgi, podania, strzały i bieg z piłką go zużywają i zwiększają ryzyko kontuzji, a siła wraca, gdy zawodnik nie ma piłki. Formację można zmienić w przerwie, a mocno kontuzjowani i wyrzuceni z boiska już nie wracają, więc drużyna gra w osłabieniu do końca meczu. 16 drużyn, trzy tryby gry i mecze z innym graczem przez Bluetooth.',
       'Fast top-down football. Players have a stamina bar: slide tackles, passes, shots and running with the ball drain it and raise the risk of injury, and it recovers when the player is off the ball. The formation can be changed at the break, and badly injured or sent-off players don’t come back, so the team plays a man down until the final whistle. 16 teams, three game modes and matches against another player over Bluetooth.',

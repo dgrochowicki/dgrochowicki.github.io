@@ -18,8 +18,8 @@ const { lang } = Astro.props;
 const pl = lang === 'pl';
 const a = sections[lang].archive;
 const L = pl
-  ? { note: 'Grafika, sprite’y i animacje: Dominik Grochowicki. Gry należą do wydawców, materiały pochodzą z moich archiwów i z sieci.', close: 'Zamknij', prev: 'Poprzednie ekrany', next: 'Następne ekrany', sprites: 'Sprite’y', ui: 'Projekty interfejsu', anims: 'Animacje', role: 'Rola', client: 'Klient', genre: 'Gatunek', platform: 'Platforma', roleDefault: 'Grafik gier, projektant UI' }
-  : { note: 'Graphics, sprites and animation: Dominik Grochowicki. The games belong to their publishers; materials come from my own archives and the web.', close: 'Close', prev: 'Previous screens', next: 'Next screens', sprites: 'Sprites', ui: 'UI specs', anims: 'Animation', role: 'Role', client: 'Client', genre: 'Genre', platform: 'Platform', roleDefault: 'Game artist, UI designer' };
+  ? { note: 'Grafika, sprite’y i animacje: Dominik Grochowicki. Gry należą do wydawców, materiały pochodzą z moich archiwów i z sieci.', close: 'Zamknij', video: 'Zobacz film na YouTube', prev: 'Poprzednie ekrany', next: 'Następne ekrany', sprites: 'Sprite’y', ui: 'Projekty interfejsu', anims: 'Animacje', role: 'Rola', client: 'Klient', genre: 'Gatunek', platform: 'Platforma', roleDefault: 'Grafik gier, projektant UI' }
+  : { note: 'Graphics, sprites and animation: Dominik Grochowicki. The games belong to their publishers; materials come from my own archives and the web.', close: 'Close', video: 'Watch the video on YouTube', prev: 'Previous screens', next: 'Next screens', sprites: 'Sprites', ui: 'UI specs', anims: 'Animation', role: 'Role', client: 'Client', genre: 'Genre', platform: 'Platform', roleDefault: 'Game artist, UI designer' };
 const src = (slug: string, n: number) => img(`games/${slug}/${String(n).padStart(2, '0')}`);
 const facts = (x: (typeof games)[number]) => [
   { title: L.role, text: x.role?.[lang] ?? L.roleDefault },
@@ -60,6 +60,15 @@ const facts = (x: (typeof games)[number]) => [
           <Facts items={facts(x)} />
           <div class="group">
             <div class="row" data-row>
+              {x.video && (() => {
+                const m = src(x.slug, x.cover ?? 1);
+                return (
+                  <a class="card video" href={`https://www.youtube.com/watch?v=${x.video}`} target="_blank" rel="noopener" aria-label={`${L.video}: ${x.title}`}>
+                    <img src={m.src} width={m.width} height={m.height} alt="" loading="lazy" />
+                    <span class="play"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M234.49,111.07,90.41,22.94A20,20,0,0,0,60,39.87V216.13a20,20,0,0,0,30.41,16.93l144.08-88.13a19.82,19.82,0,0,0,0-33.86ZM84,208.85V47.15L216.16,128Z"/></svg></span>
+                  </a>
+                );
+              })()}
               {Array.from({ length: x.screens }, (_, i) => {
                 const m = src(x.slug, i + 1);
                 return <div class="card"><img src={m.src} width={m.width} height={m.height} alt={`${x.title}, ${i + 1}`} loading="lazy" /></div>;
@@ -178,6 +187,12 @@ const facts = (x: (typeof games)[number]) => [
   .row::-webkit-scrollbar { display: none; }
   .card { flex: 0 0 252px; aspect-ratio: 3 / 4; border-radius: var(--radius-s); overflow: hidden; background: var(--bg-soft); scroll-snap-align: start; }
   .card img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+  /* Karta filmu (pierwsza w karuzeli): ekran z gry przyciemniony, ikona play na środku, klik otwiera YouTube */
+  .video { position: relative; display: block; }
+  .video::after { content: ''; position: absolute; inset: 0; background: rgb(4 4 4 / 0.4); transition: background 0.2s; }
+  .video:hover::after { background: rgb(4 4 4 / 0.2); }
+  .play { position: absolute; z-index: 1; inset: 0; margin: auto; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 999px; background: var(--bg); color: var(--fg); }
+  .play svg { width: 24px; height: 24px; margin-left: 4px; }
   .nav { display: flex; gap: 8px; }
   .nav[hidden] { display: none; }
   .nav .btn-s { padding: 0 16px; border-color: var(--line-control); }

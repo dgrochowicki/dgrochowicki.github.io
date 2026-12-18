@@ -10,6 +10,8 @@ import { hasImg } from '../lib/images';
  * Sprite’y: src/img/games/<slug>/sprites/01.png… (w naturalnym rozmiarze, wykrywane automatycznie).
  * Projekty interfejsu: src/img/games/<slug>/ui/01.jpg… (osobna grupa pod sprite’ami, wykrywane automatycznie).
  * Animacje: src/img/games/<slug>/anim/<file>.gif (przezroczyste, wycięte z arkuszy klatek), lista z podpisami w polu anims.
+ * Efekty: src/img/games/<slug>/fx/<file>.gif, lista z podpisami w polu effects (jak anims).
+ * Tła: src/img/games/<slug>/bg/01.png… (wykrywane automatycznie, pokazywane ×2).
  */
 export type Game = {
   slug: string;
@@ -22,6 +24,7 @@ export type Game = {
   text?: L10n;
   screens: number; /** Numer ekranu z gry na okładkę karty (zamiast ekranu tytułowego); plik cover.* ma pierwszeństwo */ cover?: number;
   anims?: { file: string; label: L10n }[];
+  effects?: { file: string; label: L10n }[];
   /** ID filmu na YouTube (kanał Gameleons): pierwsza karta karuzeli z ikoną play otwiera film */
   video?: string;
   /** Numer ekranu jako tło karty filmu (domyślnie ostatni ekran) */
@@ -227,6 +230,17 @@ export const games: Game[] = [
       { file: 'minotaur', label: g('Minotaur z toporem', 'Minotaur with an axe') },
       { file: 'minotaur-mage', label: g('Minotaur mag', 'Minotaur mage') },
       { file: 'wraith', label: g('Upiór, czar', 'Wraith, spell') },
+    ],
+    effects: [
+      { file: 'brazier', label: g('Koksownik', 'Brazier') },
+      { file: 'fire', label: g('Ogień', 'Fire') },
+      { file: 'fireball', label: g('Kula ognia', 'Fireball') },
+      { file: 'flame', label: g('Płomień', 'Flame') },
+      { file: 'bolt-blue', label: g('Lodowy pocisk', 'Ice bolt') },
+      { file: 'bolt-green', label: g('Zielony pocisk', 'Green bolt') },
+      { file: 'sparkle', label: g('Iskry', 'Sparkles') },
+      { file: 'ring-magic', label: g('Krąg magii', 'Magic ring') },
+      { file: 'ring-fire', label: g('Krąg ognia', 'Fire ring') },
     ] },
   { slug: 'euro-football', video: 'YfzZGOH9fAQ', title: 'Euro Football', client: 'Gameleons', year: '2008', genre: sport, screens: 4, cover: 2,
     text: g(

@@ -18,8 +18,8 @@ const { lang } = Astro.props;
 const pl = lang === 'pl';
 const a = sections[lang].archive;
 const L = pl
-  ? { note: 'Grafika, sprite’y i animacje: Dominik Grochowicki. Gry należą do wydawców, materiały pochodzą z moich archiwów i z sieci.', close: 'Zamknij', video: 'Zobacz film na YouTube', prev: 'Poprzednie ekrany', next: 'Następne ekrany', sprites: 'Sprite’y', ui: 'Projekty interfejsu', anims: 'Animacje', role: 'Rola', client: 'Klient', genre: 'Gatunek', platform: 'Platforma', roleDefault: 'Grafik gier, projektant UI' }
-  : { note: 'Graphics, sprites and animation: Dominik Grochowicki. The games belong to their publishers; materials come from my own archives and the web.', close: 'Close', video: 'Watch the video on YouTube', prev: 'Previous screens', next: 'Next screens', sprites: 'Sprites', ui: 'UI specs', anims: 'Animation', role: 'Role', client: 'Client', genre: 'Genre', platform: 'Platform', roleDefault: 'Game artist, UI designer' };
+  ? { note: 'Grafika, sprite’y i animacje: Dominik Grochowicki. Gry należą do wydawców, materiały pochodzą z moich archiwów i z sieci.', close: 'Zamknij', video: 'Zobacz film na YouTube', prev: 'Poprzednie ekrany', next: 'Następne ekrany', sprites: 'Sprite’y', ui: 'Projekty interfejsu', anims: 'Animacje', effects: 'Efekty', bg: 'Tła', role: 'Rola', client: 'Klient', genre: 'Gatunek', platform: 'Platforma', roleDefault: 'Grafik gier, projektant UI' }
+  : { note: 'Graphics, sprites and animation: Dominik Grochowicki. The games belong to their publishers; materials come from my own archives and the web.', close: 'Close', video: 'Watch the video on YouTube', prev: 'Previous screens', next: 'Next screens', sprites: 'Sprites', ui: 'UI specs', anims: 'Animation', effects: 'Effects', bg: 'Backgrounds', role: 'Role', client: 'Client', genre: 'Genre', platform: 'Platform', roleDefault: 'Game artist, UI designer' };
 const src = (slug: string, n: number) => img(`games/${slug}/${String(n).padStart(2, '0')}`);
 const facts = (x: (typeof games)[number]) => [
   { title: L.role, text: x.role?.[lang] ?? L.roleDefault },
@@ -48,6 +48,7 @@ const facts = (x: (typeof games)[number]) => [
     {games.map((x) => {
       const sprites = folder(`games/${x.slug}/sprites`);
       const ui = folder(`games/${x.slug}/ui`);
+      const bg = folder(`games/${x.slug}/bg`);
       return (
         <article data-panel={x.slug} hidden>
           <header class="head">
@@ -88,6 +89,25 @@ const facts = (x: (typeof games)[number]) => [
                   return <li><img src={m.src} width={m.width * 2} height={m.height * 2} alt="" loading="lazy" /><span>{an.label[lang]}</span></li>;
                 })}
               </ul>
+            </div>
+          )}
+          {x.effects && (
+            <div class="group">
+              <h3 class="label">{L.effects}</h3>
+              <ul class="anims">
+                {x.effects.map((an) => {
+                  const m = img(`games/${x.slug}/fx/${an.file}`);
+                  return <li><img src={m.src} width={m.width * 2} height={m.height * 2} alt="" loading="lazy" /><span>{an.label[lang]}</span></li>;
+                })}
+              </ul>
+            </div>
+          )}
+          {bg.length > 0 && (
+            <div class="group">
+              <h3 class="label">{L.bg}</h3>
+              <div class="sprites">
+                {bg.map((m, i) => <img src={m.src} width={m.width * 2} height={m.height * 2} alt={`${x.title}, ${L.bg.toLowerCase()} ${i + 1}`} loading="lazy" />)}
+              </div>
             </div>
           )}
           {sprites.length > 0 && (

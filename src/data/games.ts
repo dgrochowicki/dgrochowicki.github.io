@@ -167,7 +167,13 @@ export const games: Game[] = [
     text: g(
       'Gra rajdowa z trzema trybami rozgrywki i 27 trasami w trzech malowniczych sceneriach. Cztery samochody z tuningiem, nawierzchnie, które zmieniają prowadzenie auta, dynamiczna pogoda, animowane tła i cienie. W trybie Bluetooth można ścigać się ze znajomymi.',
       'A rally game with three game modes and 27 tracks across three scenic settings. Four tunable cars, track surfaces that change how the car handles, dynamic weather, animated backgrounds and shadows. Bluetooth mode lets you race your friends.',
-    ) },
+    ),
+    anims: [
+      { file: 'blue', label: g('Niebieskie auto', 'Blue car') },
+      { file: 'red', label: g('Czerwone auto', 'Red car') },
+      { file: 'white', label: g('Białe auto', 'White car') },
+      { file: 'green', label: g('Zielone auto', 'Green car') },
+    ] },
   { slug: 'bubu', title: 'Bubu: The Great Escape', client: 'Gameleons', year: '2004', genre: g('Przygodowa', 'Adventure'), screens: 8, cover: 4,
     anims: [
       { file: 'bubu-walk', label: g('Bubu, chód', 'Bubu, walk') },

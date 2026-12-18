@@ -281,6 +281,8 @@ export const games: Game[] = [
       { file: 'run-diag-up', label: g('Zawodnik, bieg na ukos w górę', 'Player, run diagonally up') },
       { file: 'kick', label: g('Zawodnik, strzał', 'Player, kick') },
       { file: 'slide', label: g('Zawodnik, wślizg i upadek', 'Player, slide and fall') },
+      { file: 'throw-in', label: g('Zawodnik, wrzut z autu', 'Player, throw-in') },
+      { file: 'celebrate', label: g('Zawodnik, cieszynka', 'Player, celebration') },
       { file: 'keeper-ready', label: g('Bramkarz, gotowość', 'Goalkeeper, ready') },
       { file: 'keeper-dive', label: g('Bramkarz, parada', 'Goalkeeper, dive') },
       { file: 'ball', label: g('Piłka', 'Ball') },

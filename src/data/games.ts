@@ -272,7 +272,11 @@ export const games: Game[] = [
     text: g(
       'Szybka piłka nożna widziana z góry. Zawodnicy mają pasek siły: wślizgi, podania, strzały i bieg z piłką go zużywają i zwiększają ryzyko kontuzji, a siła wraca, gdy zawodnik nie ma piłki. Formację można zmienić w przerwie, a mocno kontuzjowani i wyrzuceni z boiska już nie wracają, więc drużyna gra w osłabieniu do końca meczu. 16 drużyn, trzy tryby gry i mecze z innym graczem przez Bluetooth.',
       'Fast top-down football. Players have a stamina bar: slide tackles, passes, shots and running with the ball drain it and raise the risk of injury, and it recovers when the player is off the ball. The formation can be changed at the break, and badly injured or sent-off players don’t come back, so the team plays a man down until the final whistle. 16 teams, three game modes and matches against another player over Bluetooth.',
-    ) },
+    ),
+    anims: [
+      { file: 'ball', label: g('Piłka', 'Ball') },
+      { file: 'corner-flag', label: g('Chorągiewka rożna', 'Corner flag') },
+    ] },
 ];
 
 /** Tytuł z rokiem w nawiasie, np. „Viki Vans (2006)”: rok daje kontekst, że to gry sprzed lat. */

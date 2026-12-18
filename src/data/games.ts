@@ -69,7 +69,7 @@ export const games: Game[] = [
     ] },
   { slug: 'mr-schizoo-2', title: 'Mr Schizoo 2', client: 'Gameleons', year: '2006', genre: platform, screens: 5, cover: 3,
     text: g(
-      'Powrót Mr Schizoo. Tym razem pies wpada w łapy robota z Fur Fashion Company, firmy robiącej drogie dodatki ze skór rzadkich zwierząt, a futro Schizoo jest najdroższe w galaktyce. Schizoo sam wydostaje się z celi, ale jego przyjaciele też są w tarapatach i trzeba ich uwolnić. Dziewięć kolorowych poziomów w trzech różnych sceneriach.',
+      'Powrót Mr Schizoo. Tym razem kot wpada w łapy robota z Fur Fashion Company, firmy robiącej drogie dodatki ze skór rzadkich zwierząt, a futro Schizoo jest najdroższe w galaktyce. Schizoo sam wydostaje się z celi, ale jego przyjaciele też są w tarapatach i trzeba ich uwolnić. Dziewięć kolorowych poziomów w trzech różnych sceneriach.',
       'Mr Schizoo is back. This time he is caught by a robot from the Fur Fashion Company, a maker of expensive accessories from rare animals, and Schizoo’s fur is the most expensive in the galaxy. He gets out of his cell on his own, but his friends are in trouble too and need rescuing. Nine colourful levels across three different landscapes.',
     ),
     anims: [
@@ -165,8 +165,8 @@ export const games: Game[] = [
     ] },
   { slug: 'mr-schizoo', title: 'Mr Schizoo', client: 'Cubenz New Media', year: '2004', genre: platform, screens: 12, cover: 5,
     text: g(
-      'Platformówka z pomarańczowym psem Mr Schizoo w roli głównej. Bohater biega, skacze i zwija się w kulę, przemierzając dżunglę, pomarańczowe skały i las o zachodzie słońca, a po drodze trafia na jeże, chodzące drzewa i inne dziwne stwory. Grę wyprodukowało Cubenz New Media na silniku GEM Sapphire, a całą grafikę zrobiłem ja.',
-      'A platformer starring Mr Schizoo, an orange dog. He runs, jumps and curls into a ball through the jungle, orange rocks and a forest at sunset, meeting hedgehogs, walking trees and other odd creatures along the way. The game was produced by Cubenz New Media on the GEM Sapphire engine, and I did all the graphics.',
+      'Platformówka z pomarańczowym kotem Mr Schizoo w roli głównej. Bohater biega, skacze i zwija się w kulę, przemierzając dżunglę, pomarańczowe skały i las o zachodzie słońca, a po drodze trafia na jeże, chodzące drzewa i inne dziwne stwory. Grę wyprodukowało Cubenz New Media na silniku GEM Sapphire, a całą grafikę zrobiłem ja.',
+      'A platformer starring Mr Schizoo, an orange cat. He runs, jumps and curls into a ball through the jungle, orange rocks and a forest at sunset, meeting hedgehogs, walking trees and other odd creatures along the way. The game was produced by Cubenz New Media on the GEM Sapphire engine, and I did all the graphics.',
     ),
     anims: [
       { file: 'run', label: g('Schizoo, bieg', 'Schizoo, run') },

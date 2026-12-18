@@ -103,14 +103,6 @@ const facts = (x: (typeof games)[number]) => [
               </ul>
             </div>
           )}
-          {bg.length > 0 && (
-            <div class="group">
-              <h3 class="label">{L.bg}</h3>
-              <div class="sprites">
-                {bg.map((m, i) => { const k = m.width > 240 || m.height >= 320 ? 1 : 2; /* tła wielkości całego ekranu telefonu (240 × 320) lub większe bez powiększenia */ return <img src={m.src} width={m.width * k} height={m.height * k} alt={`${x.title}, ${L.bg.toLowerCase()} ${i + 1}`} loading="lazy" />; })}
-              </div>
-            </div>
-          )}
           {sprites.length > 0 && (
             <div class="group">
               <h3 class="label">{L.sprites}</h3>
@@ -124,6 +116,14 @@ const facts = (x: (typeof games)[number]) => [
               <h3 class="label">{L.ui}</h3>
               <div class="sprites">
                 {ui.map((m, i) => <img src={m.src} width={m.width} height={m.height} alt={`${x.title}, ${L.ui.toLowerCase()} ${i + 1}`} loading="lazy" />)}
+              </div>
+            </div>
+          )}
+          {bg.length > 0 && (
+            <div class="group">
+              <h3 class="label">{L.bg}</h3>
+              <div class="sprites">
+                {bg.map((m, i) => { const k = m.width > 240 || m.height >= 320 ? 1 : 2; /* tła wielkości całego ekranu telefonu (240 × 320) lub większe bez powiększenia */ return <img src={m.src} width={m.width * k} height={m.height * k} alt={`${x.title}, ${L.bg.toLowerCase()} ${i + 1}`} loading="lazy" />; })}
               </div>
             </div>
           )}

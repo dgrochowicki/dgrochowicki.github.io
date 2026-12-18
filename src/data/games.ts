@@ -331,7 +331,7 @@ export const games: Game[] = [
       { file: 'splash', label: g('Plusk', 'Splash') },
       { file: 'fire', label: g('Ogień', 'Fire') },
     ] },
-  { slug: 'pirates-den', video: 'i65Jw-Cds9E', title: "Pirates' Den", client: 'Gameleons', year: '2008', genre: g('Gra w kości', 'Dice game'), screens: 5, cover: 3,
+  { slug: 'pirates-den', video: 'i65Jw-Cds9E', title: "Pirates' Den", client: 'Gameleons', year: '2008', genre: g('Gra w kości', 'Dice game'), screens: 5, cover: 5,
     text: g(
       'Gra w kości przy stole w pirackiej tawernie, z dialogami między rozgrywkami. Gracz wędruje od tawerny do tawerny, zbiera dukaty i w końcu staje do Turnieju Trzech Czaszek. Są też tryby Liar’s Dice i gra na jednym telefonie (hot seat). Przeciwnicy to złożone z części postacie, które mrugają, mówią i reagują na wynik. W polskiej wersji wydana jako Piracka szulerka.',
       'A dice game at a table in a pirate tavern, with dialogue between rounds. The player travels from tavern to tavern, collects ducats and finally enters the Tournament of Three Skulls. There are also Liar’s Dice and hot seat modes. Opponents are characters assembled from parts that blink, talk and react to the result. Released in Polish as Piracka szulerka.',

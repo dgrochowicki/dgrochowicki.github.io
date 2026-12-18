@@ -218,7 +218,13 @@ export const games: Game[] = [
       'A dark hack and slash: an ancient evil wakes from a thousand-year sleep. Two playable characters: Thardenis fights with a sword, Glapharoc casts spells from a staff. 12 locations (cemeteries, dungeons, castles, temples), keys to secret gates, 25 enemy types including bosses, spells and combos with three power levels, and a Bluetooth co-op mode.',
     ),
     anims: [
+      { file: 'hero-attack', label: g('Thardenis, atak', 'Thardenis, attack') },
+      { file: 'hero-death', label: g('Thardenis, śmierć', 'Thardenis, death') },
       { file: 'warlock-attack', label: g('Glapharoc, atak', 'Glapharoc, attack') },
+      { file: 'orc', label: g('Ork, atak', 'Orc, attack') },
+      { file: 'skeleton', label: g('Szkielet, atak', 'Skeleton, attack') },
+      { file: 'minotaur', label: g('Minotaur, atak', 'Minotaur, attack') },
+      { file: 'wraith', label: g('Upiór, czar', 'Wraith, spell') },
     ] },
   { slug: 'euro-football', video: 'YfzZGOH9fAQ', title: 'Euro Football', client: 'Gameleons', year: '2008', genre: sport, screens: 4, cover: 2,
     text: g(

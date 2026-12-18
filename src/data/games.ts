@@ -194,6 +194,16 @@ export const games: Game[] = [
       { file: 'car4', label: g('Zielone auto', 'Green car') },
       { file: 'boom', label: g('Wybuch', 'Explosion') },
       { file: 'explosion', label: g('Trafienie', 'Hit') },
+    ],
+    effects: [
+      { file: 'rocket', label: g('Rakieta', 'Rocket') },
+      { file: 'coin-gold', label: g('Złota moneta', 'Gold coin') },
+      { file: 'coin-silver', label: g('Srebrna moneta', 'Silver coin') },
+      { file: 'bonus-green', label: g('Bonus zielony', 'Green bonus') },
+      { file: 'bonus-blue', label: g('Bonus niebieski', 'Blue bonus') },
+      { file: 'bonus-red', label: g('Bonus czerwony', 'Red bonus') },
+      { file: 'mine', label: g('Mina', 'Mine') },
+      { file: 'fire', label: g('Ogień', 'Fire') },
     ] },
   { slug: 'pirates', title: 'Pirates', client: 'Gameleons', year: '2005', genre: g('Strategia handlowa', 'Trading strategy'), screens: 8, cover: 4,
     text: g(

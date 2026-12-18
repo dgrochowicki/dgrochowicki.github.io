@@ -333,9 +333,22 @@ export const games: Game[] = [
     ] },
   { slug: 'pirates-den', video: 'i65Jw-Cds9E', title: "Pirates' Den", client: 'Gameleons', year: '2008', genre: g('Gra w kości', 'Dice game'), screens: 5, cover: 3,
     text: g(
-      'Gra w kości przy stole w pirackiej tawernie, z dialogami między rozgrywkami. W polskiej wersji wydana jako Piracka szulerka.',
-      'A dice game at a table in a pirate tavern, with dialogue between rounds. Released in Polish as Piracka szulerka.',
-    ) },
+      'Gra w kości przy stole w pirackiej tawernie, z dialogami między rozgrywkami. Gracz wędruje od tawerny do tawerny, zbiera dukaty i w końcu staje do Turnieju Trzech Czaszek. Są też tryby Liar’s Dice i gra na jednym telefonie (hot seat). Przeciwnicy to złożone z części postacie, które mrugają, mówią i reagują na wynik. W polskiej wersji wydana jako Piracka szulerka.',
+      'A dice game at a table in a pirate tavern, with dialogue between rounds. The player travels from tavern to tavern, collects ducats and finally enters the Tournament of Three Skulls. There are also Liar’s Dice and hot seat modes. Opponents are characters assembled from parts that blink, talk and react to the result. Released in Polish as Piracka szulerka.',
+    ),
+    anims: [
+      { file: 'captain-talk', label: g('Kapitan, mówi', 'Captain, talking') },
+      { file: 'captain-react', label: g('Kapitan, reakcja', 'Captain, reaction') },
+      { file: 'green-talk', label: g('Pirat w zielonym, mówi', 'Pirate in green, talking') },
+      { file: 'green-react', label: g('Pirat w zielonym, reakcja', 'Pirate in green, reaction') },
+      { file: 'bandana-talk', label: g('Pirat w chuście, mówi', 'Pirate in a bandana, talking') },
+      { file: 'bandana-react', label: g('Pirat w chuście, reakcja', 'Pirate in a bandana, reaction') },
+      { file: 'woman-talk', label: g('Piratka, mówi', 'Pirate woman, talking') },
+      { file: 'woman-react', label: g('Piratka, reakcja', 'Pirate woman, reaction') },
+    ],
+    effects: [
+      { file: 'dice', label: g('Kość, turlanie', 'Die, rolling') },
+    ] },
   { slug: '4x4-extreme-rally-3d', title: '4x4 Extreme Rally 3D', client: 'Gameleons', year: '2007', genre: racing, screens: 4, cover: 3,
     text: g(
       'Gra 4x4 Extreme Rally z 2006 roku, wydana w nowej odsłonie 3D. Dziś to nic nadzwyczajnego, ale wówczas 3D na telefonie komórkowym to był ogromny skok technologiczny. To były czasy PlayStation 2, a my mieliśmy do dyspozycji ekran 176 × 208 pikseli.',

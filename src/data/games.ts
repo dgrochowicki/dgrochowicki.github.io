@@ -142,7 +142,7 @@ export const games: Game[] = [
       { file: 'ring-magic', label: g('Krąg magii', 'Magic ring') },
       { file: 'ring-fire', label: g('Krąg ognia', 'Fire ring') },
     ] },
-  { slug: 'bubu-2', title: 'Bubu 2: Power Pants', client: 'Gameleons', year: '2005', genre: platform, screens: 9, cover: 5,
+  { slug: 'bubu-2', title: 'Bubu 2: Power Pants', client: 'Gameleons', year: '2005', genre: platform, screens: 9, cover: 3,
     text: g(
       'Ciąg dalszy Bubu: The Great Escape. Wkrótce po ucieczce ze szpitala psychiatrycznego Bubu nie ma już pieniędzy. Przy drinku w galaktycznym barze z Mr Schizoo wpadają na pomysł: w legendarnych Power Pants, gaciach dających niezwykłą moc, Bubu wystartuje w Międzygalaktycznych Mistrzostwach Boksu o wysoką nagrodę. W grze przemierza dżunglę pełną kanibali, nosorożców, żab i mięsożernych rosiczek.',
       'The sequel to Bubu: The Great Escape. Soon after escaping from the psychiatric hospital, Bubu runs out of money. Over drinks in a galactic bar with Mr Schizoo, they come up with a plan: wearing the legendary Power Pants, which give their owner extreme powers, Bubu will fight in the Intergalactic Boxing Championship for a big cash prize. In the game he makes his way through a jungle full of cannibals, rhinos, frogs and carnivorous sundews.',

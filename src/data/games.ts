@@ -184,8 +184,12 @@ export const games: Game[] = [
     ),
     anims: [
       { file: 'rabbit', label: g('Zając', 'Hare') },
+      { file: 'rabbit-bush', label: g('Zając w krzakach', 'Hare in a bush') },
       { file: 'fox', label: g('Lis', 'Fox') },
-      { file: 'bear-turn', label: g('Niedźwiedź, obrót', 'Bear, turning') },
+      { file: 'bear', label: g('Niedźwiedź', 'Bear') },
+      { file: 'boar', label: g('Dzik', 'Boar') },
+      { file: 'hen', label: g('Kura', 'Hen') },
+      { file: 'dog', label: g('Pies', 'Dog') },
       { file: 'interaction', label: g('Interakcja', 'Interaction') },
       { file: 'poof', label: g('Chmura', 'Poof') },
     ] },

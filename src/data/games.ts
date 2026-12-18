@@ -163,7 +163,7 @@ export const games: Game[] = [
       { file: 'chest', label: g('Skrzynia', 'Chest') },
       { file: 'heart', label: g('Życie', 'Life') },
     ] },
-  { slug: 'mr-schizoo', title: 'Mr Schizoo', client: 'Cubenz New Media', year: '2004', genre: platform, screens: 17, cover: 3,
+  { slug: 'mr-schizoo', title: 'Mr Schizoo', client: 'Cubenz New Media', year: '2004', genre: platform, screens: 16, cover: 2,
     text: g(
       'Platformówka z pomarańczową fretką Mr Schizoo w roli głównej. Bohater biega, skacze i zwija się w kulę, przemierzając dżunglę, pomarańczowe skały i las o zachodzie słońca, a po drodze trafia na jeże, chodzące drzewa i inne dziwne stwory. Grę wyprodukowało Cubenz New Media na silniku GEM Sapphire, a całą grafikę zrobiłem ja.',
       'A platformer starring Mr Schizoo, an orange ferret. He runs, jumps and curls into a ball through the jungle, orange rocks and a forest at sunset, meeting hedgehogs, walking trees and other odd creatures along the way. The game was produced by Cubenz New Media on the GEM Sapphire engine, and I did all the graphics.',

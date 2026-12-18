@@ -240,7 +240,7 @@ export const games: Game[] = [
       { file: 'wheel', label: g('Kierownica, skręt', 'Steering wheel, turn') },
       { file: 'tyre', label: g('Opona, obrót', 'Tyre, spin') },
     ] },
-  { slug: '4x4-extreme-rally', video: 'aQLj4Rxncoo', title: '4x4 Extreme Rally', client: 'Gameleons', year: '2006', genre: racing, screens: 4, cover: 3,
+  { slug: '4x4-extreme-rally', video: 'aQLj4Rxncoo', title: '4x4 Extreme Rally', client: 'Gameleons', year: '2006', genre: racing, screens: 9, cover: 2,
     text: g(
       'Gra rajdowa z trzema trybami rozgrywki i 27 trasami w trzech malowniczych sceneriach. Cztery samochody z tuningiem, nawierzchnie, które zmieniają prowadzenie auta, dynamiczna pogoda, animowane tła i cienie. W trybie Bluetooth można ścigać się ze znajomymi.',
       'A rally game with three game modes and 27 tracks across three scenic settings. Four tunable cars, track surfaces that change how the car handles, dynamic weather, animated backgrounds and shadows. Bluetooth mode lets you race your friends.',

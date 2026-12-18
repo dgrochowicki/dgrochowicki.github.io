@@ -7,7 +7,7 @@ import { hasImg } from '../lib/images';
  * Kolejność: najciekawsze (najwięcej materiału) na górze; pierwszy rząd to wąska + szeroka karta (Viki z szeroką okładką).
  * screens = liczba plików. Na kartę idzie ekran z gry o numerze cover (domyślnie 01), a plik cover.jpg/png ma pierwszeństwo (nie trafia do karuzeli).
  * Pola client, year, genre, role, platform i text są opcjonalne: puste się nie pokazują (role i platform mają domyślne). Opis (text) można dopisać później.
- * Sprite’y: src/img/games/<slug>/sprites/01.png… (w naturalnym rozmiarze, wykrywane automatycznie).
+ * Sprite’y: src/img/games/<slug>/sprites/01.png… (w naturalnym rozmiarze, wykrywane automatycznie). Kafelki (tilesety) zawsze na końcu.
  * Projekty interfejsu: src/img/games/<slug>/ui/01.jpg… (osobna grupa pod sprite’ami, wykrywane automatycznie).
  * Animacje: src/img/games/<slug>/anim/<file>.gif (przezroczyste, wycięte z arkuszy klatek), lista z podpisami w polu anims.
  * Efekty: src/img/games/<slug>/fx/<file>.gif, lista z podpisami w polu effects (jak anims).

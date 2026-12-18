@@ -179,7 +179,7 @@ export const games: Game[] = [
       { file: 'tree', label: g('Drzewiec', 'Walking tree') },
       { file: 'poof', label: g('Zniknięcie', 'Poof') },
     ] },
-  { slug: 'rabbit', title: 'Rabbit: Terror of the Wood', client: 'Gameleons', year: '2004', genre: g('Zręcznościowa ze skradaniem', 'Stealth arcade'), screens: 5, cover: 4, animScale: 1.5,
+  { slug: 'rabbit', title: 'Rabbit: Terror of the Wood', client: 'Gameleons', year: '2004', genre: g('Zręcznościowa ze skradaniem', 'Stealth arcade'), screens: 5, cover: 3, animScale: 1.5,
     text: g(
       'Po polsku Zając Postrach Lasu. Zając, który żadnemu zwierzakowi nie przepuści, musi z zaskoczenia „wejść w interakcję” z każdym zwierzęciem na planszy: lisem, niedźwiedziem, dzikiem, kurą i psem. Podchodzi je od tyłu, chowa się w krzakach i pilnuje paska zapału, bo gdy dojdzie do 100, pada. Każde zwierzę zachowuje się inaczej: lis się rozgląda, dzik szarżuje, a kury uciekają do kurnika i alarmują inne.',
       'Released in Polish as Zając Postrach Lasu. A hare who won’t let any animal pass has to sneak up and “interact” with every animal on the level: fox, bear, boar, hen and dog. He approaches from behind, hides in bushes and watches his eagerness meter, because at 100 he collapses. Each animal behaves differently: the fox looks around, the boar charges, and hens run to the coop and alert the others.',

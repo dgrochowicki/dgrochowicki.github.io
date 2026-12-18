@@ -115,7 +115,7 @@ export const games: Game[] = [
       { file: 'tricks', label: g('Zawodnik, triki', 'Rider, tricks') },
       { file: 'backflip', label: g('Backflip', 'Backflip') },
     ] },
-  { slug: 'swords-of-fury', video: '-HH2DbRYXm0', poster: 3, title: 'Swords of Fury', client: 'Gameleons', year: '2006', genre: g('Hack and slash', 'Hack and slash'), screens: 11, cover: 3,
+  { slug: 'swords-of-fury', video: '-HH2DbRYXm0', poster: 3, title: 'Swords of Fury', client: 'Gameleons', year: '2006', genre: g('Hack and slash', 'Hack and slash'), screens: 9, cover: 3,
     text: g(
       'Mroczny hack and slash: pradawne zło budzi się po tysiącu lat snu. Do wyboru dwie postacie: Thardenis walczy mieczem, a Glapharoc rzuca czary z laski. 12 lokacji (cmentarze, lochy, zamki, świątynie), klucze do sekretnych bram, 25 rodzajów przeciwników z bossami, czary i kombosy w trzech stopniach mocy oraz tryb wspólnej gry przez Bluetooth. Postacie są składane z osobnych elementów, a nie rysowane klatka po klatce: telefony miały mało miejsca na grafikę, a chcieliśmy zmieścić jak najwięcej postaci.',
       'A dark hack and slash: an ancient evil wakes from a thousand-year sleep. Two playable characters: Thardenis fights with a sword, Glapharoc casts spells from a staff. 12 locations (cemeteries, dungeons, castles, temples), keys to secret gates, 25 enemy types including bosses, spells and combos with three power levels, and a Bluetooth co-op mode. Characters are assembled from separate parts instead of drawn frame by frame: phones had little room for graphics, and we wanted to fit in as many characters as possible.',

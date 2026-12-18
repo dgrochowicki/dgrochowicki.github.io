@@ -86,8 +86,8 @@ const facts = (x: (typeof games)[number]) => [
               <ul class="anims">
                 {x.anims.map((an) => {
                   const m = img(`games/${x.slug}/anim/${an.file}`);
-                  const k = m.height > 120 ? 1 : 2; /* duże postacie (np. Pirates' Den) bez powiększenia */
-                  return <li><img src={m.src} width={m.width * k} height={m.height * k} alt="" loading="lazy" /><span>{an.label[lang]}</span></li>;
+                  const k = m.height > 120 ? 1 : (x.animScale ?? 2); /* duże postacie (np. Pirates' Den) bez powiększenia */
+                  return <li><img src={m.src} width={Math.round(m.width * k)} height={Math.round(m.height * k)} alt="" loading="lazy" /><span>{an.label[lang]}</span></li>;
                 })}
               </ul>
             </div>

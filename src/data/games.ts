@@ -25,6 +25,8 @@ export type Game = {
   screens: number; /** Numer ekranu z gry na okładkę karty (zamiast ekranu tytułowego); plik cover.* ma pierwszeństwo */ cover?: number;
   anims?: { file: string; label: L10n }[];
   effects?: { file: string; label: L10n }[];
+  /** Powiększenie animacji (domyślnie 2x); 1.5 na ekranach retina to równe 3 piksele urządzenia */
+  animScale?: number;
   /** ID filmu na YouTube (kanał Gameleons): pierwsza karta karuzeli z ikoną play otwiera film */
   video?: string;
   /** Numer ekranu jako tło karty filmu (domyślnie ostatni ekran) */
@@ -177,7 +179,7 @@ export const games: Game[] = [
       { file: 'tree', label: g('Drzewiec', 'Walking tree') },
       { file: 'poof', label: g('Zniknięcie', 'Poof') },
     ] },
-  { slug: 'rabbit', title: 'Rabbit: Terror of the Wood', client: 'Gameleons', year: '2004', genre: g('Zręcznościowa ze skradaniem', 'Stealth arcade'), screens: 5, cover: 4,
+  { slug: 'rabbit', title: 'Rabbit: Terror of the Wood', client: 'Gameleons', year: '2004', genre: g('Zręcznościowa ze skradaniem', 'Stealth arcade'), screens: 5, cover: 4, animScale: 1.5,
     text: g(
       'Po polsku Zając Postrach Lasu. Zając, który żadnemu zwierzakowi nie przepuści, musi z zaskoczenia „wejść w interakcję” z każdym zwierzęciem na planszy: lisem, niedźwiedziem, dzikiem, kurą i psem. Podchodzi je od tyłu, chowa się w krzakach i pilnuje paska zapału, bo gdy dojdzie do 100, pada. Każde zwierzę zachowuje się inaczej: lis się rozgląda, dzik szarżuje, a kury uciekają do kurnika i alarmują inne.',
       'Released in Polish as Zając Postrach Lasu. A hare who won’t let any animal pass has to sneak up and “interact” with every animal on the level: fox, bear, boar, hen and dog. He approaches from behind, hides in bushes and watches his eagerness meter, because at 100 he collapses. Each animal behaves differently: the fox looks around, the boar charges, and hens run to the coop and alert the others.',

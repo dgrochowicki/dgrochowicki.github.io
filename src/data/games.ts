@@ -298,6 +298,23 @@ export const games: Game[] = [
       { file: 'ball', label: g('Piłka', 'Ball') },
       { file: 'corner-flag', label: g('Chorągiewka rożna', 'Corner flag') },
     ] },
+  { slug: 'block-n-roll', title: "Block'N Roll", client: 'Gameleons', year: '2008', genre: g('Logiczna', 'Puzzle'), screens: 2, cover: 2,
+    text: g(
+      'Gra logiczna, w której turla się kolorową kostkę po izometrycznej planszy. Pola planszy i klocki mają specjalne właściwości, a po drodze jest dużo bonusów. Dwóch graczy może zagrać w trybach Duel i Debel.',
+      'A puzzle game about rolling a coloured cube across an isometric board. Board fields and blocks have special properties, and there are plenty of bonuses along the way. Two players can play in the Duel and Debel modes.',
+    ),
+    anims: [
+      { file: 'red-jump', label: g('Czerwona kulka, skok', 'Red ball, jump') },
+      { file: 'red-faces', label: g('Czerwona kulka, miny', 'Red ball, faces') },
+      { file: 'blue-jump', label: g('Niebieska kulka, skok', 'Blue ball, jump') },
+      { file: 'blue-faces', label: g('Niebieska kulka, miny', 'Blue ball, faces') },
+    ],
+    effects: [
+      { file: 'coin', label: g('Moneta', 'Coin') },
+      { file: 'sparkle', label: g('Iskry', 'Sparkle') },
+      { file: 'sleep', label: g('Sen', 'Sleep') },
+      { file: 'kaboom', label: g('Wybuch', 'Explosion') },
+    ] },
 ];
 
 /** Tytuł z rokiem w nawiasie, np. „Viki Vans (2006)”: rok daje kontekst, że to gry sprzed lat. */

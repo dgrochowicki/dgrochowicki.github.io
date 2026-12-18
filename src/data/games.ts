@@ -155,6 +155,10 @@ export const games: Game[] = [
       { file: 'soldier-bazooka', label: g('Żołnierz z bazooką', 'Bazooka soldier') },
     ] },
   { slug: 'alpha-zone', video: 'kPexSnpaokg', title: 'Alpha Zone', client: 'Gameleons', year: '2005', genre: g('Strzelanka 3D (FPS)', '3D shooter (FPS)'), screens: 5, cover: 3,
+    text: g(
+      'Strzelanka 3D z perspektywy pierwszej osoby. Akcja toczy się na Ferrinox 9, skolonizowanej planecie w systemie Alpha. System obrony kolonii nie zatrzymał wrogich statków, a ostatni mieszkańcy są ewakuowani. Gracz jest żołnierzem sił specjalnych, który ma zniszczyć Multi Reactor, centralny system kolonii z kluczowymi danymi o innych koloniach. Po drodze walczy z żołnierzami, grubasami, robotami Avenger i latającymi dronami, a do dyspozycji ma pistolet, strzelbę, minigun i działo plazmowe.',
+      'A 3D first-person shooter set on Ferrinox 9, a colonised planet in the Alpha system. The colony defence system failed to stop the enemy ships, and the last inhabitants are being evacuated. The player is a special forces soldier sent to destroy the Multi Reactor, the colony’s central system holding critical data on other colonies. Along the way they fight soldiers, fat guys, Avenger robots and flying drones with a pistol, a shotgun, a minigun and a plasma gun.',
+    ),
     anims: [
       { file: 'soldier-walk', label: g('Żołnierz, chód', 'Soldier, walk') },
       { file: 'soldier-shoot', label: g('Żołnierz, strzał', 'Soldier, shoot') },

@@ -58,7 +58,6 @@ export const games: Game[] = [
       { file: 'throw', label: g('Rzut granatem', 'Grenade throw') },
       { file: 'throw-crouch', label: g('Rzut z kucania', 'Crouch throw') },
       { file: 'death', label: g('Śmierć', 'Death') },
-      { file: 'soldier-walk', label: g('Żołnierz, chód', 'Soldier, walk') },
       { file: 'soldier-shoot', label: g('Żołnierz, strzał', 'Soldier, shoot') },
       { file: 'soldier-crouch', label: g('Żołnierz, strzał z kucania', 'Soldier, crouch shot') },
       { file: 'soldier-death', label: g('Żołnierz, śmierć', 'Soldier, death') },

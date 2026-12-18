@@ -310,7 +310,7 @@ export const games: Game[] = [
       { file: 'ready', label: g('Siatkarka', 'Player') },
       { file: 'ball', label: g('Piłka', 'Ball') },
     ] },
-  { slug: 'block-n-roll', title: "Block'N Roll", client: 'Gameleons', year: '2008', genre: g('Logiczna', 'Puzzle'), screens: 2, cover: 2,
+  { slug: 'block-n-roll', title: "Block'N Roll", client: 'Gameleons', year: '2008', genre: g('Logiczna', 'Puzzle'), screens: 6, cover: 2,
     text: g(
       'Gra logiczna dla lubiących trudne zadania: turla się kolorowe kostki po izometrycznej planszy i układa z nich grupy w tych samych kolorach, żeby zdobywać punkty. Pola planszy i klocki mają specjalne właściwości, a po drodze jest dużo bonusów. Można grać samemu albo w pojedynku dla dwóch graczy.',
       'A puzzle game for anyone who likes a tough challenge: roll coloured cubes across an isometric board and group them by colour to score points. Board fields and blocks have special properties, and there are plenty of bonuses along the way. Play alone or in a duel for two players.',

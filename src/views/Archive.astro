@@ -186,7 +186,7 @@ const facts = (x: (typeof games)[number]) => [
   /* Panel gry (Figma: Modal _game details) */
   /* Okno ma wysokość treści; przewija się cała warstwa nad stroną (bez paska w samym oknie). Klik obok okna zamyka. */
   .panel { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 80px var(--pad); border: 0; background: transparent; overflow-y: auto; }
-  .sheet { width: min(1200px, 100%); margin: 0 auto; padding: var(--space-inset) 56px; border-radius: var(--radius); background: var(--bg); color: var(--fg-1); }
+  .sheet { --sheet-x: 56px; width: min(1200px, 100%); margin: 0 auto; padding: var(--space-inset) var(--sheet-x); border-radius: var(--radius); background: var(--bg); color: var(--fg-1); }
   .panel:focus, .panel:focus-visible { outline: none; } /* fokus na samym panelu po otwarciu, nie na przycisku */
   /* Strona pod otwartym modalem się nie przewija; przewijanie panelu nie przechodzi na stronę */
   :global(html:has(dialog.panel[open])) { overflow: hidden; }
@@ -203,10 +203,11 @@ const facts = (x: (typeof games)[number]) => [
   .close:hover { background: var(--bg-soft); }
   .close svg { width: 16px; height: 16px; }
   .group { display: flex; flex-direction: column; gap: 12px; }
-  /* Karuzela ekranów: wszystkie karty jednego rozmiaru 252 × 336 (3:4 jak ekran 240 × 320), ekran wypełnia kartę; 4 karty mieszczą się w panelu */
-  .row { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  /* Karuzela ekranów: karty 240 × 320 (ekran telefonu 1:1), ekran wypełnia kartę. Rząd sięga do krawędzi okna (margines ujemny = padding okna),
+     więc piąta karta wystaje zza czterech i widać, że jest coś dalej; przyciąganie kart wyrównane do treści okna */
+  .row { display: flex; gap: 24px; margin: 0 calc(-1 * var(--sheet-x)); padding: 0 var(--sheet-x); scroll-padding-inline: var(--sheet-x); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .row::-webkit-scrollbar { display: none; }
-  .card { flex: 0 0 252px; aspect-ratio: 3 / 4; border-radius: var(--radius-s); overflow: hidden; background: var(--bg-soft); scroll-snap-align: start; }
+  .card { flex: 0 0 240px; aspect-ratio: 3 / 4; border-radius: var(--radius-s); overflow: hidden; background: var(--bg-soft); scroll-snap-align: start; }
   .card img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
   /* Karta filmu (pierwsza w karuzeli): ekran z gry przyciemniony, ikona play na środku, klik otwiera YouTube */
   .video { position: relative; display: block; }
@@ -229,7 +230,7 @@ const facts = (x: (typeof games)[number]) => [
   .sprites img { max-width: 100%; height: auto; image-rendering: pixelated; }
   @media (max-width: 600px) {
     .panel { padding: 24px var(--pad); }
-    .sheet { padding: 24px; }
+    .sheet { --sheet-x: 24px; padding: 24px var(--sheet-x); }
     .panel h2 { font-size: var(--h4); line-height: var(--h4-lh); }
     .card { flex-basis: 192px; }
   }

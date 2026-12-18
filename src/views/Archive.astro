@@ -106,7 +106,7 @@ const facts = (x: (typeof games)[number]) => [
             <div class="group">
               <h3 class="label">{L.bg}</h3>
               <div class="sprites">
-                {bg.map((m, i) => <img src={m.src} width={m.width * 2} height={m.height * 2} alt={`${x.title}, ${L.bg.toLowerCase()} ${i + 1}`} loading="lazy" />)}
+                {bg.map((m, i) => { const k = m.width > 240 ? 1 : 2; /* tła większe niż ekran telefonu (240 px) bez powiększenia */ return <img src={m.src} width={m.width * k} height={m.height * k} alt={`${x.title}, ${L.bg.toLowerCase()} ${i + 1}`} loading="lazy" />; })}
               </div>
             </div>
           )}

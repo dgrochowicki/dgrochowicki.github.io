@@ -274,6 +274,9 @@ export const games: Game[] = [
       'Fast top-down football. Players have a stamina bar: slide tackles, passes, shots and running with the ball drain it and raise the risk of injury, and it recovers when the player is off the ball. The formation can be changed at the break, and badly injured or sent-off players don’t come back, so the team plays a man down until the final whistle. 16 teams, three game modes and matches against another player over Bluetooth.',
     ),
     anims: [
+      { file: 'run-front', label: g('Zawodnik, bieg', 'Player, run') },
+      { file: 'run-side', label: g('Zawodnik, bieg w bok', 'Player, run sideways') },
+      { file: 'kick', label: g('Zawodnik, strzał', 'Player, kick') },
       { file: 'ball', label: g('Piłka', 'Ball') },
       { file: 'corner-flag', label: g('Chorągiewka rożna', 'Corner flag') },
     ] },

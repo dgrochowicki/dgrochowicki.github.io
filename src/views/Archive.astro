@@ -61,7 +61,7 @@ const facts = (x: (typeof games)[number]) => [
           <div class="group">
             <div class="row" data-row>
               {x.video && (() => {
-                const m = src(x.slug, x.screens);
+                const m = src(x.slug, x.poster ?? x.screens);
                 return (
                   <a class="card video" href={`https://www.youtube.com/watch?v=${x.video}`} target="_blank" rel="noopener" aria-label={`${L.video}: ${x.title}`}>
                     <img src={m.src} width={m.width} height={m.height} alt="" loading="lazy" />

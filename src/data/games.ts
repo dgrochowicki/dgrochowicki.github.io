@@ -24,6 +24,8 @@ export type Game = {
   anims?: { file: string; label: L10n }[];
   /** ID filmu na YouTube (kanał Gameleons): pierwsza karta karuzeli z ikoną play otwiera film */
   video?: string;
+  /** Numer ekranu jako tło karty filmu (domyślnie ostatni ekran) */
+  poster?: number;
 };
 
 const g = (pl: string, en: string): L10n => ({ pl, en });
@@ -210,7 +212,7 @@ export const games: Game[] = [
       'Gra 4x4 Extreme Rally z 2006 roku, wydana w nowej odsłonie 3D. Dziś to nic nadzwyczajnego, ale wówczas 3D na telefonie komórkowym to był ogromny skok technologiczny. To były czasy PlayStation 2, a my mieliśmy do dyspozycji ekran 176 × 208 pikseli.',
       '4x4 Extreme Rally from 2006, released as a new 3D edition. Nothing special today, but back then 3D on a mobile phone was a huge technological leap. This was the PlayStation 2 era, and we had a 176 × 208 pixel screen to work with.',
     ) },
-  { slug: 'swords-of-fury', video: '-HH2DbRYXm0', title: 'Swords of Fury', client: 'Gameleons', year: '2006', genre: g('Hack and slash', 'Hack and slash'), screens: 4, cover: 3,
+  { slug: 'swords-of-fury', video: '-HH2DbRYXm0', poster: 3, title: 'Swords of Fury', client: 'Gameleons', year: '2006', genre: g('Hack and slash', 'Hack and slash'), screens: 4, cover: 3,
     text: g(
       'Mroczny hack and slash: pradawne zło budzi się po tysiącu lat snu. Do wyboru dwie postacie: Thardenis walczy mieczem, a Glapharoc rzuca czary z laski. 12 lokacji (cmentarze, lochy, zamki, świątynie), klucze do sekretnych bram, 25 rodzajów przeciwników z bossami, czary i kombosy w trzech stopniach mocy oraz tryb wspólnej gry przez Bluetooth.',
       'A dark hack and slash: an ancient evil wakes from a thousand-year sleep. Two playable characters: Thardenis fights with a sword, Glapharoc casts spells from a staff. 12 locations (cemeteries, dungeons, castles, temples), keys to secret gates, 25 enemy types including bosses, spells and combos with three power levels, and a Bluetooth co-op mode.',

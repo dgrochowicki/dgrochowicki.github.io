@@ -47,7 +47,7 @@ export const ui = {
     howIThink: 'Sposób myślenia',
     howIWorkLead: 'Zasady, które wyniosłem z projektowania złożonych produktów.',
     contactEyebrow: 'Kontakt',
-    writeShort: 'Napisz',
+    writeShort: 'Napisz do mnie',
     contactTitle: 'Porozmawiajmy',
     copy: 'Kopiuj adres',
     copied: 'Skopiowano',

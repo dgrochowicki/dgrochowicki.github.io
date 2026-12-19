@@ -162,14 +162,13 @@ ul, ol { margin: 0; padding: 0; }
 .btn-s.with-text:hover svg { transform: translateX(-2px); }
 @media (prefers-reduced-motion: reduce) { .btn-s.with-text svg { transition: none; } }
 .btn.primary { background: var(--fg); border-color: var(--fg); color: color-mix(in srgb, var(--bg) 90%, transparent); }
-.btn:hover { transform: translateY(-1px); }
 /* Hover: secondary dostaje delikatne tło, primary lekko jaśnieje. Żaden nie zmienia się w drugi.
    Primary: napis „przelatuje” przez znaki ASCII jak portret na głównej (skrypt w Base.astro) */
 .btn.primary:hover { background: color-mix(in srgb, var(--fg) 85%, var(--bg)); border-color: transparent; }
 .btn:not(.primary):hover { background: var(--bg-soft); }
 /* Znaki w trakcie przelotu (tylko primary): jaśniejszy fiolet (--link-inv), żeby był widoczny na czarnym */
 .btn.primary .scr { color: var(--link-inv); }
-@media (prefers-reduced-motion: reduce) { .btn, .btn:hover { transition: none; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
 .btns { display: flex; gap: 12px; flex-wrap: wrap; }
 button.btn { background: none; font-family: inherit; cursor: pointer; }
 /* Przycisk pod listą kart (Pokaż więcej, Całe portfolio, Wszystkie gry): wyrównany do lewej, 40 od kart */

@@ -195,7 +195,7 @@ export const games: Game[] = [
       { file: 'interaction', label: g('Interakcja', 'Interaction') },
       { file: 'poof', label: g('Chmura', 'Poof') },
     ] },
-  { slug: 'raptor', title: 'Raptor: Heavy Squad', client: 'Gameleons', year: '2004', genre: g('Strzelanka', 'Shooter'), screens: 4, cover: 3,
+  { slug: 'raptor', title: 'Raptor: Heavy Squad', client: 'Gameleons', year: '2004', genre: g('Strzelanka', 'Shooter'), screens: 10, cover: 2,
     text: g(
       'Strzelanka z widokiem z boku: gracz steruje mechem, który strzela do wszystkiego, co się rusza. Trzy scenerie: zniszczone miasto na bagnach, most i miasto. Kąt ramion mecha wyznacza kierunek strzału, a obok broni podstawowej są bronie specjalne. Na drodze stają żołnierze (z minigunem, bazooką, saperzy, spadochroniarze, samobójcy), czołgi i helikoptery.',
       'A side-view shooter: the player controls a mech that shoots at everything that moves. Three settings: a ruined city in the swamps, a bridge and the city. The angle of the mech’s arms sets the direction of fire, and there are special weapons next to the main gun. In the way stand soldiers (minigunners, bazookas, sappers, paratroopers, suicide runners), tanks and helicopters.',

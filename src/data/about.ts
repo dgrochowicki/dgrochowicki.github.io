@@ -5,18 +5,20 @@ export const intro: L10n<{ hero: string; lead: string; bio: string[] }> = {
     hero: 'Projektuję złożone produkty, by były proste w\u00A0użyciu.',
     lead: 'Łączę potrzeby użytkowników z tym, co da się realnie zbudować, od pierwszego researchu po gotowy interfejs.',
     bio: [
+      'Jestem Product Designerem z wieloletnim doświadczeniem w projektowaniu interfejsów webowych i mobilnych, w tym dla platform płatniczych i tradingowych. Buduję i rozwijam design systemy, projektuję złożone interfejsy i architekturę informacji. Decyzje projektowe opieram na badaniach UX i analityce, ściśle współpracując z PM-ami i developerami w Scrumie.',
       'Ponad 5 lat pracowałem jako Product Designer w Tidio, w czterech zespołach: od chatbotów (Flows), przez analitykę i inbox, po Lyro, agenta AI do obsługi klienta, którego projektowałem od pierwszej wersji. Zaprojektowałem też asystentów AI: Copilota i AI Panel Agent. Łączyłem projektowanie UX/UI z badaniami i analizą danych, a do tego koordynowałem prace nad design systemem.',
-      'Zaczynałem od grafiki i animacji do gier na palmtopy i telefony komórkowe, potem zająłem się brandingiem oraz projektowaniem stron i aplikacji. Projektowałem produkty SaaS i platformy fintech, w tym płatnicze i tradingowe, a od 2017 roku prowadzę własne studio Deque (UI/UX i branding).',
-      'Z wykształcenia jestem informatykiem, więc projektuję w realnych ograniczeniach technicznych i dobrze współpracuję z developerami. Buduję i rozwijam design systemy, a decyzje projektowe opieram na badaniach UX i analityce. Na co dzień pracuję w Scrumie, blisko PM-ów i developerów.',
+      'Zaczynałem od grafiki i animacji do gier na palmtopy i telefony komórkowe, potem zająłem się brandingiem oraz projektowaniem stron i aplikacji. Projektowałem produkty SaaS i platformy fintech, a od 2017 roku prowadzę własne studio Deque (UI/UX i branding).',
+      'Z wykształcenia jestem informatykiem, więc projektuję w realnych ograniczeniach technicznych i dobrze współpracuję z developerami.',
     ],
   },
   en: {
     hero: "I design complex products so they're simple to\u00A0use.",
     lead: 'I connect what users need with what can realistically be built, from early research to the shipped interface.',
     bio: [
+      "I'm a Product Designer with many years of experience designing web and mobile interfaces, including payment and trading platforms. I build and evolve design systems, and design complex interfaces and information architecture. I base design decisions on UX research and analytics, working closely with PMs and developers in Scrum.",
       'I spent over 5 years as a Product Designer at Tidio, across four teams: from chatbots (Flows), through analytics and the inbox, to Lyro, an AI customer service agent I designed from its very first version. I also designed AI assistants: Copilot and AI Panel Agent. I combined UX/UI design with research and data analysis, and also coordinated work on the design system.',
-      "I started out creating graphics and animation for games on PDAs and mobile phones, then moved into branding and web and app design. I've designed SaaS products and fintech platforms, including payment and trading ones, and since 2017 I've run my own studio, Deque (UI/UX and branding).",
-      'I have a degree in computer science, so I design within real technical constraints and work well with developers. I build and evolve design systems, and base design decisions on UX research and analytics. Day to day I work in Scrum, close to PMs and developers.',
+      "I started out creating graphics and animation for games on PDAs and mobile phones, then moved into branding and web and app design. I've designed SaaS products and fintech platforms, and since 2017 I've run my own studio, Deque (UI/UX and branding).",
+      'I have a degree in computer science, so I design within real technical constraints and work well with developers.',
     ],
   },
 };
